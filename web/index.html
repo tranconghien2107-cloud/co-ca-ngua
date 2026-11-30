@@ -45,17 +45,20 @@
           <button id="nutVanMoi" class="nut-chinh">Bắt đầu ván mới</button>
         </div>
         <div id="dangChoi" class="khoi-con an">
-          <div class="hang-nut">
-            <button id="nutGieo" class="nut-chinh">Gieo</button>
-            <button id="nutGoiY">Gợi ý nước tối ưu</button>
-            <button id="nutHoanTac">Hoàn tác</button>
+          <!-- Trên điện thoại, khối này ghim ở đáy màn hình cho ngón cái bấm (KĐ3-03). -->
+          <div id="thanhDay">
+            <div class="hang-nut">
+              <button id="nutGieo" class="nut-chinh">Gieo</button>
+              <button id="nutGoiY">Gợi ý</button>
+              <button id="nutHoanTac">Hoàn tác</button>
+            </div>
+            <div id="dsNuoc"></div>
           </div>
           <div class="hang-nut nho">
             <label><input type="checkbox" id="tuGieo"> Tự gieo</label>
             <label><input type="checkbox" id="tuDiMotNuoc" checked> Tự đi khi chỉ có một nước</label>
           </div>
           <label class="dong nho">Tốc độ máy <input type="range" id="tocDo" min="0" max="2000" step="100" value="700"> <span id="tocDoChu"></span></label>
-          <div id="dsNuoc"></div>
           <button id="nutKetThucVan" class="nut-phu">Bỏ ván này, về màn hình ván mới</button>
         </div>
       </div>

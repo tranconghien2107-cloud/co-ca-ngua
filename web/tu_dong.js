@@ -1,0 +1,123 @@
+// Lịch tự động trong ván: máy gieo và đi, tự gieo cho người (nếu bật), tự đi khi chỉ có một nước (nếu bật).
+// Tách khỏi giao diện để kiểm thử được bằng đồng hồ giả.
+//
+// Quy tắc an toàn (kiểm định KĐ3-01):
+//   - Mọi hẹn giờ mang "số lượt" lúc đặt. Hễ có gì thay đổi (gieo, đi, hoàn tác, đổi tab, ván mới) thì số lượt
+//     tăng, nên mọi hẹn giờ cũ tự bỏ qua khi chạy.
+//   - Hẹn giờ của máy chỉ gieo và đi khi lượt đó thật sự là của máy.
+//   - Với người chơi: chỉ tự gieo khi bật "Tự gieo"; chỉ tự đi khi đúng một nước hợp lệ và bật "Tự đi khi chỉ có
+//     một nước". Không bao giờ chọn hộ khi người có từ 2 nước trở lên.
+
+export class LichTuDong {
+  /**
+   * @param {object} o
+   * @param {(tt, g, ds) => number} o.chonMay     máy chọn nước
+   * @param {() => object} o.caiDat               { tocDo (ms), tuGieo, tuDiMotNuoc, dangChoi }
+   * @param {(ketQua) => void} o.sauKhiDoi        gọi sau mỗi lần gieo hoặc đi (để vẽ lại, lưu ván)
+   * @param {Function} [o.hen] setTimeout          (thay được bằng đồng hồ giả khi kiểm thử)
+   * @param {Function} [o.huy] clearTimeout
+   */
+  constructor({ chonMay, caiDat, sauKhiDoi = () => {}, hen = (f, ms) => setTimeout(f, ms), huy = (id) => clearTimeout(id) }) {
+    this.chonMay = chonMay;
+    this.caiDat = caiDat;
+    this.sauKhiDoi = sauKhiDoi;
+    this.hen = hen;
+    this.huy = huy;
+    this.van = null;
+    this.soLuot = 0;
+    this.hens = new Set();
+    this.gieoChoTruoc = null;
+  }
+
+  /** Huỷ mọi hẹn giờ đang chờ. */
+  dung() {
+    this.soLuot++;
+    for (const id of this.hens) this.huy(id);
+    this.hens.clear();
+  }
+
+  datVan(van, gieoChoTruoc = null) {
+    this.dung();
+    this.van = van;
+    this.gieoChoTruoc = gieoChoTruoc;
+  }
+
+  _dat(f, ms) {
+    const so = this.soLuot;
+    const van = this.van;
+    const id = this.hen(() => {
+      this.hens.delete(id);
+      if (so !== this.soLuot || van !== this.van || !van || van.ketThuc || !this.caiDat().dangChoi) return;
+      f(van);
+    }, ms);
+    this.hens.add(id);
+  }
+
+  /** Gieo cho đội đang đi (dùng cho nút Gieo của người, và cho máy). */
+  gieo() {
+    const v = this.van;
+    if (!v || v.g || v.ketThuc) return null;
+    const ds = v.gieo(this.gieoChoTruoc);
+    this.gieoChoTruoc = null;
+    this.sauKhiDoi({ loai: 'gieo' });
+    this.tiep();
+    return ds;
+  }
+
+  /** Đi nước thứ i. */
+  di(i) {
+    const v = this.van;
+    if (!v || !v.ds) return null;
+    const kq = v.di(i);
+    this.sauKhiDoi({ loai: 'di', ...kq });
+    this.tiep();
+    return kq;
+  }
+
+  /** Người chơi đi: chỉ khi đang là lượt người. */
+  nguoiDi(i) {
+    const v = this.van;
+    if (!v || v.laMay() || !v.ds) return null;
+    return this.di(i);
+  }
+
+  /** Người bấm Gieo: chỉ khi đang là lượt người. */
+  nguoiGieo() {
+    const v = this.van;
+    if (!v || v.laMay()) return null;
+    return this.gieo();
+  }
+
+  /** Xếp bước tự động kế tiếp (huỷ mọi hẹn giờ cũ trước). */
+  tiep() {
+    this.dung();
+    const v = this.van;
+    const cd = this.caiDat();
+    if (!v || v.ketThuc || !cd.dangChoi) return;
+    if (v.laMay()) {
+      this._dat((van) => {
+        if (!van.laMay()) return;
+        if (!van.g) {
+          van.gieo(this.gieoChoTruoc);
+          this.gieoChoTruoc = null;
+          this.sauKhiDoi({ loai: 'gieo' });
+        }
+        const i = van.ds.length === 1 ? 0 : this.chonMay(van.tt, van.g, van.ds);
+        this._dat((van2) => {
+          if (!van2.laMay() || !van2.ds) return;
+          this.di(i);
+        }, Math.max(150, cd.tocDo * 0.6));
+      }, cd.tocDo);
+      return;
+    }
+    if (!v.g && cd.tuGieo) {
+      this._dat((van) => {
+        if (!van.laMay() && !van.g) this.gieo();
+      }, 500);
+    } else if (v.ds && v.ds.length === 1 && cd.tuDiMotNuoc) {
+      this._dat((van) => {
+        if (!van.laMay() && van.ds && van.ds.length === 1) this.di(0);
+      }, 900);
+    }
+  }
+}

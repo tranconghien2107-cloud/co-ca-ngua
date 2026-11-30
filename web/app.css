@@ -81,3 +81,11 @@ textarea { width: 100%; }
 .dong-luu .hang-nut button { min-height: 34px; padding: 4px 10px; }
 pre { white-space: pre-wrap; font-family: inherit; margin: 0; }
 dialog { border: 1px solid var(--vien); border-radius: 12px; max-width: 520px; width: 92vw; }
+
+#thanhDay { display: grid; gap: 8px; }
+/* Điện thoại: ghim nút Gieo, Gợi ý, Hoàn tác và danh sách nước ở đáy màn hình. */
+@media (max-width: 899px) {
+  #thanhDay { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: rgba(255, 255, 255, .97); border-top: 1px solid var(--vien); box-shadow: 0 -4px 14px rgba(0, 0, 0, .08); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); max-height: 42vh; overflow: auto; }
+  #thanhDay .hang-nut button { flex: 1; min-height: 48px; font-size: 1.05rem; }
+  #dsNuoc button { min-height: 44px; }
+}

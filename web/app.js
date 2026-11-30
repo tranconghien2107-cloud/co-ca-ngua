@@ -11,6 +11,7 @@ import { O_DUONG, oNac, O_GIUA, gocChuong, CO_CHUONG, toaDo, viTriTuO, MAU_DOI, 
 import { VanChoi, nguaCuaNuoc, dichCuaNgua, phatLaiBanGhi } from './dieu_khien.js';
 import { NhomWorker, phanTichNen, bangChoNguoiXem } from './phan_tich_nen.js';
 import { taoKho } from './kho.js';
+import { LichTuDong } from './tu_dong.js';
 
 const $ = (id) => document.getElementById(id);
 const SVG = 'http://www.w3.org/2000/svg';
@@ -114,7 +115,7 @@ function veBan(tt, tuyChon = {}) {
   for (let d = 0; d < 4; d++) {
     const [h, c] = gocChuong(d);
     tao('rect', { x: c + 0.15, y: h + 0.15, width: CO_CHUONG - 0.3, height: CO_CHUONG - 0.3, rx: 0.5, fill: MAU_NHAT[d], stroke: MAU_DOI[d], 'stroke-width': 0.08 }, nen);
-    const t = tao('text', { x: c + CO_CHUONG / 2, y: h + CO_CHUONG / 2 + 0.2, 'text-anchor': 'middle', 'font-size': 0.62, 'font-weight': 700, fill: MAU_DOI[d], opacity: 0.55 }, nen);
+    const t = tao('text', { x: c + CO_CHUONG / 2, y: h + CO_CHUONG - 0.3, 'text-anchor': 'middle', 'font-size': 0.5, 'font-weight': 700, fill: MAU_DOI[d], opacity: 0.55 }, nen);
     t.textContent = TEN_DOI[d];
   }
   // Đường vòng
@@ -244,7 +245,7 @@ function hienXucXac(g, doi = null) {
   const d = doi ?? 0;
   const [h, c] = gocChuong(d);
   o.style.left = ((c + CO_CHUONG / 2) / KICH_THUOC) * 100 + '%';
-  o.style.top = ((h + CO_CHUONG / 2 + 0.9) / KICH_THUOC) * 100 + '%';
+  o.style.top = ((h + CO_CHUONG / 2) / KICH_THUOC) * 100 + '%'; // hàng giữa chuồng, giữa hai hàng ngựa
 }
 
 function thongBao(chu) {
@@ -263,6 +264,15 @@ function veNhatKy(dong) {
 
 // ------------------------------------------------------------------ cập nhật theo chế độ
 
+/** Chừa chỗ ở đáy trang bằng đúng chiều cao thanh nút ghim (trên điện thoại), để không che nội dung. */
+function chuaChoThanhDay() {
+  requestAnimationFrame(() => {
+    const t = $('thanhDay');
+    const ghim = getComputedStyle(t).position === 'fixed' && t.getClientRects().length > 0;
+    document.body.style.paddingBottom = ghim ? t.offsetHeight + 8 + 'px' : '';
+  });
+}
+
 function capNhatTatCa() {
   for (const b of document.querySelectorAll('#thanhChe button')) b.classList.toggle('dang-chon', b.dataset.che === ung.che);
   $('dkChoi').classList.toggle('an', ung.che !== 'choi');
@@ -272,6 +282,7 @@ function capNhatTatCa() {
   if (ung.che === 'choi') capNhatChoi();
   else if (ung.che === 'sap') capNhatSap();
   else if (ung.che === 'van') capNhatXemLai();
+  chuaChoThanhDay();
 }
 
 function capNhatChoi() {
@@ -279,11 +290,16 @@ function capNhatChoi() {
   $('caiDatVan').classList.toggle('an', !!v);
   $('dangChoi').classList.toggle('an', !v);
   if (!v) {
-    const tt = taoVanMoi(0);
+    const tuSap = ung.theCoBatDau;
+    const tt = tuSap || taoVanMoi(0);
     veBan(tt);
-    veBangCo(tt, null, null);
-    hienXucXac(null);
-    thongBao('Chọn Người hoặc Máy cho từng đội rồi bắt đầu ván mới.');
+    veBangCo(tt, tuSap ? tt.luot : null, null);
+    hienCo(tt.co, false);
+    hienXucXac(tuSap ? ung.gieoBatDau : null, tt.luot);
+    $('nutVanMoi').textContent = tuSap ? 'Chơi tiếp từ thế cờ đã sắp' : 'Bắt đầu ván mới';
+    thongBao(tuSap
+      ? `Sẽ chơi tiếp từ thế cờ đã sắp, đến lượt ${TEN_DOI[tt.luot]}${ung.gieoBatDau ? `, cú gieo đầu là ${ung.gieoBatDau[0]}-${ung.gieoBatDau[1]}` : ''}. Chọn Người hoặc Máy cho từng đội rồi bấm nút bên dưới.`
+      : 'Chọn Người hoặc Máy cho từng đội rồi bắt đầu ván mới.');
     veNhatKy([]);
     $('dsNuoc').innerHTML = '';
     return;
@@ -341,7 +357,7 @@ function toSangNuoc(n, doi) {
 function batDauVan() {
   const vaiTro = [...document.querySelectorAll('#chonVaiTro select')].map((s) => s.value);
   ung.van = new VanChoi({ vaiTro, xucXac, tap: $('cheDoTap').checked, theCo: ung.theCoBatDau || null });
-  ung.gieoChoTruoc = ung.theCoBatDau ? ung.gieoBatDau : null;
+  lich.datVan(ung.van, ung.theCoBatDau ? ung.gieoBatDau : null);
   ung.theCoBatDau = null;
   ung.gieoBatDau = null;
   ung.idVan = 'van-' + Date.now();
@@ -357,50 +373,29 @@ function tocDo() {
   return +$('tocDo').value;
 }
 
-/** Tự động: máy đi, tự gieo, tự đi khi chỉ có một nước. */
+// Lịch tự động (máy đi, tự gieo, tự đi một nước). Mọi hẹn giờ cũ tự bỏ khi có thay đổi (KĐ3-01).
+const lich = new LichTuDong({
+  chonMay,
+  caiDat: () => ({ tocDo: tocDo(), tuGieo: $('tuGieo').checked, tuDiMotNuoc: $('tuDiMotNuoc').checked, dangChoi: ung.che === 'choi' && !!ung.van }),
+  sauKhiDoi: (kq) => {
+    ung.goiY = null;
+    if (kq.loai === 'di') {
+      dungPhanTich();
+      capNhatTatCa();
+      if (kq.suKien.some((s) => s.loai === 'co')) hienCo(ung.van.tt.co);
+      luuVan();
+    } else capNhatTatCa();
+  },
+});
+
 function buocTiep() {
-  clearTimeout(ung.hen);
-  const v = ung.van;
-  if (!v || v.ketThuc || ung.che !== 'choi') return;
-  if (v.laMay()) {
-    ung.hen = setTimeout(() => {
-      if (!v.g) gieo_();
-      if (!v.ds) return;
-      const i = v.ds.length === 1 ? 0 : chonMay(v.tt, v.g, v.ds);
-      ung.hen = setTimeout(() => di_(i), Math.max(150, tocDo() * 0.6));
-    }, tocDo());
-    return;
-  }
-  if (!v.g && $('tuGieo').checked) ung.hen = setTimeout(() => gieo_(), 500);
-  else if (v.ds && v.ds.length === 1 && $('tuDiMotNuoc').checked) ung.hen = setTimeout(() => di_(0), 900);
+  lich.tiep();
 }
-
 function gieo_() {
-  const v = ung.van;
-  if (!v || v.g || v.ketThuc) return;
-  v.gieo(ung.gieoChoTruoc);
-  ung.gieoChoTruoc = null;
-  ung.goiY = null;
-  capNhatTatCa();
-  buocTiep();
+  lich.nguoiGieo();
 }
-
 function nguoiDi_(i) {
-  const v = ung.van;
-  if (!v || v.laMay() || !v.ds) return;
-  di_(i);
-}
-
-function di_(i) {
-  const v = ung.van;
-  if (!v || !v.ds) return;
-  dungPhanTich();
-  const { suKien } = v.di(i);
-  ung.goiY = null;
-  capNhatTatCa();
-  if (suKien.some((s) => s.loai === 'co')) hienCo(v.tt.co);
-  luuVan();
-  buocTiep();
+  lich.nguoiDi(i);
 }
 
 /** Chạm vào ngựa trên bàn cờ. */
@@ -408,7 +403,7 @@ function chamNgua(d, h) {
   const v = ung.van;
   if (ung.che !== 'choi' || !v || !v.ds || v.laMay()) return;
   const cacNuoc = v.ds.map((n, i) => ({ n, i })).filter(({ n }) => nguaCuaNuoc(n, v.tt.luot).some(([a, b]) => a === d && b === h));
-  if (cacNuoc.length === 1) di_(cacNuoc[0].i);
+  if (cacNuoc.length === 1) nguoiDi_(cacNuoc[0].i);
   else if (cacNuoc.length > 1) {
     thongBao(`Ngựa ${h + 1} có ${cacNuoc.length} cách đi, chọn trong danh sách bên dưới.`);
     const k = $('dsNuoc');
@@ -501,7 +496,7 @@ function soVanHienTai() {
 function goiY() {
   const v = ung.van;
   if (!v || !v.ds || v.ds.length < 2) return;
-  clearTimeout(ung.hen);
+  lich.dung();
   const tt = saoChep(v.tt);
   const g = v.g.slice();
   const ds = v.ds;
@@ -807,7 +802,7 @@ function datTocDoChu() {
 function ganSuKien() {
   for (const b of document.querySelectorAll('#thanhChe button')) {
     b.addEventListener('click', async () => {
-      clearTimeout(ung.hen);
+      lich.dung();
       dungPhanTich();
       $('khungPhanTich').classList.add('an');
       ung.che = b.dataset.che;
@@ -822,7 +817,7 @@ function ganSuKien() {
   $('nutGieo').addEventListener('click', gieo_);
   $('nutGoiY').addEventListener('click', goiY);
   $('nutHoanTac').addEventListener('click', () => {
-    clearTimeout(ung.hen);
+    lich.dung();
     dungPhanTich();
     if (ung.van?.hoanTac()) {
       ung.goiY = null;
@@ -834,7 +829,7 @@ function ganSuKien() {
     }
   });
   $('nutKetThucVan').addEventListener('click', () => {
-    clearTimeout(ung.hen);
+    lich.datVan(null);
     dungPhanTich();
     ung.van = null;
     $('khungPhanTich').classList.add('an');
@@ -886,9 +881,9 @@ function ganSuKien() {
     ung.theCoBatDau = { ...saoChep(ung.sap), thang: null };
     ung.gieoBatDau = cuGieoSap();
     ung.che = 'choi';
+    lich.datVan(null);
     ung.van = null;
     capNhatTatCa();
-    thongBao('Chọn Người hoặc Máy cho từng đội rồi bấm "Bắt đầu ván mới" để chơi tiếp từ thế cờ đã sắp.');
   });
   $('nutLuuTheCo').addEventListener('click', async () => {
     if (!ung.kho) return;

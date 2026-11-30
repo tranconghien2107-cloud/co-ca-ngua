@@ -90,3 +90,11 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 - Chạy thử thật trên Chrome (không giao diện) bằng kịch bản tự động: chơi, gợi ý, chạm ngựa, hoàn tác, kéo thả, phân tích, xem lại và đánh giá ván. Không có lỗi trên trang.
 
 **Chưa làm**: đưa lên GitHub Pages (cần tài khoản của anh Hiền).
+
+## 30/11/2026 (phiên 2, tiếp): Sửa giai đoạn 3 theo kiểm định (KĐ3-01 đến KĐ3-04)
+
+- KĐ3-01 (lỗi nặng): máy tự gieo và tự chọn nước thay người. Lịch tự động tách ra `web/tu_dong.js`: mọi hẹn giờ mang số lượt lúc đặt, có thay đổi thì hẹn giờ cũ tự bỏ; hẹn giờ máy kiểm lại lượt có phải của máy; người chỉ được tự gieo khi bật Tự gieo, chỉ tự đi khi đúng một nước. Thêm 3 test với đồng hồ giả (30 seed thế cờ của kiểm định, đổi tab, bỏ ván, tự gieo). Chạy lại tái hiện của kiểm định trên Chrome: chờ 20 giây, không có nước nào của Đỏ.
+- KĐ3-02: xúc xắc đặt ở hàng giữa chuồng, tên đội xuống đáy chuồng, không che ngựa.
+- KĐ3-03: trên điện thoại, nút Gieo, Gợi ý, Hoàn tác và danh sách nước ghim ở đáy màn hình.
+- KĐ3-04: "Chơi tiếp từ thế cờ này" vẽ đúng thế cờ đã sắp, ghi rõ sẽ chơi tiếp từ đó.
+- `npm test` 102/102 đạt.

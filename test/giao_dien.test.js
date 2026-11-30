@@ -104,3 +104,87 @@ test('Chơi tiếp từ thế cờ đã sắp: dùng cú gieo chọn sẵn, ng�
   assert.deepEqual(phatLaiBanGhi(van.banGhi()).cuoi, van.tt);
   assert.equal(maTheCo(phatLaiBanGhi(van.banGhi()).cacBuoc[0].tt), ma);
 });
+
+import { LichTuDong } from '../web/tu_dong.js';
+
+/** Đồng hồ giả: chạy hết các hẹn giờ theo thời gian. */
+function dongHoGia() {
+  let bay = 0, so = 0;
+  const hang = new Map();
+  return {
+    hen: (f, ms) => { hang.set(++so, { f, luc: bay + ms }); return so; },
+    huy: (id) => hang.delete(id),
+    toi(ms) {
+      const dich = bay + ms;
+      for (;;) {
+        let tot = null;
+        for (const [id, x] of hang) if (x.luc <= dich && (!tot || x.luc < tot[1].luc)) tot = [id, x];
+        if (!tot) break;
+        hang.delete(tot[0]);
+        bay = tot[1].luc;
+        tot[1].f();
+      }
+      bay = dich;
+    },
+  };
+}
+
+function taoLich(van, caiDat) {
+  const dh = dongHoGia();
+  const lich = new LichTuDong({ chonMay: taoChonNuoc(), caiDat: () => ({ tocDo: 700, tuGieo: false, tuDiMotNuoc: true, dangChoi: true, ...caiDat }), hen: dh.hen, huy: dh.huy });
+  return { dh, lich };
+}
+
+test('KĐ3-01: người chơi với 3 máy, người không bấm gì thì máy không gieo hộ, không đi hộ', () => {
+  // Thế cờ của kiểm định: Xanh đi trước, Đỏ có 2 ngựa trên đường.
+  const tt = { ngua: [[10, 20, -1, -1], [5, -1, -1, -1], [-1, -1, -1, -1], [-1, -1, -1, -1]], co: [300, 300, 300, 300], thau: null, luot: 1, thang: null };
+  for (let seed = 1; seed <= 30; seed++) {
+    const van = new VanChoi({ vaiTro: ['nguoi', 'may', 'may', 'may'], xucXac: new XucXacSeed(seed), theCo: tt });
+    const { dh, lich } = taoLich(van);
+    lich.datVan(van);
+    lich.tiep();
+    dh.toi(60_000);
+    assert.equal(van.tt.luot, 0, `seed ${seed}: đến lượt Đỏ`);
+    assert.equal(van.g, null, `seed ${seed}: không ai gieo hộ Đỏ`);
+    assert.ok(van.ghi.buoc.every(([doi]) => doi !== 0), `seed ${seed}: không có nước nào của Đỏ`);
+    // Người bấm Gieo: có từ 2 nước trở lên thì máy không chọn hộ.
+    const ds = lich.nguoiGieo();
+    dh.toi(60_000);
+    if (ds.length > 1) {
+      assert.ok(van.g, `seed ${seed}: vẫn chờ người chọn`);
+      assert.ok(van.ghi.buoc.every(([doi]) => doi !== 0));
+    }
+  }
+});
+
+test('KĐ3-01: hẹn giờ của lượt máy cũ không chạy sau khi đổi tab, ván mới hoặc hoàn tác', () => {
+  const van = new VanChoi({ vaiTro: ['may', 'may', 'may', 'may'], xucXac: new XucXacSeed(9) });
+  const cd = { dangChoi: true };
+  const { dh, lich } = taoLich(van, cd);
+  lich.caiDat = () => ({ tocDo: 700, tuGieo: false, tuDiMotNuoc: true, ...cd });
+  lich.datVan(van);
+  lich.tiep();
+  dh.toi(5000);
+  const daDi = van.ghi.buoc.length;
+  assert.ok(daDi > 0);
+  cd.dangChoi = false; // sang tab khác
+  dh.toi(60_000);
+  assert.equal(van.ghi.buoc.length, daDi);
+  lich.datVan(null); // bỏ ván
+  cd.dangChoi = true;
+  dh.toi(60_000);
+  assert.equal(van.ghi.buoc.length, daDi);
+});
+
+test('Tự gieo cho người chỉ gieo, chỉ tự đi khi đúng một nước', () => {
+  for (let seed = 1; seed <= 30; seed++) {
+    const van = new VanChoi({ vaiTro: ['nguoi', 'nguoi', 'nguoi', 'nguoi'], xucXac: new XucXacSeed(seed) });
+    const { dh, lich } = taoLich(van, { tuGieo: true, tuDiMotNuoc: true });
+    lich.datVan(van);
+    lich.tiep();
+    dh.toi(120_000);
+    // Dừng lại đúng ở lần gieo có từ 2 nước trở lên, chờ người chọn.
+    assert.ok(van.g && van.ds.length > 1, `seed ${seed}`);
+    for (const [doi, a, b, i] of van.ghi.buoc) assert.equal(i, 0);
+  }
+});
