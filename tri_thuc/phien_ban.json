@@ -1,0 +1,19 @@
+{
+  "phienBanLuat": "1.0.0",
+  "phienBanEngine": "0.1.0",
+  "mayManhNhat": null,
+  "ghiChu": "Giai đoạn 1: mới có engine luật và máy đi ngẫu nhiên dùng để kiểm thử. Chưa có máy chơi nào được rèn luyện.",
+  "diemLuatChuaXacNhan": [
+    {
+      "thamSo": "gieoTiepKhiKhongCoNuoc",
+      "giaTriTam": true,
+      "cauHoi": "Gieo đôi hoặc 1-6 mà không có nước đi hợp lệ thì có được gieo tiếp không?"
+    },
+    {
+      "thamSo": "daHetKhiKhongPhaiDoi",
+      "giaTriTam": true,
+      "cauHoi": "Gieo không phải đôi mà nhiều ngựa mình cùng cách ngựa địch đúng tổng: tất cả có phải cùng đá không?"
+    }
+  ],
+  "capNhat": "2026-11-30"
+}

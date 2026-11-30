@@ -1,0 +1,20 @@
+{
+  "ghiChu": "Giả thuyết mẹo của chủ dự án (YEU_CAU.md mục 5). Trạng thái: chua_kiem | dang_kiem | xac_nhan | bac_bo | phu_thuoc_tinh_huong. Mỗi kết luận phải có số cỏ kỳ vọng, sai số, số ván và phiên bản máy.",
+  "giaThuyet": [
+    { "ma": "A1", "nhom": "Mở chuồng", "noiDung": "Có nên ưu tiên mở chuồng (đi con ở ô ra quân để ra thêm quân) không?", "trangThai": "chua_kiem", "bangChung": [], "lichSu": [] },
+    { "ma": "A2", "nhom": "Mở chuồng", "noiDung": "Đã có 2 quân, đội bạn chưa ai có quân: chạy ngựa đầu về nhanh hay mở chuồng thêm? Khi địch đã có quân thì sao?", "trangThai": "chua_kiem", "bangChung": [], "lichSu": [] },
+    { "ma": "A3", "nhom": "Mở chuồng", "noiDung": "Nên mở chuồng khi gieo số nhỏ (2–5), vừa (6–8) hay lớn (9–12)?", "trangThai": "chua_kiem", "bangChung": [], "lichSu": [] },
+    { "ma": "B1", "nhom": "Đầu đàn hay đi bầy", "noiDung": "Nhiều quân thì đi theo bầy bảo vệ nhau, hay chạy từng con đầu đàn cho xa rồi về được con nào hay con đó?", "trangThai": "chua_kiem", "bangChung": [], "lichSu": [] },
+    { "ma": "C1", "nhom": "Chạy hay chặn", "noiDung": "Địch cách 6 ô (dễ mất 4 cỏ do 6-6): chạy ngay hay có lúc nên đứng chặn?", "trangThai": "chua_kiem", "bangChung": [], "lichSu": [] },
+    { "ma": "C2", "nhom": "Chạy hay chặn", "noiDung": "Ra nhiều quân chặn trước ô ra quân rồi lùa đá địch, hay để địch tự đá nhau?", "trangThai": "chua_kiem", "bangChung": [], "lichSu": [] },
+    { "ma": "C3", "nhom": "Chạy hay chặn", "noiDung": "Có nên mở đường cho địch qua để mình dễ về chuồng?", "trangThai": "chua_kiem", "bangChung": [], "lichSu": [] },
+    { "ma": "D1", "nhom": "Số quân địch phía sau", "noiDung": "Địch có 1 quân phía sau (ví dụ cách 7 ô) khác gì địch có 2 quân (điều chỉnh được khoảng cách)?", "trangThai": "chua_kiem", "bangChung": [], "lichSu": [] },
+    { "ma": "E1", "nhom": "Đá nối nhiều màu", "noiDung": "Sát sau là Xanh, sau nữa là Đỏ, cách 2 ô là Vàng: rủi ro đá nối cao nhưng 1-1 khó ra. Tránh hay đứng chặn?", "trangThai": "chua_kiem", "bangChung": [], "lichSu": [] },
+    { "ma": "F1", "nhom": "Ngựa già", "noiDung": "Gieo ra số chỉ vào được nấc thấp (2, 3) thì vào luôn hay chờ, đi con khác?", "trangThai": "chua_kiem", "bangChung": [], "lichSu": [] },
+    { "ma": "F2", "nhom": "Ngựa già", "noiDung": "Có địch phía sau cách 1, 2, 3 ô thì quyết định vào chuồng thay đổi thế nào?", "trangThai": "chua_kiem", "bangChung": [], "lichSu": [] },
+    { "ma": "F3", "nhom": "Ngựa già", "noiDung": "Đang chờ Thầu mà địch sát sau: có nên vào nấc 4, 5, bỏ Thầu không?", "trangThai": "chua_kiem", "bangChung": [], "lichSu": [] },
+    { "ma": "F4", "nhom": "Ngựa già", "noiDung": "Khi nào nên chủ động chấp nhận sập 1 để vào chuồng an toàn?", "trangThai": "chua_kiem", "bangChung": [], "lichSu": [] },
+    { "ma": "G1", "nhom": "Chặn chuồng địch", "noiDung": "Đứng ngay sau ô ra quân của địch để họ khó đi, khó ra quân, dễ bị buộc đá tự hại: có lợi không?", "trangThai": "chua_kiem", "bangChung": [], "lichSu": [] },
+    { "ma": "G2", "nhom": "Chặn chuồng địch", "noiDung": "Nên dùng con đầu hay con thứ hai để chặn chuồng địch?", "trangThai": "chua_kiem", "bangChung": [], "lichSu": [] }
+  ]
+}
