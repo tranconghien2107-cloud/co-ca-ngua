@@ -8,6 +8,84 @@ node --test "test_kiem_dinh/*.test.js"
 
 ---
 
+## Giai đoạn 2: Bộ phân tích nước đi (kiểm trên commit 9b00785, ngày 30/11/2026)
+
+### Kết luận: **CẦN SỬA** (4 việc, không việc nào đụng tới engine luật)
+
+Phần lõi chạy đúng:
+- Cỏ kỳ vọng tính đúng. Tôi ước lượng lại độc lập (xúc xắc khác hẳn, mỗi nước chạy riêng), kết quả khớp trong mức nhiễu.
+- Khả năng bị đá bởi **từng đội địch riêng** đúng như được tính chính xác.
+- Lời giải thích không lộ xác suất thắng hay sai số.
+- Kho tri thức cộng dồn đúng và tách riêng theo luật.
+
+Còn 4 chỗ phải sửa: con số rủi ro khi gộp 3 đội, rủi ro báo cho nước còn được gieo tiếp, vân tay mã trong kho tri thức, và phần "yếu tố khác" đang thiếu.
+
+### Đã chạy
+
+| Hạng mục | Kết quả |
+|---|---|
+| `npm test` | 89/89 đạt |
+| Test kiểm định giai đoạn 1 | 29/29 đạt. Thư mục `test_kiem_dinh/` còn nguyên, luồng xây dựng không sửa gì |
+| Test kiểm định giai đoạn 2 (`test_kiem_dinh/phan_tich_kd.test.js`) | 3 đạt. 2 bài để `todo` cho KĐ2-01 và KĐ2-02: vẫn báo lỗi nhưng không làm hỏng lần chạy |
+| Rủi ro từng đội riêng: 30 thế cờ lấy từ ván thật, 63 ngựa × 3 đội, so với mô phỏng độc lập 20.000 lần (`test_kiem_dinh/rui_ro_mc.js`) | Lệch nhiều nhất 0,6 điểm %, nằm trong mức nhiễu của mô phỏng. **Đạt** |
+| Rủi ro gộp 3 đội: cùng 63 ngựa, so với mô phỏng 3 đội đi nối tiếp đúng thứ tự | Trung bình gần như không lệch (0,04 điểm %), nhưng có ngựa lệch tới 3,8 điểm %. 3 trên 63 ngựa lệch quá 2 điểm %, có cả lệch lên lẫn lệch xuống. Xem KĐ2-01 |
+| Cỏ kỳ vọng: thế cờ Thầu (gieo 4-5) và thế cờ chạy hay đứng (gieo 2-3), so với ước lượng độc lập 3.000 ván mỗi nước | Khớp: 309,15 so với 309,67, và 308,11 so với 308,01 (sai số khoảng ±1,4) |
+| `npm run phan-tich` trên 2 thế cờ mẫu, có `--khong-luu` | Lời giải thích có lợi thế bằng cỏ so với từng nước, có ngắn hạn và dài hạn. Chênh 0,3 cỏ thì hiện đúng "gần như ngang nhau". Không ghi gì vào `tri_thuc/` |
+| Kho tri thức | Khoá theo `máy@luật`. Đổi luật thì kết quả cũ bị đánh dấu lỗi thời và làm lại từ 0. Danh sách nước khác thì không trộn. Lần chạy sau đi tiếp chỉ số mô phỏng, nên 2 lần 30 ván cho đúng kết quả 1 lần 60 ván. Số liệu luật 1.0.0 đã đổi tên thành `_loi_thoi`. Giả thuyết C1 có ghi số ván, máy và luật. **Đạt** |
+
+### Lỗi phải sửa
+
+**KĐ2-01. Rủi ro gộp 3 đội lệch tới gần 4 điểm %, trong khi yêu cầu ghi là "chính xác".**
+
+- Vì sao lệch: `src/rui_ro.js:98` gộp 3 đội theo công thức 1 − (1 − p1)(1 − p2)(1 − p3). Mỗi p được tính trên thế cờ hiện tại, nên bỏ qua việc đội đi trước có thể đá ngựa, chắn đường hay mở đường cho đội đi sau. Luồng xây dựng đã tự ghi chú điểm này.
+- Mức lệch đo được: trung bình gần 0, nhưng có ngựa lệch tới 3,8 điểm %, tức sai khoảng 20–35% so với con số thật.
+- Vì sao phải sửa: YEU_CAU mục 3.C.1 yêu cầu xác suất bị đá ở lượt sau phải tính chính xác. Người chơi nhìn thấy con số này, ví dụ "ngựa 2 có khả năng bị đá 17%".
+- Tái hiện (test `KĐ2-01`, đang để `todo`):
+  - Thế cờ `[[61,15,0,-1],[61,35,17,60],[61,45,35,-1],[61,59,57,6]]`, Đỏ vừa đi xong. Ngựa Đỏ ở ô 15: `khaNangBiDa` báo 17,1% (toàn bộ do Vàng). Mô phỏng 3 đội đi nối tiếp (Xanh, Vàng, rồi Lục) cho khoảng 13,3–13,7%.
+  - Lệch theo chiều ngược lại: thế cờ `[[61,38,25,-1],[58,55,0,-1],[61,34,6,-1],[61,18,5,21]]`, ngựa ở ô 25. `khaNangBiDa` báo 7,8%, con số thật là 10,5%.
+- Cách sửa (gợi ý):
+  - Duyệt nối tiếp: lấy phân bố kết cục của đội đi trước (đã gộp các kết cục trùng). Với mỗi kết cục thì duyệt đội thứ hai, rồi đến đội thứ ba. Ngựa mình bị đá ở bước nào cũng tính.
+  - Được cắt nhánh khi đội đi sau không còn ngựa nào chạm được ngựa mình.
+  - Định nghĩa lại phần `theoDoi` là "khả năng bị đội e đá, theo đúng thứ tự đi", để cộng các phần lại khớp với `tong`.
+  - Nếu không làm chính xác được thì phải ghi chữ "khoảng" và sửa câu chữ trong yêu cầu. Việc này cần anh Hiền đồng ý.
+
+**KĐ2-02. Nước còn được gieo tiếp vẫn bị báo "ở lượt sau bị đá x%", như thể địch được đi ngay.**
+
+- Vì sao sai: `scripts/phan_tich.js:383` gọi `khaNangBiDa` trên thế cờ ngay sau nước đi. Nếu nước đó dùng cú gieo đôi hoặc 1-6 thì mình còn được gieo tiếp (`tt.luot` vẫn là đội mình). Mình còn đi thêm trước khi địch đi, nên con số đó không phải là "lượt sau".
+- Tái hiện (test `KĐ2-02`, đang để `todo`): chạy `npm run phan-tich -- --the tri_thuc/the_co/mau/o_tam_gieo_1_1.json --gieo 1-1 --khong-luu`. Nước tốt nhất là ra quân, sau đó được gieo tiếp. Lời giải thích vẫn ghi "Sau nước này, ở lượt sau: ngựa 1 (tâm) có khả năng bị đá 3%…".
+- Cách sửa (gợi ý): với nước còn gieo tiếp, tính rủi ro sau khi mình đi hết lượt. Tức là duyệt 36 khả năng gieo của chính mình theo máy v001, rồi mới tới địch. Cách đơn giản hơn là ghi rõ: "mình còn được gieo tiếp; nếu ngựa vẫn đứng ở đây thì…".
+
+**KĐ2-03. Kho tri thức thế cờ không lưu vân tay mã, nên có thể trộn số liệu cũ với mới.**
+
+- Vì sao sai: `src/tri_thuc.js:188` dùng khoá dạng `v001@luat1.1.0`. Dòng 196 có so danh sách nước. Nhưng nếu sửa cách tính cỏ, sửa `src/may.js` (ví dụ chỉnh trọng số mà vẫn giữ tên v001) hay sửa `src/phan_tich.js`, thì danh sách nước vẫn như cũ. Lần chạy sau sẽ cộng dồn số liệu mới vào số liệu cũ mà không báo gì.
+- Lỗi này cùng loại với KĐ1-02, và trái với YEU_CAU mục 4.2: sửa lỗi engine thì phải đánh dấu kết quả cũ là lỗi thời.
+- Tái hiện:
+  1. Chạy `npm run phan-tich -- --the tri_thuc/the_co/mau/chay_hay_dung.json --gieo 2-3 --van 100`.
+  2. Đổi một trọng số trong `MAY_V001`.
+  3. Chạy lại lệnh ở bước 1. `soVanCongDon` vẫn tăng tiếp từ số cũ.
+- Cách sửa (gợi ý): lưu vân tay sha256 của `src/engine.js`, `src/luat.config.js`, `src/may.js`, `src/phan_tich.js`, `src/rng.js` vào từng phần kết quả. Vân tay lệch thì đánh dấu lỗi thời và làm lại. Nên kiểm thêm trọng số trong `tri_thuc/may_choi/v001.json` có khớp với `MAY_V001` không (hiện đang khớp).
+
+**KĐ2-04. Mục "Yếu tố khác" (YEU_CAU 3.C.1) gần như không bao giờ hiện, và chưa nói địch có mấy con phía sau.**
+
+- Yêu cầu: YEU_CAU 3.C.1 ghi "Các yếu tố khác đáng chú ý, ví dụ ngựa nào đang nằm trong tầm đá của địch, địch có mấy con phía sau."
+- Hiện tại: `giai_thich.js:171-182` chỉ có 2 câu. Một là nước thu được nhiều cỏ ngay mà về sau kém hơn. Hai là nước để ngựa trong tầm đá mà vẫn lợi hơn. Cả 3 thế cờ mẫu đều không hiện mục này.
+- Cách sửa (gợi ý): thêm các câu về:
+  - số ngựa địch phía sau trong 12 ô của từng ngựa mình (đội nào, cách mấy ô);
+  - ngựa mình nào đứng trong 12 ô trước ô ra quân của địch (dễ bị địch buộc ra quân đá);
+  - đội nào sắp lên Thầu.
+
+### Nên làm (không chặn)
+
+- **KĐ2-05. Chú thích về cắt nhánh trong `rui_ro.js` chưa đúng hẳn.**
+  - Bước cắt nhánh (`diemCat`) giả định mỗi lần gieo đi tối đa 12 ô. Nhưng đá dây chuyền qua ngựa của đội thứ ba có thể đi xa hơn 12 ô trong một lần gieo.
+  - Ở lần gieo đầu, giới hạn là 60 ô nên không sao. Chỉ ở lần gieo tiếp thứ 4, thứ 5 mới có thể cắt nhầm, ảnh hưởng dưới 0,1 điểm %.
+  - Nên sửa chú thích "Cắt tỉa không làm sai kết quả", hoặc tính giới hạn theo tầm của đá dây chuyền.
+- **KĐ2-06. Chế độ chưa gieo cho kết quả hơi cao hơn thật.** Chế độ này lấy nước có cỏ kỳ vọng cao nhất cho từng cú gieo rồi tính trung bình. Lấy số lớn nhất trong các ước lượng có nhiễu thì luôn hơi cao, nhất là khi nhiều nước ngang nhau. Nên ghi chú điểm này, hoặc dùng một nửa số ván để chọn nước và nửa còn lại để tính giá trị.
+- **KĐ2-07. Nên hỏi anh Hiền có muốn ngưỡng "ngang nhau" thực tế không.** Hiện "ngang nhau" chỉ dựa vào sai số thống kê. Chạy đủ nhiều ván thì chênh 0,2 cỏ cũng thành "hơn khoảng +0,2 cỏ". Có thể thêm ngưỡng, ví dụ chênh dưới 0,5 cỏ thì luôn ghi là ngang nhau.
+- **KĐ2-08. Giai đoạn 3 không được hiện `saiSo` và `tiLeThang`.** Đầu ra `--json` (`bangKyThuat`) và các file trong `tri_thuc/the_co/` có hai trường này. Lưu bên trong như vậy là đúng yêu cầu, nhưng giao diện không được hiện chúng lên.
+
+---
+
 ## Giai đoạn 1, kiểm lại lần 3, luật 1.1.0 (commit 7ee8851, ngày 30/11/2026)
 
 ### Kết luận: **ĐẠT**. Được sang giai đoạn 2.
