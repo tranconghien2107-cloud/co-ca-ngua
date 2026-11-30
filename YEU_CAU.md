@@ -258,4 +258,22 @@ Chủ dự án đưa ra từ kinh nghiệm chơi, sẽ còn bổ sung thêm. M�
 | 4 | Phòng thí nghiệm (D): giải đấu máy, tự điều chỉnh, kiểm chứng giả thuyết (mục 5), báo cáo mẹo | `MEO_UU_TIEN.md` có kết luận bằng số |
 | 5 | Cài máy mạnh nhất vào chế độ chơi và nút gợi ý. Lặp lại vòng rèn luyện qua nhiều phiên | Máy mới thắng máy cũ có ý nghĩa thống kê |
 
+### 6.3. Tham khảo giao diện cho giai đoạn 3 (chủ dự án gửi ngày 30/11/2026)
+
+Ảnh: `tham_khao/giao_dien_tham_khao_1.png`, chụp một app cờ cá ngựa trên điện thoại. **Chỉ để tham khảo, không làm theo y hệt**: không sao chép hình ảnh, thương hiệu hay bố cục của app đó, mà chọn những ý hợp với luật và chức năng riêng của dự án này.
+
+Những ý đáng tham khảo:
+- Bàn cờ hình chữ thập, 4 góc 4 màu, mỗi góc là chuồng xuất phát của một đội. Ô ra quân của mỗi đội tô màu đội, có mũi tên chỉ chiều đi.
+- Chuồng đích là dãy 6 ô màu đội, đánh số nấc 1–6, đi vào tâm bàn cờ (giữa bàn có biểu tượng cúp).
+- Ngựa có vòng sáng phía trên để báo ngựa nào đi được. Có thể dùng cách tương tự để tô sáng nước hợp lệ (mục 3.A).
+- Xúc xắc lớn, dễ thấy, đặt ở góc của đội đang đến lượt, có hình bàn tay gợi ý chạm để gieo.
+- Biểu tượng nhỏ ở mỗi góc cho biết vị trí đó là Người hay Máy.
+- Hàng nút lớn ở dưới cùng, dễ bấm bằng ngón cái: âm thanh, gieo, tự đi quân, xếp hạng, cài đặt, thoát.
+
+Những điểm cần làm khác cho hợp dự án:
+- App mẫu không hiển thị cỏ. Dự án này cần hiện cỏ của 4 đội ngay cạnh góc mỗi đội, có số +/− đỏ xanh nhấp nháy (mục 3.A).
+- Phần trang trí phía trên bàn cờ trong ảnh nên dùng cho thông tin có ích: cỏ, mốc đã chốt, Thầu, nhật ký diễn biến, và khung phân tích nước đi (mục 3.C.1).
+- Thêm nút Gợi ý nước tối ưu, Hoàn tác, Sắp thế cờ. Không có quảng cáo.
+- Số ô và vị trí ô ra quân, tâm, chuồng đích phải đúng mã hoá của engine (56 ô, mỗi đội 14 ô, tâm ở bước 55).
+
 Sau khi có giao diện, chủ dự án sẽ tự chơi khoảng 20 ván trở lên. Mục đích: kiểm tra luật, so sánh nước đi của người với máy, và dựng máy mô phỏng người thật.
