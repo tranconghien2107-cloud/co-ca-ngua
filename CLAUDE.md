@@ -24,4 +24,7 @@ Theo bước của chính đội đó: -1 chuồng xuất phát, 0..55 trên đ�
 ```
 npm test
 npm run mo-phong-ngau-nhien -- --van 100000 --seed 20261130
+node --test "test_kiem_dinh/*.test.js"
 ```
+
+Script mô phỏng chỉ dùng checkpoint để chạy tiếp một đợt bị ngắt giữa chừng. Đợt đã chạy xong, hoặc mã trong `src/` hay script đã đổi (so bằng vân tay sha256), thì luôn chạy lại từ đầu. Thêm `--chay-lai` để luôn bỏ checkpoint.

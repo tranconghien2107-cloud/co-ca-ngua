@@ -20,3 +20,10 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
   - Tỉ lệ ván có Thầu: 47,4% (máy ngẫu nhiên, chỉ để tham khảo, không phải tri thức chiến thuật).
 
 **Kết luận chiến thuật**: chưa có (giai đoạn 1 chưa phân tích nước đi).
+
+**Sửa theo kiểm định (KIEM_DINH.md, Cần sửa)**
+- KĐ1-02 đã sửa: script mô phỏng không còn trả lại kết quả cũ. Checkpoint lưu vân tay sha256 của mã engine, luật, xúc xắc và script. Đợt đã xong, khác vân tay, hoặc có `--chay-lai` thì chạy lại từ đầu; chạy tiếp từ checkpoint dở thì in cảnh báo. Đã thử: ngắt giữa chừng rồi chạy tiếp cho kết quả trùng với chạy lại từ đầu.
+- Chạy lại 100.000 ván (seed 20261130, vân tay 828c0e09c6c022b4): kết quả trùng từng con số với lần đầu, 0 lỗi, 0 treo.
+- KĐ1-04 đã sửa câu "đá được ngựa thì không được thêm lượt" trong `YEU_CAU.md` cho khớp luật.
+- KĐ1-05: chú thích `tamBuocRaQuan` ghi rõ cách hiểu hiện tại (xét 12 ô sau lưng ô ra quân) và việc chưa được xác nhận.
+- Còn chờ chủ dự án: KĐ1-01 (hướng xét buộc ra quân), KĐ1-03 (đá bằng 1-6 có gieo tiếp không; file Word ghi là có).

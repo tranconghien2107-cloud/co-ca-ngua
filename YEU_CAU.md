@@ -50,7 +50,7 @@
 - **Trong chuồng** thì lên từng nấc một, không vượt nấc.
   - Lên nấc k+1 khi tổng xúc xắc đúng bằng k+1.
   - Gieo đôi bất kỳ thì được nhích lên 1 nấc. Gieo 1-6 thì không dùng để nhích.
-- **Gieo thêm lượt** khi ra đôi hoặc 1-6, không giới hạn số lần liên tiếp. Đá được ngựa thì không được thêm lượt. Không có nước đi hợp lệ thì mất lượt.
+- **Gieo thêm lượt** khi ra đôi hoặc 1-6, không giới hạn số lần liên tiếp. Quyền gieo thêm chỉ phụ thuộc cú gieo: đá được ngựa không cho thêm lượt (đá bằng số thường thì hết lượt; đá bằng đôi hoặc 1-6 thì vẫn gieo tiếp như thường). Gieo số thường mà không có nước đi hợp lệ thì mất lượt.
 - Gieo đôi hoặc 1-6 mà **không có nước hợp lệ thì vẫn được gieo tiếp**. Gieo số thường mà không có nước thì mất lượt.
 - **Không giới hạn số lượt** trong một ván. Ngựa bị kẹt lâu thì các đội cứ tiếp tục gieo theo luật cho đến khi có đội thắng. (Riêng bài test tự động được đặt mức chặn rất cao để phát hiện lỗi treo, không phải luật chơi.)
 

@@ -13,7 +13,8 @@ export const LUAT = Object.freeze({
 
   coBanDau: 300,
 
-  // Tầm xét buộc ra quân: số ô phía trước ô ra quân (phía ngựa đi tới)
+  // Tầm xét buộc ra quân: 12 ô liền SAU LƯNG ô ra quân, tức các ô ngựa địch đi qua để tới cửa chuồng mình
+  // (địch ở đó có thể đá con mới ra ở nước sau). Hướng này CHƯA được chủ dự án xác nhận (kiểm định KĐ1-01).
   tamBuocRaQuan: 12,
 
   // Cỏ mỗi con bị đá, theo cú gieo dùng để đá

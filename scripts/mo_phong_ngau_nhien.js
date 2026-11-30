@@ -1,7 +1,10 @@
 // Chạy N ván với nước đi chọn ngẫu nhiên để kiểm tra engine: không lỗi, không treo, bất biến luôn đúng.
 // Dùng nhiều nhân CPU (worker_threads), có seed để tái lập, có checkpoint để chạy tiếp.
 //
-//   node scripts/mo_phong_ngau_nhien.js [--van 100000] [--seed 20261130] [--luong 0] [--checkpoint checkpoints/ngau_nhien.json]
+//   node scripts/mo_phong_ngau_nhien.js [--van 100000] [--seed 20261130] [--luong 0] [--checkpoint <file>] [--chay-lai]
+//
+// Checkpoint chỉ dùng để chạy tiếp một đợt bị dừng giữa chừng (Ctrl+C, tắt máy). Đợt đã xong,
+// hoặc mã engine/luật đã đổi, thì luôn chạy lại từ đầu. --chay-lai: luôn bỏ checkpoint.
 //
 // Mỗi ván i dùng seed xúc xắc = seed + i, seed chọn nước = seed + i + 0x40000000, nên kết quả không phụ thuộc số luồng.
 
@@ -9,6 +12,7 @@ import { Worker, isMainThread, parentPort, workerData } from 'node:worker_thread
 import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { XucXacSeed } from '../src/rng.js';
 import { choiVan } from '../src/van.js';
@@ -39,6 +43,17 @@ function chayKhoi(seed, tu, den) {
   return tk;
 }
 
+/** Hash nội dung mã ảnh hưởng tới kết quả mô phỏng. */
+function vanTayMa() {
+  const goc = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+  const h = crypto.createHash('sha256');
+  for (const f of ['src/engine.js', 'src/luat.config.js', 'src/rng.js', 'src/van.js', 'scripts/mo_phong_ngau_nhien.js']) {
+    h.update(f + '\0');
+    h.update(fs.readFileSync(path.join(goc, f)).toString('utf8').replace(/\r\n/g, '\n'));
+  }
+  return h.digest('hex').slice(0, 16);
+}
+
 function gop(a, b) {
   a.soVan += b.soVan;
   a.tongGieo += b.tongGieo;
@@ -64,16 +79,30 @@ if (!isMainThread) {
   const seed = +arg('seed', 20261130) >>> 0;
   const soLuong = +arg('luong', 0) || Math.max(1, os.cpus().length - 1);
   const fileCp = arg('checkpoint', `checkpoints/ngau_nhien_${seed}_${soVan}.json`);
+  const chayLai = process.argv.includes('--chay-lai');
+  const soKhoi = Math.ceil(soVan / KHOI);
+  const vanTay = vanTayMa();
 
-  let cp = { phienBanLuat: LUAT.phienBan, seed, soVan, xong: [], tk: chayKhoi(seed, 0, 0) };
+  // Checkpoint chỉ dùng để CHẠY TIẾP một đợt bị dừng giữa chừng. Bỏ checkpoint (chạy lại từ đầu) khi:
+  //   - có cờ --chay-lai;
+  //   - đợt trong checkpoint đã chạy xong (chạy lại lệnh nghĩa là muốn tính lại);
+  //   - khác seed, số ván, phiên bản luật, hoặc mã engine/luật/xúc xắc/script đã đổi (vân tay khác).
+  let cp = { phienBanLuat: LUAT.phienBan, vanTay, seed, soVan, xong: [], tk: chayKhoi(seed, 0, 0) };
   if (fs.existsSync(fileCp)) {
     const c = JSON.parse(fs.readFileSync(fileCp, 'utf8'));
-    if (c.seed === seed && c.soVan === soVan && c.phienBanLuat === LUAT.phienBan) {
+    const lyDo = chayLai ? 'có cờ --chay-lai'
+      : c.seed !== seed || c.soVan !== soVan ? 'khác seed hoặc số ván'
+      : c.phienBanLuat !== LUAT.phienBan ? 'khác phiên bản luật'
+      : c.vanTay !== vanTay ? 'mã engine/luật đã thay đổi'
+      : c.xong.length >= soKhoi ? 'đợt trước đã chạy xong'
+      : null;
+    if (lyDo) {
+      console.log(`Bỏ checkpoint cũ (${lyDo}), chạy lại từ đầu.`);
+    } else {
       cp = c;
-      console.log(`Chạy tiếp từ checkpoint: đã xong ${cp.xong.length} khối.`);
+      console.log(`CẢNH BÁO: chạy tiếp từ checkpoint ${fileCp}: đã xong ${cp.xong.length}/${soKhoi} khối, chỉ chạy phần còn lại.`);
     }
   }
-  const soKhoi = Math.ceil(soVan / KHOI);
   const conLai = [];
   const daXong = new Set(cp.xong);
   for (let k = 0; k < soKhoi; k++) if (!daXong.has(k)) conLai.push(k);
@@ -110,6 +139,7 @@ if (!isMainThread) {
   const ketQua = {
     ngay: new Date().toISOString(),
     phienBanLuat: LUAT.phienBan,
+    vanTayMa: vanTay,
     seed,
     soVanYeuCau: soVan,
     soVanXong: tk.soVan,
