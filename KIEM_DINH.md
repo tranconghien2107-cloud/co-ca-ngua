@@ -8,6 +8,33 @@ node --test "test_kiem_dinh/*.test.js"
 
 ---
 
+## Giai đoạn 1, kiểm lại lần 3, luật 1.1.0 (commit 7ee8851, ngày 30/11/2026)
+
+### Kết luận: **ĐẠT**. Được sang giai đoạn 2.
+
+Luật 1.1.0 có 2 thay đổi do anh Hiền quyết định: buộc ra quân xét 12 ô **phía trước** ô ra quân, và Thầu 1 quân (mỗi đội kia trả 12, đội Thầu thu 36). Kiểm định đã sửa bộ luật tham chiếu `test_kiem_dinh/tham_chieu.js` theo 2 điểm này, viết độc lập với engine.
+
+| Hạng mục | Kết quả |
+|---|---|
+| `npm test` | 77/77 đạt |
+| Test kiểm định (`node --test "test_kiem_dinh/*.test.js"`) | 29/29 đạt: so chéo 420.000 thế cờ ngẫu nhiên và 2.000 ván chơi, 0 lệch; 27 tình huống khó |
+| Mô phỏng 100.000 ván, seed 20261130, chạy thật lại từ đầu (40,9 giây) | 0 lỗi, 0 treo. Khớp từng con số với kết quả luồng xây dựng ghi trong `tri_thuc/kiem_thu/ngau_nhien_100k_seed20261130_luat1.1.0.json` (vân tay mã 38c80149aa9a78cf) |
+
+Test mới cho luật 1.1.0:
+- Buộc ra quân: địch cách 2 ô phía trước thì buộc; địch sau lưng thì không; ngựa mình đứng chắn thì không; cách 12 ô vẫn buộc, cách 13 ô thì không.
+- Thầu 1 quân: con Thầu là con duy nhất trên sân thì thu 36, kể cả khi đội khác đã có nấc 6. Đồng đội đứng ở ô ra quân hay ở tâm vẫn tính là trên sân, nên chỉ là Thầu thường. Đồng đội vừa bị đá về chuồng không tính là trên sân. Ván đã có Thầu thì đội khác lên thẳng 6 một mình chỉ thu 3 mỗi đội chưa có mốc 6, không có Thầu hay Thầu gấp đôi.
+
+Cả 4 điểm anh Hiền xác nhận lúc 07:11 đều khớp với engine và bộ luật tham chiếu. Điểm 2 (đội đã có ngựa trong chuồng đích thì không lên Thầu được) đúng vì luật không cho vượt ngựa mình trong chuồng.
+
+Trạng thái các mục cũ:
+- KĐ1-01 hướng buộc ra quân: **đã đóng**, anh Hiền chọn phía trước, engine đã sửa.
+- KĐ1-02, KĐ1-04, KĐ1-05: đã đóng từ lần kiểm 2.
+- KĐ1-03 (đá bằng 1-6 có được gieo tiếp không): **vẫn chưa có câu trả lời, không chặn**. Engine làm theo file Word (vẫn gieo tiếp).
+
+Ghi chú quy trình: commit 7ee8851 của luồng xây dựng đã gộp luôn các sửa đổi đang làm dở của kiểm định trong `test_kiem_dinh/`. Nội dung không bị đổi, nhưng từ nay luồng xây dựng không nên commit thư mục này, để giữ ranh giới hai bên.
+
+---
+
 ## Giai đoạn 1, kiểm lại lần 2 (commit 16348b8, ngày 30/11/2026)
 
 ### Kết luận: **CẦN SỬA**, chỉ còn chờ anh Hiền trả lời KĐ1-01

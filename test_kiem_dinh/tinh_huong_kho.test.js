@@ -201,3 +201,14 @@ test('KĐ Buộc ra quân (1.1.0): xét các ô PHÍA TRƯỚC ô ra quân; đ�
   assert.deepEqual(tomTat(nuoc(the({ ngua: { [DO]: [30], [XANH]: [dich(XANH, 12)] } }), [3, 3])), ['raQuan:1']);
   assert.ok(tomTat(nuoc(the({ ngua: { [DO]: [30], [XANH]: [dich(XANH, 13)] } }), [3, 3])).length > 1);
 });
+
+test('KĐ Thầu 1 quân (1.1.0, anh Hiền xác nhận 30/11): đồng đội vừa bị đá về chuồng không tính là trên sân', () => {
+  // Xanh đá ngựa Đỏ ở ô 20 (Đỏ còn con ở 52), rồi Đỏ lên thẳng 6: chỉ còn con Thầu trên sân -> Thầu 1 quân.
+  let tt = the({ luot: XANH, ngua: { [DO]: [52, 20], [XANH]: [dich(XANH, 17)] } });
+  tt = di(tt, [1, 2], `da:0:${dich(XANH, 17)}>${dich(XANH, 20)}`).tt;
+  assert.equal(tt.ngua[DO][1], CHUONG);
+  assert.equal(tt.luot, VANG);
+  tt.luot = DO;
+  const { tt: s } = di(tt, [4, 5], 'di:0:52>61');
+  assert.deepEqual(s.co, [335, 289, 288, 288]); // 299 + 36, Xanh 301 - 12
+});
