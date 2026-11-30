@@ -8,6 +8,55 @@ node --test "test_kiem_dinh/*.test.js"
 
 ---
 
+## Giai đoạn 3: Giao diện web (kiểm trên commit 7dfd6ca, ngày 30/11/2026)
+
+### Kết luận: **CẦN SỬA** (1 lỗi nặng ở phần Chơi)
+
+Phần lớn chạy tốt: bàn cờ, sắp thế cờ, phân tích, lưu và xem lại ván, chạy không cần mạng. Riêng phần Chơi có một lỗi nặng: khi chơi với máy, máy tự gieo và **tự chọn nước đi thay cho người chơi**. Anh Hiền sắp tự chơi khoảng 20 ván để so nước đi của người với máy, nên lỗi này phải sửa trước. Nếu không, những ván đó sẽ có nước do máy chọn mà bị ghi là nước của người.
+
+### Đã chạy
+
+| Hạng mục | Kết quả |
+|---|---|
+| `npm test` | 99/99 đạt (thêm 7 test giao diện cho bàn cờ, điều khiển ván, hoàn tác, chơi tiếp từ thế cờ đã sắp) |
+| Test kiểm định `node --test "test_kiem_dinh/*.test.js"` | 36/36 đạt |
+| Bàn cờ | Hình chữ thập 15 × 15. Đường vòng 56 ô, ngược chiều kim đồng hồ. Ô ra quân có ►, tâm có T ngay trước ô ra quân, chuồng đích 6 nấc đi vào cúp ở giữa. Đã đối chiếu tay vị trí từng ngựa của thế cờ mẫu ở tâm (gieo 1-1) với mã hoá của engine: khớp |
+| Dùng đúng engine | Giao diện chỉ nhận nước từ `nuocHopLe` và áp dụng bằng `apDung` của `src/engine.js`. Ván chơi dùng `XucXacThat` (crypto). Cú gieo chọn sẵn chỉ có trong Sắp thế cờ, và chỉ dùng cho lần gieo đầu khi Chơi tiếp |
+| Hiển thị cỏ | Có số +/− đỏ xanh bay lên, số cỏ nhấp nháy và đổi dần trong 1,2 giây. Đã thấy khi Xanh đá Đỏ bằng 1-1 (Đỏ 296, Xanh 304) |
+| Sắp thế cờ | Kéo thả, nhập cỏ, Thầu, đến lượt, xúc xắc ngẫu nhiên hoặc chọn sẵn. Mốc được tính từ vị trí ngựa trong chuồng đích, đúng như cách engine tính, nên không cần nhập riêng. Nhập mã ngắn và JSON đều được. Có xuất, lưu, Phân tích, Chơi tiếp |
+| Phân tích trong game (điều kiện KĐ2-09) | **Đạt.** Thế cờ ở tâm gieo 1-1 (còn gieo tiếp): bảng lợi thế bằng cỏ hiện ngay và cập nhật dần ("Đang mô phỏng… 1000 ván mỗi nước"). Phần khả năng bị đá hiện sau, khoảng 5 giây trên máy 12 luồng. Có nút Dừng. Không có chỗ nào hiện sai số, tỉ lệ thắng hay `saiSoToiDa` (KĐ2-08). Hai nước chênh 0,4 cỏ được ghi là "ngang nhau" |
+| KĐ2-10, KĐ2-11 | **Đã sửa.** Ví dụ câu mới: "Xanh cách 7 ô (bị ngựa 4 của mình chắn, không đá thẳng tới được)", "cách nấc 6 là 6 bước" |
+| Lưu và xem lại ván | Mỗi nước đều được lưu vào IndexedDB. Xem lại được từng bước bằng Lùi/Tới; tới bước 55/55 thì thế cờ khớp với nhật ký. Có nút "Xem lại sau ván" và "Xuất toàn bộ dữ liệu ra file" |
+| Chạy không cần mạng | **Đạt** trên Chrome. Script `test_kiem_dinh/ngoai_tuyen_chrome.mjs` chạy Chrome headless: service worker cài xong và lưu 23 tệp. Sau đó tắt máy chủ rồi tải lại trang: trang vẫn hiện, engine vẫn chạy, worker phân tích vẫn mô phỏng được. Khung trình duyệt nhúng của Claude không cho đăng ký service worker, đó là giới hạn của công cụ chứ không phải lỗi của ứng dụng. iPhone cần https, nên phải đưa lên GitHub Pages rồi mới thử được |
+| Điện thoại (375 × 812) | Bàn cờ vừa màn hình, ô đủ to để chạm. Xem KĐ3-03 |
+
+### Lỗi phải sửa
+
+**KĐ3-01. Khi chơi với máy, máy tự gieo và tự chọn nước đi thay cho người chơi.**
+
+- Tái hiện:
+  1. Vào Sắp thế cờ, Nhập mã, dán `{"luot":1,"thau":null,"co":[300,300,300,300],"ngua":[[10,20,-1,-1],[5,-1,-1,-1],[-1,-1,-1,-1],[-1,-1,-1,-1]]}`.
+  2. Bấm Chơi tiếp từ thế cờ này. Để Đỏ là Người, ba đội kia là Máy, không bật Tự gieo. Bấm Bắt đầu.
+  3. Không bấm gì thêm. Chừng 8 giây sau, nhật ký có dòng "Đỏ gieo 1-4: Đi ngựa 2 từ ô 10 tới ô 15", rồi "Đỏ gieo 6-6: Ra quân (ngựa 1)".
+- Đỏ là người chơi mà vẫn bị gieo hộ. Cú gieo 1-4 có 2 nước để chọn (ngựa ở ô 10 hoặc ngựa ở ô 20), vậy mà máy đã chọn luôn. Ván 4 đội ở tab Chơi bị y như vậy: mọi lượt của Đỏ đều tự gieo. Ván còn tiếp tục chạy cả khi đang ở tab khác.
+- Nguyên nhân (`web/app.js:361-372`):
+  - Lượt của máy đặt một hẹn giờ. Trong hẹn giờ đó, `gieo_()` gọi `buocTiep()`, hàm này đặt thêm một hẹn giờ thứ hai rồi lưu vào `ung.hen`.
+  - Ngay sau đó, dòng `ung.hen = setTimeout(() => di_(i), …)` ghi đè lên `ung.hen`, nên hẹn giờ thứ hai không còn cách nào huỷ được.
+  - Hẹn giờ thứ hai chạy khi đã đến lượt người. Lúc đó `if (!v.g) gieo_()` gieo hộ người, rồi `chonMay(...)` chọn nước cho người. Hẹn giờ này không kiểm tra lại xem lượt đó có phải của máy không.
+- Cách sửa (gợi ý):
+  - Trong hẹn giờ, kiểm tra lại `v.laMay()` và `ung.van === v` trước khi gieo hay đi.
+  - Không để `gieo_()` gọi `buocTiep()` khi đang ở giữa lượt máy. Hoặc dùng một bộ đếm lượt: hẹn giờ nào thuộc lượt cũ thì bỏ qua.
+  - Thêm test: chơi người với 3 máy, người không bấm gì trong vài giây thì không được có nước nào của người trong nhật ký.
+
+### Nên làm (không chặn)
+
+- **KĐ3-02. Xúc xắc che ngựa trong chuồng.** Hai con xúc xắc vẽ ở góc của đội đang đến lượt, đè lên ngựa số 3, 4 trong chuồng xuất phát (thấy ở góc Xanh). Nên đặt xúc xắc ở chỗ trống.
+- **KĐ3-03. Trên điện thoại, nút Gieo và danh sách nước nằm dưới bàn cờ, phải cuộn xuống mới thấy.** Ảnh tham khảo (YEU_CAU 6.3) có hàng nút lớn ở dưới cùng cho ngón cái bấm. Nên ghim nút Gieo, Gợi ý, Hoàn tác ở đáy màn hình khi dùng điện thoại.
+- **KĐ3-04. Bấm "Chơi tiếp từ thế cờ này" thì sang màn hình Ván mới, nhưng bàn cờ ở đó lại vẽ thế cờ đầu ván chứ không phải thế cờ vừa sắp.** Nên vẽ đúng thế cờ đã sắp và ghi "Sẽ chơi tiếp từ thế cờ đã sắp".
+- **KĐ3-05. Thời gian tính rủi ro trên iPhone chưa đo được** vì chưa có https. Khi đã lên GitHub Pages, cần đo lại trên máy thật. Bảng lợi thế đã hiện trước nên người chơi không phải chờ.
+
+---
+
 ## Giai đoạn 2, kiểm lại lần 2 (commit baee177, ngày 30/11/2026)
 
 ### Kết luận: **ĐẠT**. Được sang giai đoạn 3, kèm một điều kiện cho giai đoạn 3 về thời gian tính (KĐ2-09).
