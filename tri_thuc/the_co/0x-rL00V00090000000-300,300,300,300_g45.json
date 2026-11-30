@@ -1,0 +1,91 @@
+{
+ "ma": "0x-rL00V00090000000-300,300,300,300_g45",
+ "maTheCo": "0x-rL00V00090000000-300,300,300,300",
+ "gieo": [
+  4,
+  5
+ ],
+ "ketQua": {
+  "v001@luat1.1.0": {
+   "may": "v001",
+   "phienBanLuat": "1.1.0",
+   "seed": 1871163289,
+   "nuoc": [
+    "Đi ngựa 1 từ ô 52 lên nấc 6",
+    "Đi ngựa 2 từ ô 20 tới ô 29"
+   ],
+   "soLieu": {
+    "n": 4000,
+    "tong": [
+     1374794,
+     1257065
+    ],
+    "tongBP": [
+     477509854,
+     400921591
+    ],
+    "hieuBP": [
+     [
+      0,
+      12657667
+     ],
+     [
+      12657667,
+      0
+     ]
+    ],
+    "thang": [
+     2090,
+     1612
+    ],
+    "khoan": [
+     [
+      37304,
+      -35195,
+      72000,
+      32923,
+      -1652,
+      69414
+     ],
+     [
+      43150,
+      -44709,
+      2106,
+      23128,
+      -2384,
+      35774
+     ]
+    ]
+   },
+   "loiThoi": false
+  }
+ },
+ "lichSu": [
+  {
+   "ngay": "2026-11-30T08:18:36.512Z",
+   "may": "v001",
+   "phienBanLuat": "1.1.0",
+   "soVanThem": 4000,
+   "soVanCongDon": 4000,
+   "nuocTot": "Đi ngựa 1 từ ô 52 lên nấc 6",
+   "bang": [
+    {
+     "nuoc": "Đi ngựa 1 từ ô 52 lên nấc 6",
+     "coKyVong": 343.699,
+     "saiSo": 1.095,
+     "chenhSoVoiTot": 0,
+     "saiSoChenh": 0,
+     "tiLeThang": 0.5225
+    },
+    {
+     "nuoc": "Đi ngựa 2 từ ô 20 tới ô 29",
+     "coKyVong": 314.266,
+     "saiSo": 1.187,
+     "chenhSoVoiTot": -29.432,
+     "saiSoChenh": 1.486,
+     "tiLeThang": 0.403
+    }
+   ]
+  }
+ ]
+}

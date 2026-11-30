@@ -45,3 +45,21 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 **Kết luận đã thay đổi**: chưa có kết luận chiến thuật nào, nên không có gì phải cập nhật.
 
 **Cho kiểm định**: bộ luật tham chiếu `test_kiem_dinh/tham_chieu.js` vẫn theo luật 1.0.0 nên 4 test kiểm định lệch (2 so chéo, KĐ Thầu khi đội khác lên 6 trước vì Đỏ chỉ có 1 ngựa nên giờ là Thầu 1 quân, KĐ buộc ra quân sau lưng). Luồng xây dựng không sửa thư mục kiểm định.
+
+## 30/11/2026 (phiên 2, tiếp): Giai đoạn 2, bộ phân tích nước đi
+
+**Đã làm** (luật 1.1.0, máy v001, phân tích 0.1.0)
+- Máy chơi v001 (`src/may.js`, `tri_thuc/may_choi/v001.json`): trọng số đặt tay, ưu tiên cỏ thu ngay, tránh đứng trong tầm đá, đi xa, ra quân, vào chuồng. Đo nhanh với 3 máy ngẫu nhiên: thắng 30% (gốc 25%). Chưa rèn luyện, giai đoạn 4 sẽ làm.
+- Cỏ kỳ vọng cả ván cho từng nước (`src/phan_tich.js`): mỗi nước mô phỏng chơi tiếp đến hết ván, mọi nước dùng chung dãy xúc xắc nên chênh lệch giữa hai nước ít nhiễu. Có sai số 95% của từng nước và của chênh lệch (tính bên trong, không hiện cho người xem). Chênh nhỏ hơn sai số thì nói "gần như ngang nhau". Chia cỏ thành 6 khoản (đá được, bị đá, Thầu, mốc, sập 1, thắng thua cuối ván) để giải thích dài hạn.
+- Khả năng bị đá ở lượt sau (`src/rui_ro.js`): duyệt chính xác 36 khả năng gieo của từng đội địch, tính cả gieo tiếp (tới 4 lần liền), đá nối, ra quân đá. Đã so với mô phỏng 100.000 lần: lệch dưới 0,1 điểm phần trăm. Ba đội địch được gộp theo 1 − (1 − p1)(1 − p2)(1 − p3), tức bỏ qua việc đội địch trước làm đổi thế cờ của đội sau; đội đi ngay sau mình thì chính xác hoàn toàn.
+- Lời giải thích tiếng Việt (`src/giai_thich.js`) theo YEU_CAU.md mục 3.C.1.
+- Lưu tri thức (`src/tri_thuc.js`, `tri_thuc/the_co/`): mỗi thế cờ + cú gieo một file, cộng dồn theo (máy, luật), lần chạy sau tiếp tục chỉ số mô phỏng nên không lặp ván. Đổi luật thì số liệu cũ bị đánh dấu lỗi thời.
+- Script `npm run phan-tich` chạy nhiều luồng. Có chế độ chưa gieo (trung bình 36 khả năng gieo).
+- `npm test` 89/89 đạt (thêm 12 test).
+
+**Thế cờ mẫu đã phân tích** (`tri_thuc/the_co/mau/`, máy v001)
+- Đỏ ở ô 52 gieo 4-5: lên Thầu hơn đi con khác 29,4 cỏ (sai số 1,5; 4.000 ván mỗi nước).
+- Đỏ ở tâm gieo 1-1 (còn quân trong chuồng): ra quân tốt nhất. Lên nấc 2 kém 33,6 cỏ, nhích nấc 1 (sập 1) kém 52 cỏ, vì vào chuồng sớm làm mất cơ hội Thầu và chặn nấc cho các ngựa sau (4.000 ván mỗi nước).
+- Đỏ có ngựa ở ô 24 bị Xanh đứng sau 6 ô, gieo 2-3: chạy ngựa bị đe doạ hay đi ngựa khác gần như ngang nhau (0,3 cỏ, sai số 1,4; 5.000 ván mỗi nước). Ghi làm bằng chứng đầu tiên của giả thuyết C1, trạng thái "đang kiểm".
+
+**Kết luận chiến thuật**: chưa chốt kết luận nào. Mọi con số trên phụ thuộc máy v001 dùng để mô phỏng; có máy mạnh hơn thì phải phân tích lại.

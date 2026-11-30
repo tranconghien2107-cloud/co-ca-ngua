@@ -1,0 +1,117 @@
+{
+ "ma": "0x-PD00500000000000-300,300,300,300_g23",
+ "maTheCo": "0x-PD00500000000000-300,300,300,300",
+ "gieo": [
+  2,
+  3
+ ],
+ "ketQua": {
+  "v001@luat1.1.0": {
+   "may": "v001",
+   "phienBanLuat": "1.1.0",
+   "seed": 2137915077,
+   "nuoc": [
+    "Đi ngựa 1 từ ô 24 tới ô 29",
+    "Đi ngựa 2 từ ô 12 tới ô 17"
+   ],
+   "soLieu": {
+    "n": 5000,
+    "tong": [
+     1543189,
+     1541503
+    ],
+    "tongBP": [
+     483623815,
+     482611183
+    ],
+    "hieuBP": [
+     [
+      0,
+      13351322
+     ],
+     [
+      13351322,
+      0
+     ]
+    ],
+    "thang": [
+     1698,
+     1669
+    ],
+    "khoan": [
+     [
+      66386,
+      -70299,
+      1224,
+      20066,
+      -1998,
+      27810
+     ],
+     [
+      65857,
+      -70130,
+      2736,
+      18920,
+      -1932,
+      26052
+     ]
+    ]
+   },
+   "loiThoi": false
+  }
+ },
+ "lichSu": [
+  {
+   "ngay": "2026-11-30T08:18:57.851Z",
+   "may": "v001",
+   "phienBanLuat": "1.1.0",
+   "soVanThem": 4000,
+   "soVanCongDon": 4000,
+   "nuocTot": "Đi ngựa 1 từ ô 24 tới ô 29",
+   "bang": [
+    {
+     "nuoc": "Đi ngựa 1 từ ô 24 tới ô 29",
+     "coKyVong": 309.103,
+     "saiSo": 1.189,
+     "chenhSoVoiTot": 0,
+     "saiSoChenh": 0,
+     "tiLeThang": 0.3465
+    },
+    {
+     "nuoc": "Đi ngựa 2 từ ô 12 tới ô 17",
+     "coKyVong": 308.248,
+     "saiSo": 1.196,
+     "chenhSoVoiTot": -0.855,
+     "saiSoChenh": 1.607,
+     "tiLeThang": 0.3367
+    }
+   ]
+  },
+  {
+   "ngay": "2026-11-30T08:19:00.500Z",
+   "may": "v001",
+   "phienBanLuat": "1.1.0",
+   "soVanThem": 1000,
+   "soVanCongDon": 5000,
+   "nuocTot": "Đi ngựa 1 từ ô 24 tới ô 29",
+   "bang": [
+    {
+     "nuoc": "Đi ngựa 1 từ ô 24 tới ô 29",
+     "coKyVong": 308.638,
+     "saiSo": 1.062,
+     "chenhSoVoiTot": 0,
+     "saiSoChenh": 0,
+     "tiLeThang": 0.3396
+    },
+    {
+     "nuoc": "Đi ngựa 2 từ ô 12 tới ô 17",
+     "coKyVong": 308.301,
+     "saiSo": 1.064,
+     "chenhSoVoiTot": -0.337,
+     "saiSoChenh": 1.432,
+     "tiLeThang": 0.3338
+    }
+   ]
+  }
+ ]
+}

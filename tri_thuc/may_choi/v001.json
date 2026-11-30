@@ -1,0 +1,24 @@
+{
+  "ten": "v001",
+  "ngay": "2026-11-30",
+  "phienBanLuat": "1.1.0",
+  "moTa": "Máy đặt tay ban đầu: ưu tiên cỏ thu ngay, tránh đứng trong tầm đá, đi xa, ra quân, vào chuồng. Chưa rèn luyện.",
+  "trongSo": {
+    "co": 1,
+    "tien": 0.08,
+    "nguy": 6,
+    "raQuan": 1.5,
+    "vaoChuong": 2,
+    "chanChuong": 0.5
+  },
+  "nguon": "src/may.js (MAY_V001)",
+  "thanhTich": [
+    {
+      "ngay": "2026-11-30",
+      "doiThu": "máy đi ngẫu nhiên (3 đội)",
+      "soVan": 400,
+      "tiLeThang": 0.3,
+      "ghiChu": "Tỉ lệ thắng gốc khi ngang sức là 25%. Đo nhanh, chưa phải đấu chính thức (giai đoạn 4)."
+    }
+  ]
+}

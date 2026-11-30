@@ -12,18 +12,26 @@
 - `src/rng.js`: xúc xắc thật (crypto, bỏ sai lệch modulo) và xúc xắc có seed (chỉ cho mô phỏng).
 - `src/van.js`: chạy một ván, ghi nhật ký, phát lại.
 - `test/`: kiểm thử (`npm test`). Tên test ghi rõ mục luật trong file Word.
+- `src/may.js`: máy chơi theo trọng số (v001 đặt tay), dùng để mô phỏng chơi tiếp và làm đối thủ giả định.
+- `src/phan_tich.js`: cỏ kỳ vọng cả ván cho từng nước, bằng mô phỏng có số ngẫu nhiên chung giữa các nước; chia khoản cỏ để giải thích.
+- `src/rui_ro.js`: khả năng bị đá ở lượt sau, duyệt chính xác 36 khả năng gieo của từng đội địch, có gieo tiếp và đá nối.
+- `src/giai_thich.js`: lời giải thích tiếng Việt theo YEU_CAU.md mục 3.C.1 (lợi thế bằng cỏ, ngắn hạn, dài hạn; không hiện xác suất thắng, sai số).
+- `src/the_co.js`: mã ngắn thế cờ. `src/tri_thuc.js`: bản ghi thế cờ, cộng dồn số liệu theo (máy, luật).
 - `scripts/mo_phong_ngau_nhien.js`: chạy nhiều ván ngẫu nhiên, đa luồng, có seed và checkpoint.
+- `scripts/phan_tich.js`: phân tích một thế cờ, đa luồng, lưu và cộng dồn vào `tri_thuc/the_co/`.
 - `tri_thuc/`: tri thức tích luỹ qua nhiều phiên (YEU_CAU.md mục 4).
 
 ## Mã hoá vị trí ngựa
 
-Theo bước của chính đội đó: -1 chuồng xuất phát, 0..55 trên đường (0 ô ra quân, 55 tâm), 56..61 là nấc 1..6. Ô tuyệt đối = (14 × đội + bước) mod 56. Đội kế tiếp là (đội + 1) mod 4.
+Theo bước của chính đội đó: -1 chuồng xuất phát, 0..55 trên đường (0 ô ra quân, 55 tâm), 56..61 là nấc 1..6. Ô tuyệt đối = (14 × đội + bước) mod 56. Đội kế tiếp là (đội + 1) mod 4. Bộ phân tích đánh số lại ngựa mỗi đội theo thứ tự đi xa nhất trước (ngựa 1 là con đầu đàn) để cùng thế cờ luôn cùng mã.
 
 ## Lệnh
 
 ```
 npm test
 npm run mo-phong-ngau-nhien -- --van 100000 --seed 20261130
+npm run phan-tich -- --the tri_thuc/the_co/mau/thau_hay_di_con_khac.json --gieo 4-5 --van 2000
+npm run phan-tich -- --the "0x-rL00V00090000000-300,300,300,300"          # chưa gieo: trung bình 36 khả năng gieo
 node --test "test_kiem_dinh/*.test.js"
 ```
 
