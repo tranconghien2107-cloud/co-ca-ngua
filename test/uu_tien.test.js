@@ -66,11 +66,29 @@ test('IV.1 Buộc đá đứng trên buộc ra quân và buộc đi hết', () =
   assert.deepEqual(tomTat(nuoc(tt, [3, 3])), ['da:0:10>16']);
 });
 
-test('IV.1 Số thường mà nhiều ngựa cùng có tầm đá: tất cả cùng đá (giả định, chờ xác nhận)', () => {
+test('Xác nhận 30/11: gieo số thường mà nhiều ngựa cùng cách địch đúng tổng thì tất cả cùng đá, đá xong hết lượt', () => {
   const tt = the({ ngua: { [DO]: [10, 30], [XANH]: [dich(XANH, 17)], [VANG]: [dich(VANG, 37)] } });
   const ds = nuoc(tt, [2, 5]);
   assert.equal(ds.length, 1);
   assert.equal(ds[0].soCon, 2);
+  const { tt: sau } = di(tt, [2, 5], tomTat(ds)[0]);
+  assert.deepEqual(sau.co, [302, 299, 299, 300]);
+  assert.equal(sau.luot, XANH);
+});
+
+test('Xác nhận 30/11: gieo 4-4 đá liên tiếp các ngựa cách 4 hoặc 8 ô, đá xong vẫn gieo tiếp', () => {
+  const tt = the({ ngua: { [DO]: [10], [XANH]: [dich(XANH, 14), dich(XANH, 22)], [VANG]: [dich(VANG, 26)] } });
+  const ds = nuoc(tt, [4, 4]);
+  assert.deepEqual(tomTat(ds), ['da:0:10>14,0:14>22,0:22>26']);
+  const { tt: sau } = di(tt, [4, 4], tomTat(ds)[0]);
+  assert.deepEqual(sau.co, [306, 296, 298, 300]);
+  assert.equal(sau.luot, DO);
+});
+
+test('Xác nhận 30/11: gieo số thường chỉ đá đúng tổng, ngựa cách nửa tổng thì không đá được', () => {
+  const tt = the({ ngua: { [DO]: [10], [XANH]: [dich(XANH, 13)] } });
+  assert.ok(nuoc(tt, [1, 2]).some((n) => n.loai === 'da'));
+  assert.ok(nuoc(tt, [2, 4]).every((n) => n.loai !== 'da')); // tổng 6, địch cách 3
 });
 
 test('IV.2 Địch cách ô ra quân 11 ô, ngựa mình cách 6 ô thì không bắt buộc ra quân', () => {

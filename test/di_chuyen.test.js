@@ -145,7 +145,7 @@ test('III.6 Không có nước đi hợp lệ thì mất lượt: gieo 2-5 mà k
   assert.deepEqual(sau.ngua, tt.ngua);
 });
 
-test('Giả định chờ xác nhận: gieo đôi mà không có nước hợp lệ thì vẫn được gieo tiếp', () => {
+test('Xác nhận 30/11: gieo đôi mà không có nước hợp lệ thì vẫn được gieo tiếp', () => {
   // Ba ngựa ở nấc 6, 5, 4 (không nhích được), ngựa còn lại ở 48 bị Xanh ở 52 chặn, gieo 6-6.
   const tt = the({ ngua: { [DO]: [48, nac(6), nac(5), nac(4)], [XANH]: [dich(XANH, 52)] } });
   const ds = nuoc(tt, [6, 6]);

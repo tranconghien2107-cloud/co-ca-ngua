@@ -29,10 +29,10 @@ export const LUAT = Object.freeze({
   coChay: 20,
   coChayCaBa: 40,
 
-  // ---- Các điểm luật CHƯA được chủ dự án xác nhận (đã hỏi ngày 30/11/2026) ----
-  // Gieo đôi hoặc 1-6 mà không có nước hợp lệ: vẫn được gieo tiếp?
+  // ---- Chủ dự án xác nhận ngày 30/11/2026 ----
+  // Gieo đôi hoặc 1-6 mà không có nước hợp lệ thì vẫn được gieo tiếp.
   gieoTiepKhiKhongCoNuoc: true,
-  // Gieo không phải đôi mà nhiều ngựa mình cùng có tầm đá: tất cả cùng phải đá?
+  // Gieo số thường cũng đá hết, đá dây chuyền, đá nhiều ngựa; mỗi bước đúng bằng tổng.
   daHetKhiKhongPhaiDoi: true,
 });
 

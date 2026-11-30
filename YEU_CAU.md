@@ -1,7 +1,7 @@
 # YÊU CẦU DỰ ÁN: PHẦN MỀM CỜ CÁ NGỰA (LUẬT RIÊNG) VÀ PHÂN TÍCH NƯỚC ĐI TỐI ƯU
 
 > Người đặt luật và chủ dự án: **Trần Công Hiền**.
-> Tài liệu tổng hợp từ trao đổi ngày 27–28/11/2026, bổ sung ngày 30/11/2026 (tâm, ngựa trong chuồng, mốc 3, số lượt). Luật chi tiết kèm ví dụ nằm trong file `Luat_choi_Co_ca_ngua.docx` (đặt cùng thư mục). Nếu file này và file Word mâu thuẫn, hỏi lại chủ dự án.
+> Tài liệu tổng hợp từ trao đổi ngày 27–28/11/2026, bổ sung ngày 30/11/2026 (tâm, ngựa trong chuồng, mốc 3, số lượt, gieo tiếp khi không có nước, đá hết khi gieo số thường). Luật chi tiết kèm ví dụ nằm trong file `Luat_choi_Co_ca_ngua.docx` (đặt cùng thư mục). Nếu file này và file Word mâu thuẫn, hỏi lại chủ dự án.
 
 ---
 
@@ -51,12 +51,14 @@
   - Lên nấc k+1 khi tổng xúc xắc đúng bằng k+1.
   - Gieo đôi bất kỳ thì được nhích lên 1 nấc. Gieo 1-6 thì không dùng để nhích.
 - **Gieo thêm lượt** khi ra đôi hoặc 1-6, không giới hạn số lần liên tiếp. Đá được ngựa thì không được thêm lượt. Không có nước đi hợp lệ thì mất lượt.
+- Gieo đôi hoặc 1-6 mà **không có nước hợp lệ thì vẫn được gieo tiếp**. Gieo số thường mà không có nước thì mất lượt.
 - **Không giới hạn số lượt** trong một ván. Ngựa bị kẹt lâu thì các đội cứ tiếp tục gieo theo luật cho đến khi có đội thắng. (Riêng bài test tự động được đặt mức chặn rất cao để phát hiện lỗi treo, không phải luật chơi.)
 
 ### 1.4. Thứ tự ưu tiên bắt buộc
 1. **Buộc đá.** Đúng số để đá thì bắt buộc phải đá.
    - Bắt buộc đá **hết**: nhiều ngựa mình cùng có tầm đá thì đi cả các ngựa đó trong cùng một lượt.
-   - **Đá dây chuyền**: đá xong, nếu phía trước còn ngựa địch cách đúng tầm thì đá tiếp, đến hết. Gieo không phải đôi thì mỗi bước nối bằng đúng tổng. Gieo đôi thì mỗi bước nối dùng một nửa hoặc cả tổng, xen kẽ tuỳ ý (5-5 nối được 5 hoặc 10).
+   - **Đá dây chuyền**: đá xong, nếu phía trước còn ngựa địch cách đúng tầm thì đá tiếp, đến hết. Gieo không phải đôi thì mỗi bước nối bằng đúng tổng. Gieo đôi thì mỗi bước nối dùng một nửa hoặc cả tổng, xen kẽ tuỳ ý (5-5 nối được 5 hoặc 10; 4-4 nối được 4 hoặc 8).
+   - Gieo số thường cũng **đá hết, đá dây chuyền, đá nhiều ngựa** như gieo đôi, chỉ khác là mỗi bước phải đúng bằng tổng (2-5 thì đúng 7). Ví dụ 2 ngựa mình cùng cách địch đúng 7 ô thì cả 2 cùng đá. Đá bằng số thường xong thì hết lượt; đá bằng đôi hoặc 1-6 thì gieo tiếp.
    - Ra quân mà ô ra quân có ngựa địch đứng thì đá luôn con đó, rồi đá dây chuyền tiếp. Ô ra quân trống thì gieo đôi chỉ được ra quân.
    - Có nhiều cách đá thì chọn cách đá được **nhiều con nhất**. Còn hoà số con thì người chơi chọn.
 2. **Buộc ra quân.** Không đá được, cú gieo cho phép ra quân, và quân gần nhất trong 1–12 ô trước ô ra quân là ngựa địch thì bắt buộc ra quân. Nếu ngựa mình đứng giữa ô ra quân và ngựa địch thì không bắt buộc.

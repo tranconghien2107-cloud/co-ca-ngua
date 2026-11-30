@@ -6,13 +6,13 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 
 **Luật**
 - Chủ dự án làm rõ 4 điểm, đã ghi vào `YEU_CAU.md` và `Luat_choi_Co_ca_ngua.docx`: tâm là ô bình thường (bị đá, không ai vượt qua được); chỉ ngựa trong chuồng đích (nấc 1–6) mới không bị đá; mốc 3 không có khoản cỏ; không giới hạn số lượt.
-- 2 điểm đang chờ xác nhận, engine tạm làm theo giả định và để thành tham số trong `src/luat.config.js`:
+- Chủ dự án xác nhận thêm 2 điểm (đã ghi vào `YEU_CAU.md` và file Word, tham số trong `src/luat.config.js`, engine vốn đã chạy đúng nên phiên bản luật giữ nguyên 1.0.0):
   - `gieoTiepKhiKhongCoNuoc = true`: gieo đôi hoặc 1-6 mà không có nước hợp lệ vẫn được gieo tiếp.
-  - `daHetKhiKhongPhaiDoi = true`: gieo số thường mà nhiều ngựa cùng có tầm đá thì tất cả cùng đá.
+  - `daHetKhiKhongPhaiDoi = true`: gieo số thường cũng đá hết, đá dây chuyền, đá nhiều ngựa, mỗi bước đúng bằng tổng, đá xong hết lượt. Gieo đôi thì mỗi bước nửa hoặc cả tổng (4-4: 4 hoặc 8) và được gieo tiếp.
 
 **Đã làm**
 - Engine luật `src/engine.js` (phiên bản luật 1.0.0), tham số luật `src/luat.config.js`, xúc xắc `src/rng.js`, chạy và phát lại ván `src/van.js`.
-- 66 bài kiểm thử (`npm test`), gồm mọi ví dụ trong file luật Word, 4 điểm làm rõ và 2 giả định chờ xác nhận. Kết quả: 66/66 đạt.
+- 68 bài kiểm thử (`npm test`), gồm mọi ví dụ trong file luật Word và 6 điểm làm rõ. Kết quả: 68/68 đạt.
 - Kết quả chạy 100.000 ván lưu ở `tri_thuc/kiem_thu/ngau_nhien_100k_seed20261130.json`.
 - Chạy 100.000 ván, nước đi chọn ngẫu nhiên, kiểm tra bất biến sau từng nước (`npm run mo-phong-ngau-nhien`, seed 20261130, 11 luồng, 40 giây):
   - 0 lỗi, 0 ván treo. Trung bình 418,8 lần gieo mỗi ván, nhiều nhất 990 (ván số 99553).
