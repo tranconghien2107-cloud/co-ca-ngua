@@ -1,0 +1,14 @@
+{
+  "name": "co-ca-ngua",
+  "version": "0.1.0",
+  "description": "Cờ cá ngựa luật riêng: engine luật, mô phỏng và phân tích nước đi tối ưu theo cỏ kỳ vọng",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test \"test/*.test.js\"",
+    "mo-phong-ngau-nhien": "node scripts/mo_phong_ngau_nhien.js"
+  }
+}
