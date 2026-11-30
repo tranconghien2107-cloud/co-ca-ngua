@@ -3,8 +3,10 @@
 // tập các thế cờ sau nước đi (vị trí, cỏ, Thầu, lượt, đội thắng) phải trùng với engine.
 //
 // Mã hoá vị trí giống engine (để so được): -1 chuồng xuất phát, 0..55 đường (55 tâm), 56..61 nấc 1..6.
-// Lưu ý: hướng xét "buộc ra quân" lấy theo cách engine đang hiểu (các ô ngay sau lưng ô ra quân,
-// nơi ngựa địch đi tới). Điểm này đang chờ chủ dự án xác nhận, xem KIEM_DINH.md.
+// Theo luật 1.1.0 (chủ dự án quyết định 30/11/2026):
+// - Buộc ra quân xét 12 ô PHÍA TRƯỚC ô ra quân, theo chiều mình đi (ngựa địch trong tầm đá của con mới ra).
+// - Thầu 1 quân: lúc lên Thầu mà đội không còn ngựa nào khác trên đường vòng (ô ra quân .. tâm) thì
+//   mỗi đội kia trả 12 thay vì 6.
 
 const O = 56, MOI = 14, TAM = 55;
 const abs = (d, p) => (MOI * d + p) % O;
@@ -81,7 +83,8 @@ function vaoNac(tt, d, h, tu, den) {
   if (moc === 3) { tt.thang = d; ketThuc(tt, d); return; }
   if (moc === 6 && thang && tt.thau === null) {
     tt.thau = d;
-    for (const e of khac) chuyenCo(tt, e, d, 6);
+    const conNguaTrenSan = tt.ngua[d].some((p) => p >= 0 && p <= TAM); // con Thầu đã ở nấc 6
+    for (const e of khac) chuyenCo(tt, e, d, conNguaTrenSan ? 6 : 12);
     return;
   }
   for (const e of khac) if (soMoc(tt.ngua[e]) < sau) chuyenCo(tt, e, d, thang ? 3 : 2);
@@ -153,7 +156,7 @@ export function thamChieu(tt0, g) {
   // ---- Ưu tiên 2
   if (raDuoc) {
     for (let x = 1; x <= 12; x++) {
-      const ai = aiO(tt0.ngua, (abs(d, 0) - x + O) % O);
+      const ai = aiO(tt0.ngua, abs(d, x)); // ô thứ x phía trước ô ra quân
       if (ai) { if (ai[0] !== d) return [hetNuoc(lamRa(), g)]; break; }
     }
   }

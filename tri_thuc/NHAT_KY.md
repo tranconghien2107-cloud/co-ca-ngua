@@ -34,7 +34,7 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 - Buộc ra quân xét 12 ô **phía trước** ô ra quân theo chiều mình đi (ngựa địch trong tầm đá của con mới ra), không phải sau lưng. Đóng KĐ1-01. Engine trước đây làm theo cách sau lưng.
 - Thầu 1 quân: lúc lên Thầu mà đội không còn ngựa nào khác trên đường vòng thì mỗi đội kia trả 12, đội Thầu thu 36 (gấp đôi Thầu thường 6 và 18). Tham số `coThauMotQuan`, sự kiện `thau` có thêm `motQuan`.
 - Ghi chú: đội đã có ngựa trong chuồng đích không thể lên Thầu (không vượt ngựa mình trong chuồng), nên chỉ ngựa trên đường vòng quyết định Thầu 1 quân.
-- Còn chờ anh Hiền xác nhận cách hiểu: ngựa ở chuồng xuất phát không tính là trên sân; xét ngay lúc lên Thầu; các khoản khác như Thầu thường.
+- Anh Hiền đã xác nhận (07:11): ngựa chưa ra quân hoặc đã bị đá về chuồng xuất phát không tính là trên sân; chính con lên Thầu là con duy nhất trên sân mới là Thầu 1 quân; ván chỉ có một Thầu, đã có Thầu thì đội chỉ có 1 ngựa lên thẳng 6 tính như bình thường (mốc 6 lên thẳng, 3 cỏ). Engine vốn đã chạy đúng cả 3 điểm, chỉ thêm 2 test (77/77 đạt), không cần chạy lại mô phỏng.
 
 **Đã làm**
 - Sửa `src/engine.js` (`buocRaQuan`, `xuLyVaoNac`), `src/luat.config.js`. Sửa 5 test cũ theo luật mới, thêm 6 test. `npm test` 75/75 đạt.

@@ -78,7 +78,7 @@
 **Thầu.**
 - Là ngựa **đầu tiên trong ván lên thẳng nấc 6** (từ ngoài đường hoặc từ tâm, không qua nấc 5). Mỗi ván có tối đa 1 ngựa Thầu.
 - Khi có Thầu, cả 3 đội kia mỗi đội trả 6 cỏ (kể cả đội đã có ngựa ở nấc 6), tổng cộng 18. Thầu không tính thêm khoản đối kháng mốc 6.
-- **Thầu 1 quân**: lúc lên Thầu mà đội đó không còn ngựa nào khác trên sân (trên đường vòng, từ ô ra quân đến tâm; ngựa còn ở chuồng xuất phát không tính) thì nhận gấp đôi: 3 đội kia mỗi đội trả 12 cỏ, đội Thầu thu 36. Các điểm khác giữ như Thầu thường. Đội đã có ngựa trong chuồng đích thì không lên Thầu được (không vượt ngựa mình trong chuồng).
+- **Thầu 1 quân**: lúc lên Thầu mà đội đó không còn ngựa nào khác trên sân (trên đường vòng, từ ô ra quân đến tâm; ngựa chưa ra quân hoặc đã bị đá về chuồng xuất phát không tính) thì nhận gấp đôi: 3 đội kia mỗi đội trả 12 cỏ, đội Thầu thu 36. Các điểm khác giữ như Thầu thường. Ván chỉ có một Thầu: đã có Thầu (thường hay 1 quân) thì ngựa lên thẳng 6 sau đó, kể cả của đội chỉ có 1 ngựa, tính như bình thường (đối kháng mốc 6 lên thẳng, 3 cỏ). Đội đã có ngựa trong chuồng đích thì không lên Thầu được (không vượt ngựa mình trong chuồng).
 - Thầu được tính là đội đó đã có mốc 6.
 
 **Đối kháng mốc 6.** Đội lên nấc 6 thì thu cỏ của mỗi đội **chưa có** mốc 6:

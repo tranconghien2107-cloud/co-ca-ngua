@@ -148,11 +148,31 @@ test('KĐ Mốc 3: đội có 6,5,3 (chưa có 4) thì chưa thắng; 3 lên 4 l
 });
 
 // ---------------------------------------------------------------- Thầu
-test('KĐ Thầu: đội khác đã nhích lên 6 trước thì vẫn trả 6 cho Thầu', () => {
-  const tt = the({ ngua: { [DO]: [52], [XANH]: [nac(6)] } });
+test('KĐ Thầu: đội khác đã nhích lên 6 trước thì vẫn trả 6 cho Thầu (Thầu thường, còn đồng đội trên đường)', () => {
+  const tt = the({ ngua: { [DO]: [52, 20], [XANH]: [nac(6)] } });
   const { tt: s } = di(tt, [4, 5], 'di:0:52>61');
   assert.equal(s.thau, DO);
   assert.deepEqual(s.co, [318, 294, 294, 294]);
+});
+
+test('KĐ Thầu 1 quân (1.1.0): chỉ còn con Thầu trên đường, 3 ngựa ở chuồng xuất phát: mỗi đội trả 12, kể cả đội đã có nấc 6', () => {
+  const tt = the({ ngua: { [DO]: [52], [XANH]: [nac(6)] } });
+  const { tt: s } = di(tt, [4, 5], 'di:0:52>61');
+  assert.equal(s.thau, DO);
+  assert.deepEqual(s.co, [336, 288, 288, 288]);
+});
+
+test('KĐ Thầu 1 quân (1.1.0): đồng đội đứng ở tâm hoặc ô ra quân vẫn là trên sân, nên chỉ là Thầu thường', () => {
+  // Đồng đội ở ô ra quân (bước 0) và đồng đội ở tâm (con Thầu từ 50 không vượt được tâm, nên thử con ở tâm lên Thầu, đồng đội ở 0).
+  const t1 = the({ ngua: { [DO]: [TAM, 0] } });
+  assert.deepEqual(di(t1, [3, 3], 'di:0:55>61').tt.co, [318, 294, 294, 294]);
+  const t2 = the({ ngua: { [DO]: [52, 10] } });
+  assert.deepEqual(di(t2, [4, 5], 'di:0:52>61').tt.co, [318, 294, 294, 294]);
+});
+
+test('KĐ Thầu 1 quân (1.1.0): Thầu đã có rồi thì đội khác lên thẳng 6 một mình chỉ thu 3 mỗi đội chưa có mốc 6, không gấp đôi', () => {
+  const tt = the({ ngua: { [DO]: [52], [XANH]: [nac(6)] }, thau: XANH });
+  assert.deepEqual(di(tt, [4, 5], 'di:0:52>61').tt.co, [306, 300, 297, 297]);
 });
 
 test('KĐ Thầu: đã có nấc 5 mà chưa có 6 thì không lên thẳng 6 được', () => {
@@ -168,11 +188,16 @@ test('KĐ Sập 1: vào nấc 1 bằng số thường từ ngoài đường mấ
 });
 
 // ---------------------------------------------------------------- Buộc ra quân (hướng đang chờ xác nhận)
-test('KĐ Buộc ra quân (cách hiểu hiện tại của engine): xét các ô SAU LƯNG ô ra quân, nơi địch đi tới', () => {
-  // Địch đứng 2 ô sau lưng ô ra quân Đỏ (ô 54) -> buộc ra quân.
-  const sau = the({ ngua: { [DO]: [30], [XANH]: [dich(XANH, 54)] } });
-  assert.deepEqual(tomTat(nuoc(sau, [3, 3])), ['raQuan:1']);
-  // Địch đứng 2 ô phía trước ô ra quân (ô 2, phía Đỏ sẽ đi tới) -> engine KHÔNG buộc.
+test('KĐ Buộc ra quân (1.1.0): xét các ô PHÍA TRƯỚC ô ra quân; địch sau lưng không tính', () => {
+  // Địch đứng 2 ô phía trước ô ra quân Đỏ (ô 2) -> buộc ra quân.
   const truoc = the({ ngua: { [DO]: [30], [XANH]: [dich(XANH, 2)] } });
-  assert.ok(tomTat(nuoc(truoc, [3, 3])).length > 1);
+  assert.deepEqual(tomTat(nuoc(truoc, [3, 3])), ['raQuan:1']);
+  // Địch đứng 2 ô sau lưng ô ra quân (ô 54) -> không buộc.
+  const sau = the({ ngua: { [DO]: [30], [XANH]: [dich(XANH, 54)] } });
+  assert.ok(tomTat(nuoc(sau, [3, 3])).length > 1);
+  // Ngựa mình ở ô 5 chắn trước địch ở ô 9 -> không buộc; địch ở ô 12 là ô xa nhất còn tính, ô 13 thì không.
+  const chan = the({ ngua: { [DO]: [5, 30], [XANH]: [dich(XANH, 9)] } });
+  assert.ok(tomTat(nuoc(chan, [3, 3])).length > 1);
+  assert.deepEqual(tomTat(nuoc(the({ ngua: { [DO]: [30], [XANH]: [dich(XANH, 12)] } }), [3, 3])), ['raQuan:1']);
+  assert.ok(tomTat(nuoc(the({ ngua: { [DO]: [30], [XANH]: [dich(XANH, 13)] } }), [3, 3])).length > 1);
 });

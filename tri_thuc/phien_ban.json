@@ -3,12 +3,7 @@
   "phienBanEngine": "0.1.0",
   "mayManhNhat": null,
   "ghiChu": "Giai đoạn 1: mới có engine luật và máy đi ngẫu nhiên dùng để kiểm thử. Chưa có máy chơi nào được rèn luyện.",
-  "diemLuatChuaXacNhan": [
-    {
-      "thamSo": "coThauMotQuan",
-      "noiDung": "Đang chờ anh Hiền xác nhận: ngựa ở chuồng xuất phát không tính là trên sân; xét ngay lúc lên Thầu, không tính chính con Thầu; các khoản khác như Thầu thường (đội đã có nấc 6 vẫn trả 12)."
-    }
-  ],
+  "diemLuatChuaXacNhan": [],
   "diemLuatDaXacNhan": [
     {
       "thamSo": "gieoTiepKhiKhongCoNuoc",
@@ -32,7 +27,7 @@
       "thamSo": "coThauMotQuan",
       "giaTri": 12,
       "ngay": "2026-11-30",
-      "noiDung": "Thầu 1 quân: lúc lên Thầu, đội không còn ngựa nào khác trên đường vòng thì mỗi đội kia trả 12, đội Thầu thu 36."
+      "noiDung": "Thầu 1 quân: lúc lên Thầu, đội không còn ngựa nào khác trên đường vòng thì mỗi đội kia trả 12, đội Thầu thu 36. Chủ dự án xác nhận: ngựa chưa ra quân hoặc bị đá về chuồng không tính là trên sân; chính con Thầu là con duy nhất trên sân; ván chỉ có một Thầu, đã có Thầu thì đội 1 ngựa lên thẳng 6 tính như bình thường."
     }
   ],
   "capNhat": "2026-11-30"

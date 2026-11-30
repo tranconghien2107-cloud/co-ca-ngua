@@ -45,6 +45,23 @@ test('V.2a Còn đồng đội trên đường (kể cả đứng ở ô ra quâ
   }
 });
 
+test('V.2a (xác nhận 30/11) Ván đã có Thầu thì đội chỉ có 1 ngựa lên thẳng 6 tính như bình thường: thu 3 mỗi đội chưa có mốc 6, không Thầu', () => {
+  const tt = the({ thau: XANH, ngua: { [DO]: [52], [XANH]: [nac(6)] } });
+  const { tt: sau, suKien } = di(tt, [4, 5], `di:0:52>${nac(6)}`);
+  assert.equal(sau.thau, XANH);
+  assert.deepEqual(sau.co, [306, 300, 297, 297]);
+  assert.ok(suKien.every((s) => s.loai !== 'thau'));
+});
+
+test('V.2a (xác nhận 30/11) Đồng đội bị đá về chuồng xuất phát thì không còn tính là trên sân', () => {
+  let tt = the({ luot: XANH, ngua: { [DO]: [52, 30], [XANH]: [dich(XANH, 25)] } });
+  tt = di(tt, [2, 3], 'da:0:' + dich(XANH, 25) + '>' + dich(XANH, 30)).tt; // Xanh đá ngựa Đỏ ở bước 30
+  assert.equal(tt.ngua[DO][1], -1);
+  tt.luot = DO;
+  tt = di(tt, [4, 5], `di:0:52>${nac(6)}`).tt;
+  assert.equal(tt.co[DO], 299 + 36);
+});
+
 test('V.2a Đội đã có ngựa trong chuồng đích thì không thể lên Thầu (không vượt ngựa mình trong chuồng), nên chỉ ngựa trên đường quyết định Thầu 1 quân', () => {
   const tt = the({ ngua: { [DO]: [52, nac(3)] } });
   assert.ok(nuocHopLe(tt, [4, 5]).every((n) => n.den !== nac(6)));
