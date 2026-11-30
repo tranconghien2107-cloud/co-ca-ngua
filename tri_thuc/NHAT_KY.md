@@ -73,3 +73,20 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 - Anh Hiền chốt: chênh dưới 0,5 cỏ thì luôn ghi "ngang nhau" (YEU_CAU.md mục 3.C.1).
 - KĐ2-06 (chế độ chưa gieo hơi cao hơn thật vì lấy số lớn nhất trong các ước lượng có nhiễu): ghi nhận, chưa sửa.
 - `npm test` 92/92 đạt. Kết quả 3 thế cờ mẫu cập nhật ở `tri_thuc/the_co/mau/ket_qua_mau.txt` (8.000 ván mỗi nước). Kết luận không đổi: lên Thầu hơn khoảng 29 cỏ; ở tâm gieo 1-1 thì ra quân tốt nhất; chạy hay đứng ở thế cờ C1 vẫn ngang nhau.
+
+## 30/11/2026 (phiên 2, tiếp): Giai đoạn 3, giao diện
+
+**Đã làm**
+- Giao diện web trong `web/` (HTML + JS thuần, dùng chung `src/`), chạy bằng `npm run web` rồi mở `http://localhost:8080/web/`.
+- Bàn cờ 15 × 15 hình chữ thập: 56 ô đường vòng đi ngược chiều kim đồng hồ, ô ra quân có viền và mũi tên màu đội, tâm có chữ T, chuồng đích 6 nấc đi vào ô giữa có cúp, chuồng xuất phát ở 4 góc. Tham khảo ý từ ảnh anh Hiền gửi, không chép bố cục.
+- Chơi: 4 vị trí Người hoặc Máy (máy v001), gieo bằng xúc xắc thật (crypto), tự gieo, tự đi khi chỉ có một nước, tốc độ máy, tô sáng ngựa đi được, chạm ngựa hoặc chọn trong danh sách, gợi ý nước tối ưu, hoàn tác (chỉ chế độ tập), nhật ký, cỏ hiện +/− đỏ xanh nhấp nháy và đổi chậm. Mỗi nước tự lưu ván vào máy.
+- Sắp thế cờ: kéo thả ngựa vào ô, nấc, chuồng; nhập cỏ (tổng phải 1.200), Thầu, lượt, xúc xắc chọn sẵn hoặc ngẫu nhiên; hiện mốc đã chốt; lưu, mở, xoá, xuất và nhập mã ngắn hoặc JSON; Chơi tiếp hoặc Phân tích.
+- Phân tích trong game (KĐ2-09): bảng lợi thế bằng cỏ hiện sau khoảng 0,5 giây và cập nhật dần; khả năng bị đá tính nền sau, có nút dừng; kết quả rủi ro được nhớ lại để không tính lại. Đo trên Chrome giả lập điện thoại, CPU chậm 4 lần, 4 worker: thế cờ còn gieo tiếp mất khoảng 37 giây cho phần rủi ro, bảng lợi thế vẫn hiện sau 0,5 giây. Không hiện sai số, tỉ lệ thắng.
+- Ván đã lưu: xem lại từng nước, "Xem lại sau ván" tìm các nước người chơi đi kém nước tối ưu nhiều cỏ nhất; xuất toàn bộ dữ liệu (tri thức, ván, thế cờ) ra file JSON để đưa vào `tri_thuc/`.
+- Mẹo ưu tiên: hiện `tri_thuc/MEO_UU_TIEN.md`.
+- Chạy không cần mạng (service worker), thêm vào màn hình chính iPhone (manifest, biểu tượng). Cần https, tức là phải đưa lên mạng (GitHub Pages) mới dùng được trên iPhone.
+- Sửa KĐ2-10 (ngựa địch phía sau bị chắn thì ghi rõ), KĐ2-11 (câu "cách nấc 6 là … bước").
+- `npm test` 99/99 đạt (thêm test hình học bàn cờ, điều khiển ván, hoàn tác, chơi tiếp từ thế cờ sắp, ngựa bị chắn).
+- Chạy thử thật trên Chrome (không giao diện) bằng kịch bản tự động: chơi, gợi ý, chạm ngựa, hoàn tác, kéo thả, phân tích, xem lại và đánh giá ván. Không có lỗi trên trang.
+
+**Chưa làm**: đưa lên GitHub Pages (cần tài khoản của anh Hiền).

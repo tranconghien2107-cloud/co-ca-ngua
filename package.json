@@ -10,6 +10,8 @@
   "scripts": {
     "test": "node --test \"test/*.test.js\"",
     "mo-phong-ngau-nhien": "node scripts/mo_phong_ngau_nhien.js",
-    "phan-tich": "node scripts/phan_tich.js"
+    "phan-tich": "node scripts/phan_tich.js",
+    "web": "node scripts/may_chu_web.js",
+    "bieu-tuong": "node scripts/tao_bieu_tuong.js"
   }
 }

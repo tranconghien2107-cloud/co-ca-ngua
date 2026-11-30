@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1f2a37">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Cờ cá ngựa">
+  <title>Cờ cá ngựa</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="bieu_tuong/bieu_tuong_192.png">
+  <link rel="apple-touch-icon" href="bieu_tuong/bieu_tuong_180.png">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header>
+    <h1>Cờ cá ngựa</h1>
+    <nav id="thanhChe">
+      <button data-che="choi" class="dang-chon">Chơi</button>
+      <button data-che="sap">Sắp thế cờ</button>
+      <button data-che="van">Ván đã lưu</button>
+      <button data-che="meo">Mẹo ưu tiên</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="khuBan">
+      <div id="bangCo"></div>
+      <div id="khungBan">
+        <svg id="ban" viewBox="0 0 15 15" role="img" aria-label="Bàn cờ"></svg>
+        <div id="xucXac" aria-live="polite"></div>
+      </div>
+      <p id="thongBao" aria-live="polite"></p>
+    </section>
+
+    <section id="khuDieuKhien">
+      <!-- Chế độ Chơi -->
+      <div id="dkChoi" class="khoi">
+        <div id="caiDatVan" class="khoi-con">
+          <h2>Ván mới</h2>
+          <div id="chonVaiTro" class="luoi-vai-tro"></div>
+          <label class="dong"><input type="checkbox" id="cheDoTap"> Tự chơi tập (được hoàn tác)</label>
+          <button id="nutVanMoi" class="nut-chinh">Bắt đầu ván mới</button>
+        </div>
+        <div id="dangChoi" class="khoi-con an">
+          <div class="hang-nut">
+            <button id="nutGieo" class="nut-chinh">Gieo</button>
+            <button id="nutGoiY">Gợi ý nước tối ưu</button>
+            <button id="nutHoanTac">Hoàn tác</button>
+          </div>
+          <div class="hang-nut nho">
+            <label><input type="checkbox" id="tuGieo"> Tự gieo</label>
+            <label><input type="checkbox" id="tuDiMotNuoc" checked> Tự đi khi chỉ có một nước</label>
+          </div>
+          <label class="dong nho">Tốc độ máy <input type="range" id="tocDo" min="0" max="2000" step="100" value="700"> <span id="tocDoChu"></span></label>
+          <div id="dsNuoc"></div>
+          <button id="nutKetThucVan" class="nut-phu">Bỏ ván này, về màn hình ván mới</button>
+        </div>
+      </div>
+
+      <!-- Chế độ Sắp thế cờ -->
+      <div id="dkSap" class="khoi an">
+        <p class="nho">Kéo ngựa vào ô, vào nấc, hoặc về chuồng. Ô ra quân có viền màu đội, tâm có chữ T.</p>
+        <div class="hang-nut nho">
+          <button id="nutSapTrong">Bàn trống</button>
+          <button id="nutSapTuVan">Lấy thế cờ của ván đang chơi</button>
+        </div>
+        <div id="nhapCo" class="luoi-co"></div>
+        <label class="dong">Thầu
+          <select id="chonThau"><option value="">Chưa có</option></select>
+        </label>
+        <label class="dong">Đến lượt
+          <select id="chonLuot"></select>
+        </label>
+        <div class="dong">Xúc xắc
+          <select id="xx1"></select> <select id="xx2"></select>
+        </div>
+        <p id="mocSap" class="nho"></p>
+        <div class="hang-nut">
+          <button id="nutPhanTich" class="nut-chinh">Phân tích</button>
+          <button id="nutChoiTiep">Chơi tiếp từ thế cờ này</button>
+        </div>
+        <label class="dong nho">Số ván mô phỏng mỗi nước <input type="number" id="soVanPhanTich" min="100" max="20000" step="100" value="1000"></label>
+        <div class="hang-nut nho">
+          <button id="nutLuuTheCo">Lưu thế cờ</button>
+          <button id="nutXuatTheCo">Xuất mã</button>
+          <button id="nutNhapTheCo">Nhập mã</button>
+        </div>
+        <div id="dsTheCoSap"></div>
+      </div>
+
+      <!-- Ván đã lưu -->
+      <div id="dkVan" class="khoi an">
+        <div id="dsVan"></div>
+        <div id="xemLai" class="an">
+          <div class="hang-nut">
+            <button id="nutLui">◀ Lùi</button>
+            <span id="buocXemLai"></span>
+            <button id="nutToi">Tới ▶</button>
+          </div>
+          <button id="nutDanhGiaVan">Xem lại sau ván: tìm các nước đi kém nhất</button>
+          <div id="ketQuaDanhGia"></div>
+        </div>
+        <button id="nutXuatDuLieu" class="nut-phu">Xuất toàn bộ dữ liệu ra file</button>
+      </div>
+
+      <!-- Mẹo ưu tiên -->
+      <div id="dkMeo" class="khoi an"><pre id="noiDungMeo">Đang tải…</pre></div>
+
+      <div id="khungPhanTich" class="khoi an">
+        <div class="hang-nut"><h2>Phân tích</h2><button id="nutDungPhanTich" class="nut-phu">Dừng</button></div>
+        <p id="ptTomTat"></p>
+        <table id="ptBang"></table>
+        <p id="ptTrangThai" class="nho"></p>
+        <div id="ptChiTiet"></div>
+      </div>
+
+      <div class="khoi">
+        <h2>Nhật ký</h2>
+        <ol id="nhatKy" reversed></ol>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="hopThoai">
+    <form method="dialog">
+      <p id="hopThoaiChu"></p>
+      <textarea id="hopThoaiNhap" rows="4"></textarea>
+      <div class="hang-nut">
+        <button value="huy">Đóng</button>
+        <button value="ok" id="hopThoaiOk" class="nut-chinh">Đồng ý</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

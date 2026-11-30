@@ -1,0 +1,184 @@
+// Chạy phân tích nền trong trình duyệt bằng nhiều Web Worker.
+// Thứ tự hiện kết quả (kiểm định KĐ2-09): bảng lợi thế bằng cỏ hiện ngay và cập nhật dần trong lúc mô phỏng;
+// phần khả năng bị đá (tốn thời gian nhất) tính sau, xong thì hiện thêm. Người chơi dừng được bất cứ lúc nào.
+
+import { nuocHopLe, apDung } from '../src/engine.js';
+import { soLieuRong, gopSoLieu, tongHop, chenhGiua } from '../src/phan_tich.js';
+import { cacLuotRuiRo, gopPhanPhoi, ketQuaRuiRo } from '../src/rui_ro.js';
+import { giaiThich } from '../src/giai_thich.js';
+import { banGhiMoi, maBanGhi, phanKetQua, congDon } from '../src/tri_thuc.js';
+import { MAY_V001 } from '../src/may.js';
+
+const KHOI = 20; // số lần mô phỏng mỗi việc giao cho một worker
+
+// Khả năng bị đá đã tính, theo thế cờ ngay sau nước đi (tính lại tốn thời gian, nhất là khi còn gieo tiếp).
+const boNhoRuiRo = new Map();
+const khoaRuiRo = (tt, doi) => `${doi}|${tt.ngua.map((a) => a.join(',')).join('|')}|${tt.luot}|${tt.thau}|${MAY_V001.ten}`;
+
+/** Nhóm worker. chay(viec, moiKetQua) giao lần lượt các việc, gọi moiKetQua(viec, kq) khi từng việc xong. */
+export class NhomWorker {
+  constructor(soLuong) {
+    this.soLuong = Math.max(1, soLuong);
+    this._tao();
+  }
+  _tao() {
+    this.workers = Array.from({ length: this.soLuong }, () => new Worker(new URL('./worker.js', import.meta.url), { type: 'module' }));
+    this._dem = 0;
+  }
+  /** Dừng ngay mọi việc đang chạy (huỷ worker rồi tạo lại). */
+  huy() {
+    for (const w of this.workers) w.terminate();
+    this._tao();
+    if (this._huyHienTai) this._huyHienTai();
+  }
+  chay(viec, moiKetQua, dungSom = () => false) {
+    return new Promise((resolve, reject) => {
+      const hang = viec.slice();
+      let dangChay = 0;
+      let xong = false;
+      const ketThuc = () => {
+        if (!xong) {
+          xong = true;
+          this._huyHienTai = null;
+          resolve();
+        }
+      };
+      this._huyHienTai = () => {
+        xong = true;
+        reject(new Error('Đã dừng'));
+      };
+      const giao = (w) => {
+        if (xong) return;
+        if (dungSom() || !hang.length) {
+          if (dangChay === 0) ketThuc();
+          return;
+        }
+        const v = hang.shift();
+        const maViec = ++this._dem;
+        dangChay++;
+        w.onmessage = (ev) => {
+          if (ev.data.maViec !== maViec || xong) return;
+          dangChay--;
+          if (ev.data.loi) {
+            xong = true;
+            reject(new Error(ev.data.loi));
+            return;
+          }
+          moiKetQua(v, ev.data);
+          giao(w);
+        };
+        w.postMessage({ ...v, maViec });
+      };
+      for (const w of this.workers) giao(w);
+    });
+  }
+}
+
+/** Vân tay mã giống scripts/phan_tich.js, để bản ghi tri thức của điện thoại và máy tính trộn được với nhau. */
+const FILE_VAN_TAY = ['src/engine.js', 'src/luat.config.js', 'src/may.js', 'src/phan_tich.js', 'src/rng.js'];
+let vanTayDaTinh = null;
+export async function vanTayMa() {
+  if (vanTayDaTinh) return vanTayDaTinh;
+  const goc = new URL('../', import.meta.url);
+  const phan = [];
+  for (const f of FILE_VAN_TAY) {
+    const chu = (await (await fetch(new URL(f, goc))).text()).replace(/\r\n/g, '\n');
+    phan.push(f + '\0' + chu);
+  }
+  const bytes = new TextEncoder().encode(phan.join(''));
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
+  vanTayDaTinh = [...h].map((x) => x.toString(16).padStart(2, '0')).join('').slice(0, 16);
+  return vanTayDaTinh;
+}
+
+/** Bỏ các con số không được hiện cho người xem (KĐ2-08): sai số, tỉ lệ thắng. */
+export function bangChoNguoiXem(gt) {
+  return gt.bangNuoc.map((x) => ({ thuHang: x.thuHang, moTa: x.moTa, loiThe: x.loiThe, ngangNuocTot: x.ngangNuocTot }));
+}
+
+/**
+ * Phân tích một thế cờ với cú gieo g.
+ * @param {object} o
+ * @param {NhomWorker} o.nhom
+ * @param {object} [o.kho]      kho IndexedDB (web/kho.js) để đọc và cộng dồn tri thức; thiếu thì không lưu
+ * @param {number} o.soVanThem  số lần mô phỏng thêm mỗi nước
+ * @param {Function} o.khiCoBang (gt, soVan) gọi mỗi khi bảng lợi thế cập nhật
+ * @param {Function} o.khiCoRuiRo (gt) gọi khi tính xong khả năng bị đá
+ * @param {Function} o.canDung   trả true khi người dùng bấm dừng phần mô phỏng
+ */
+export async function phanTichNen(tt, g, { nhom, kho = null, soVanThem = 1000, khiCoBang, khiCoRuiRo, canDung = () => false }) {
+  const ds = nuocHopLe(tt, g);
+  const doi = tt.luot;
+  const sauNuoc = ds.map((n) => apDung(tt, g, n));
+  const vanTay = await vanTayMa();
+  const bg = (kho && (await kho.layTheCo(maBanGhi(tt, g)))) || banGhiMoi(tt, g);
+  const kq = phanKetQua(bg, ds, MAY_V001.ten, { vanTay });
+  const tu = kq.soLieu.n;
+  const moi = soLieuRong(ds.length);
+  let daGop = false; // phần mới đã cộng vào kq.soLieu chưa
+  const hienBang = (ruiRo = {}) => {
+    const sl = daGop ? kq.soLieu : gopSoLieu(gopSoLieu(soLieuRong(ds.length), kq.soLieu), moi);
+    const bang = tongHop(sl, ds);
+    const gt = giaiThich({ bang, chenh: (i, k) => chenhGiua(sl, i, k), sauNuoc, ruiRo, doi });
+    return { gt, bang, soVan: sl.n };
+  };
+
+  // 1. Mô phỏng: cập nhật bảng lợi thế dần dần.
+  if (ds.length > 1 || tu === 0) {
+    const den = tu + (ds.length > 1 ? soVanThem : Math.ceil(soVanThem / 4));
+    const viec = [];
+    for (let a = tu; a < den; a += KHOI) viec.push({ loai: 'moPhong', tt, g, seed: kq.seed, tu: a, den: Math.min(den, a + KHOI) });
+    // Việc phải giao theo thứ tự và chỉ dừng giữa hai việc, để các lần mô phỏng đã chạy luôn liền nhau (cộng dồn đúng).
+    let lanCuoi = 0;
+    await nhom.chay(viec, (_, r) => {
+      gopSoLieu(moi, r.sl);
+      const bay = Date.now();
+      if (bay - lanCuoi > 250) {
+        lanCuoi = bay;
+        const { gt, soVan } = hienBang();
+        khiCoBang(gt, soVan);
+      }
+    }, canDung);
+  }
+  const bangDau = hienBang();
+  khiCoBang(bangDau.gt, bangDau.soVan);
+  if (kho && moi.n > 0) {
+    // Chỉ cộng phần mô phỏng liền mạch từ tu: các việc đã giao đều chạy xong trước khi chay() trả về.
+    congDon(bg, kq, moi, ds);
+    await kho.luuTheCo(bg);
+  } else if (moi.n > 0) {
+    gopSoLieu(kq.soLieu, moi);
+  }
+  daGop = true;
+
+  // 2. Khả năng bị đá cho 2 nước đứng đầu: tính sau, theo từng lượt, chia cho các worker.
+  const ruiRo = {};
+  for (const x of bangDau.bang.slice(0, 2)) {
+    const s = sauNuoc[x.chiSo].tt;
+    if (s.thang !== null) continue;
+    const khoa = khoaRuiRo(s, doi);
+    if (boNhoRuiRo.has(khoa)) {
+      ruiRo[x.chiSo] = boNhoRuiRo.get(khoa);
+      continue;
+    }
+    const cacPhan = [];
+    let phanPhoi = [{ tt: s, p: 1 }];
+    for (const luot of cacLuotRuiRo(s, doi)) {
+      const soPhan = Math.max(1, Math.min(nhom.soLuong * 3, Math.ceil(phanPhoi.length / 100)));
+      const viec = [];
+      for (let k = 0; k < soPhan; k++) viec.push({ loai: 'ruiRo', doiMinh: doi, luot, phanSo: 1 / soPhan, phanPhoi: phanPhoi.filter((_, j) => j % soPhan === k) });
+      const ketQua = [];
+      await nhom.chay(viec, (_, r) => ketQua.push(r.ruiRo));
+      cacPhan.push(...ketQua);
+      phanPhoi = gopPhanPhoi(ketQua.map((r) => r.phanPhoi));
+    }
+    ruiRo[x.chiSo] = ketQuaRuiRo(s, doi, cacPhan);
+    if (boNhoRuiRo.size > 300) boNhoRuiRo.delete(boNhoRuiRo.keys().next().value);
+    boNhoRuiRo.set(khoa, ruiRo[x.chiSo]);
+    const { gt } = hienBang(ruiRo);
+    khiCoRuiRo(gt, false);
+  }
+  const cuoi = hienBang(ruiRo);
+  khiCoRuiRo(cuoi.gt, true);
+  return cuoi;
+}

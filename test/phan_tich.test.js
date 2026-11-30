@@ -140,15 +140,21 @@ test('Chủ dự án chốt 30/11: chênh dưới 0,5 cỏ thì luôn là "ngang
 });
 
 test('KĐ2-04 Yếu tố khác: số ngựa địch phía sau trong 12 ô, tầm ra quân của địch, đội sắp Thầu', () => {
-  // Xanh ở ô 9 (theo bước của Đỏ) đã gần tâm Xanh, không đi tới ô 18 được nên không tính. Lục ở ô 7 thì tính.
+  // Xanh ở ô 9 (theo bước của Đỏ) đã gần tâm Xanh, không đi tới ô 18 được nên không tính. Lục ở ô 7 thì tính, nhưng bị ngựa 3 ở ô 15 chắn.
   const tt = the({ ngua: { [DO]: [52, 18, 15], [XANH]: [dich(XANH, 9)], [VANG]: [dich(VANG, 44), dich(VANG, 30)], [LUC]: [dich(LUC, 7)] } });
   const ds = yeuToTheCo(tt, DO);
   const chu = ds.join(' | ');
-  assert.match(chu, /Ngựa 1 \(ô 52\): phía sau trong 12 ô có 1 ngựa địch: Vàng cách 8 ô\./);
-  assert.match(chu, /Ngựa 2 \(ô 18\): phía sau trong 12 ô có 1 ngựa địch: Lục cách 11 ô\./);
+  assert.match(chu, /Ngựa 1 \(ô 52\): phía sau trong 12 ô có 1 ngựa địch đá tới được: Vàng cách 8 ô\./);
+  assert.match(chu, /Ngựa 2 \(ô 18\): phía sau trong 12 ô không có ngựa địch nào đá tới được; còn Lục cách 11 ô \(bị ngựa 3 của mình chắn/);
   // Ngựa 3 ở ô 15 cách ô ra quân Xanh (ô 14 của Đỏ) 1 ô, Xanh còn quân trong chuồng.
   assert.match(chu, /Ngựa 3 đứng cách ô ra quân của Xanh 1 ô/);
-  assert.match(chu, /Ván chưa có Thầu\. Đội có ngựa đủ gần để lên thẳng nấc 6: mình \(cách nấc 6 9 bước\), Xanh \(cách nấc 6 10 bước\)\./);
+  assert.match(chu, /Ván chưa có Thầu\. Đội có ngựa đủ gần để lên thẳng nấc 6: mình \(cách nấc 6 là 9 bước\), Xanh \(cách nấc 6 là 10 bước\)\./);
+});
+
+test('KĐ2-10: ngựa địch phía sau bị ngựa khác chắn thì ghi rõ là không đá thẳng tới được', () => {
+  const ds = yeuToTheCo(the({ ngua: { [DO]: [20, 15], [VANG]: [dich(VANG, 10)] } }), DO);
+  assert.equal(ds[0], 'Ngựa 1 (ô 20): phía sau trong 12 ô không có ngựa địch nào đá tới được; còn Vàng cách 10 ô (bị ngựa 2 của mình chắn, không đá thẳng tới được).');
+  assert.equal(ds[1], 'Ngựa 2 (ô 15): phía sau trong 12 ô có 1 ngựa địch đá tới được: Vàng cách 5 ô.');
 });
 
 test('Mô tả nước bằng lời', () => {

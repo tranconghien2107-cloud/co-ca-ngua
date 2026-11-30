@@ -19,6 +19,8 @@
 - `src/the_co.js`: mã ngắn thế cờ. `src/tri_thuc.js`: bản ghi thế cờ, cộng dồn số liệu theo (máy, luật).
 - `scripts/mo_phong_ngau_nhien.js`: chạy nhiều ván ngẫu nhiên, đa luồng, có seed và checkpoint.
 - `scripts/phan_tich.js`: phân tích một thế cờ, đa luồng, lưu và cộng dồn vào `tri_thuc/the_co/`.
+- `web/`: giao diện (giai đoạn 3), HTML + JS thuần, không cần build, dùng thẳng các file trong `src/`. `ban_co.js` hình học bàn cờ; `dieu_khien.js` điều khiển ván (gieo, đi, hoàn tác, bản ghi, phát lại); `phan_tich_nen.js` + `worker.js` phân tích nền bằng Web Worker (bảng lợi thế hiện trước, rủi ro hiện sau); `kho.js` IndexedDB; `sw.js` chạy không cần mạng. Giao diện không được hiện sai số, tỉ lệ thắng, saiSoToiDa (KĐ2-08).
+- `scripts/may_chu_web.js`: máy chủ tĩnh để chạy giao diện trên máy tính. `scripts/tao_bieu_tuong.js`: tạo biểu tượng PNG.
 - `tri_thuc/`: tri thức tích luỹ qua nhiều phiên (YEU_CAU.md mục 4).
 
 ## Mã hoá vị trí ngựa
@@ -33,6 +35,7 @@ npm run mo-phong-ngau-nhien -- --van 100000 --seed 20261130
 npm run phan-tich -- --the tri_thuc/the_co/mau/thau_hay_di_con_khac.json --gieo 4-5 --van 2000
 npm run phan-tich -- --the "0x-rL00V00090000000-300,300,300,300"          # chưa gieo: trung bình 36 khả năng gieo
 node --test "test_kiem_dinh/*.test.js"
+npm run web                      # rồi mở http://localhost:8080/web/
 ```
 
 Script mô phỏng chỉ dùng checkpoint để chạy tiếp một đợt bị ngắt giữa chừng. Đợt đã chạy xong, hoặc mã trong `src/` hay script đã đổi (so bằng vân tay sha256), thì luôn chạy lại từ đầu. Thêm `--chay-lai` để luôn bỏ checkpoint.

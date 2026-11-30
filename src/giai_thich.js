@@ -194,6 +194,9 @@ export function giaiThich({ bang, chenh, sauNuoc, ruiRo = {}, doi }) {
 export function yeuToTheCo(tt, doi, L = LUAT) {
   const ra = [];
   const N = L.soODuongVong;
+  // Ô nào có ngựa (ai cũng được): ngựa địch phía sau bị ngựa nào đó chắn giữa thì không đá thẳng tới được.
+  const coNgua = new Map();
+  for (let e = 0; e < L.soDoi; e++) tt.ngua[e].forEach((q, k) => { if (q >= 0 && q <= TAM) coNgua.set(oTuyetDoi(e, q, L), { e, k }); });
   const thuTu = tt.ngua[doi].map((p, h) => ({ p, h })).filter((x) => x.p >= 0 && x.p <= TAM).sort((a, b) => b.p - a.p);
   for (const { p, h } of thuTu) {
     const x = oTuyetDoi(doi, p, L);
@@ -203,15 +206,23 @@ export function yeuToTheCo(tt, doi, L = LUAT) {
       tt.ngua[e].forEach((q) => {
         if (q < 0 || q > TAM) return;
         const kc = (x - oTuyetDoi(e, q, L) + N) % N;
-        if (kc >= 1 && kc <= 12 && q + kc <= TAM) sau.push({ e, kc });
+        if (!(kc >= 1 && kc <= 12 && q + kc <= TAM)) return;
+        let chan = null;
+        for (let b = 1; b < kc && !chan; b++) chan = coNgua.get((x - b + N) % N) || null;
+        sau.push({ e, kc, chan });
       });
     }
     sau.sort((a, b) => a.kc - b.kc);
-    ra.push(
-      sau.length
-        ? `Ngựa ${h + 1} (${viTriChu(p)}): phía sau trong 12 ô có ${sau.length} ngựa địch: ${sau.map((s) => `${TEN_DOI[s.e]} cách ${s.kc} ô`).join(', ')}.`
-        : `Ngựa ${h + 1} (${viTriChu(p)}): phía sau trong 12 ô không có ngựa địch nào.`
-    );
+    const toi = sau.filter((s) => !s.chan);
+    const biChan = sau.filter((s) => s.chan);
+    const moTaChan = (s) =>
+      `${TEN_DOI[s.e]} cách ${s.kc} ô (bị ${s.chan.e === doi ? 'ngựa ' + (s.chan.k + 1) + ' của mình' : 'ngựa ' + TEN_DOI[s.chan.e]} chắn, không đá thẳng tới được)`;
+    let cau = `Ngựa ${h + 1} (${viTriChu(p)}): `;
+    cau += toi.length
+      ? `phía sau trong 12 ô có ${toi.length} ngựa địch đá tới được: ${toi.map((s) => `${TEN_DOI[s.e]} cách ${s.kc} ô`).join(', ')}`
+      : 'phía sau trong 12 ô không có ngựa địch nào đá tới được';
+    if (biChan.length) cau += `; còn ${biChan.map(moTaChan).join(', ')}`;
+    ra.push(cau + '.');
   }
   for (let e = 0; e < L.soDoi; e++) {
     if (e === doi || !tt.ngua[e].includes(CHUONG)) continue;
@@ -237,7 +248,7 @@ export function yeuToTheCo(tt, doi, L = LUAT) {
     for (let e = 0; e < L.soDoi; e++) {
       if (tt.ngua[e].some(laNac)) continue; // đã có ngựa trong chuồng đích thì không lên Thầu được
       const xa = Math.max(...tt.ngua[e].filter((q) => q >= 0 && q <= TAM), -Infinity);
-      if (xa >= TAM + L.soNacChuong - 12) ganThau.push(`${e === doi ? 'mình' : TEN_DOI[e]} (cách nấc 6 ${TAM + L.soNacChuong - xa} bước)`);
+      if (xa >= TAM + L.soNacChuong - 12) ganThau.push(`${e === doi ? 'mình' : TEN_DOI[e]} (cách nấc 6 là ${TAM + L.soNacChuong - xa} bước)`);
     }
     if (ganThau.length) ra.push(`Ván chưa có Thầu. Đội có ngựa đủ gần để lên thẳng nấc 6: ${ganThau.join(', ')}.`);
   }
