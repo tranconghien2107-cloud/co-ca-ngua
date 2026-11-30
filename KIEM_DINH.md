@@ -8,6 +8,48 @@ node --test "test_kiem_dinh/*.test.js"
 
 ---
 
+## Giai đoạn 2, kiểm lại lần 2 (commit baee177, ngày 30/11/2026)
+
+### Kết luận: **ĐẠT**. Được sang giai đoạn 3, kèm một điều kiện cho giai đoạn 3 về thời gian tính (KĐ2-09).
+
+| Mục | Trạng thái | Đã kiểm |
+|---|---|---|
+| KĐ2-01 Rủi ro gộp 3 đội | **Đã sửa, đạt** | Đã so lại 30 thế cờ (63 ngựa) với mô phỏng độc lập 3 đội đi nối tiếp, 20.000 lần mỗi thế cờ. Lệch nhiều nhất 0,54 điểm %, nằm trong mức nhiễu (trước khi sửa là 3,8). Phần `theoDoi` theo từng đội, tính theo đúng thứ tự đi, lệch nhiều nhất 0,55 điểm %. Thế cờ của test KĐ2-01 giờ cũng đạt |
+| KĐ2-02 Rủi ro khi còn gieo tiếp | **Đã sửa, đạt** | Rủi ro giờ tính sau khi mình gieo tiếp xong, rồi mới tới 3 đội địch. Lời giải thích ghi rõ "mình còn được gieo tiếp…". Đã so 15 thế cờ còn gieo tiếp (43 ngựa) với mô phỏng độc lập: lệch nhiều nhất 0,4 điểm % |
+| KĐ2-03 Vân tay kho tri thức | **Đã sửa, đạt** | Khác vân tay thì kết quả cũ bị đánh dấu lỗi thời nhưng vẫn giữ lại, kết quả mới làm lại từ 0. Trọng số trong `v001.json` mà khác mã thì script dừng. Vân tay không gồm `rui_ro.js` và `giai_thich.js`, như vậy là đúng vì kết quả của hai file này không được lưu vào kho |
+| KĐ2-04 Yếu tố khác | **Đã sửa, đạt** | Luôn có mục "Yếu tố khác": ngựa địch phía sau từng ngựa (đội nào, cách mấy ô), ngựa đứng trước ô ra quân của địch, đội sắp có Thầu. Xem thêm KĐ2-10 |
+| Ngưỡng ngang nhau 0,5 cỏ (anh Hiền chốt) | Đạt | Test: chênh 0,4 cỏ mà sai số bằng 0 vẫn là ngang nhau; chênh 0,6 thì không. Câu chữ ghi "dưới 0,5 cỏ" |
+| KĐ2-05 Chú thích cắt nhánh | Đã sửa | Giờ tính tầm tới có cả đá dây chuyền. Chỉ cắt nhánh cho đội đi cuối |
+| KĐ2-06 Chế độ chưa gieo hơi cao hơn thật | Chưa sửa, không chặn | |
+
+Đã chạy: `npm test` 92/92 đạt. Test kiểm định 36/36 đạt, các bài `todo` đã thành test bắt buộc. Có thêm test cho vân tay và cho ngưỡng 0,5 cỏ. Bộ test kiểm định giờ mất khoảng 2,5 phút vì có một bài tính rủi ro cho thế cờ còn gieo tiếp.
+
+**Bỏ nhánh nhỏ (tối đa 1%) có chấp nhận được với yêu cầu "chính xác" không: có.**
+- Đây vẫn là duyệt hết các khả năng gieo, không phải mô phỏng ngẫu nhiên. Chỉ bỏ những nhánh xác suất rất nhỏ, và mỗi kết quả kèm mức chặn trên `saiSoToiDa` (con số thật chỉ có thể lớn hơn, không bao giờ nhỏ hơn).
+- Đo được: `saiSoToiDa` lớn nhất 0,69 điểm % (thế cờ thường) và 0,99 điểm % (còn gieo tiếp). Lệch thật so với mô phỏng còn nhỏ hơn mức nhiễu của mô phỏng.
+- Lời giải thích làm tròn tới 1%, nên phần lệch này không thấy được. Điều kiện kèm theo: giữ `saiSoToiDa` ở dưới 1 điểm %. Nếu sau này tăng ngân sách bỏ nhánh để chạy nhanh hơn thì phải kiểm lại.
+
+**Thời gian khoảng 50 giây cho thế cờ còn gieo tiếp: chấp nhận được ở giai đoạn 2, nhưng chưa dùng được trên điện thoại.**
+- Đo được: `npm run phan-tich` cho thế cờ ở tâm gieo 1-1 mất 48,5 giây trên 11 luồng. Phần lớn thời gian là tính rủi ro cho 3 nước đứng đầu. Chạy một luồng, mỗi nước còn gieo tiếp mất trung bình 64 giây (15 thế cờ). Thế cờ không gieo tiếp chỉ khoảng 2 giây.
+- Với script trên máy tính, dùng để phân tích và lưu tri thức, như vậy là chấp nhận được.
+- Trên iPhone chỉ có ít luồng và máy chậm hơn, nên có thể mất vài phút. Không dùng được khi đang chơi. Xem KĐ2-09.
+
+### Điều kiện cho giai đoạn 3
+
+- **KĐ2-09. Giao diện không được bắt người chơi chờ phần tính rủi ro.** Hiện bảng lợi thế bằng cỏ trước, phần rủi ro ngắn hạn hiện sau khi tính xong (chạy nền trong Web Worker, có thể dừng giữa chừng). Có thể thêm cách tính nhanh hơn, ví dụ cắt nhánh cho cả 3 đội địch chứ không chỉ đội cuối, hoặc lưu lại kết quả đã tính. Kiểm định giai đoạn 3 sẽ đo thời gian trên iPhone hoặc trên trình duyệt có giới hạn CPU.
+- **KĐ2-08** (giữ nguyên): giao diện không được hiện `saiSo`, `tiLeThang`, `saiSoToiDa`.
+
+### Nên làm (không chặn)
+
+- **KĐ2-10. Phần "phía sau trong 12 ô có ngựa địch" đang đếm cả ngựa địch bị ngựa mình chắn, nên dễ làm người đọc hiểu nhầm.**
+  - Ví dụ: chạy `npm run phan-tich -- --the tri_thuc/the_co/mau/o_tam_gieo_1_1.json --gieo 1-1 --khong-luu`. Kết quả ghi "Ngựa 3 (ô 5): phía sau trong 12 ô có 1 ngựa địch: Xanh cách 7 ô".
+  - Nhưng giữa con Xanh đó và ngựa 3 có ngựa Đỏ ở tâm và ở ô ra quân chắn đường, nên Xanh không đá được ngựa 3.
+  - Nên ghi thêm "(bị ngựa X của mình chắn)", hoặc chỉ đếm những ngựa địch đá tới được.
+- **KĐ2-11. Câu chữ "cách nấc 6 6 bước" đọc khó.** Nên sửa thành "cách nấc 6 là 6 bước".
+- **KĐ2-06** (giữ nguyên).
+
+---
+
 ## Giai đoạn 2: Bộ phân tích nước đi (kiểm trên commit 9b00785, ngày 30/11/2026)
 
 ### Kết luận: **CẦN SỬA** (4 việc, không việc nào đụng tới engine luật)

@@ -1,5 +1,4 @@
-// Kiểm định giai đoạn 2: bộ phân tích. Các bài { todo } là lỗi còn mở (ghi trong KIEM_DINH.md),
-// chúng được báo nhưng không làm hỏng lần chạy. Sửa xong thì bỏ todo để thành test bắt buộc.
+// Kiểm định giai đoạn 2: bộ phân tích. KĐ2-01 và KĐ2-02 đã sửa ở commit baee177, test đã thành bắt buộc.
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { taoVanMoi, nuocHopLe, apDung, saoChep } from '../src/engine.js';
@@ -20,27 +19,27 @@ function the(ngua, luot = 0) {
 const THE_18 = [[61, 15, 0, -1], [61, 35, 17, 60], [61, 45, 35, -1], [61, 59, 57, 6]];
 const THE_16 = [[61, 22, 4, -1], [38, 60, 32, -1], [57, 51, 56, -1], [58, 27, 6, -1]];
 
-test('KĐ2 Rủi ro từng đội riêng (theoDoi) khớp mô phỏng độc lập, sai lệch trong mức nhiễu', () => {
+test('KĐ2 Rủi ro theo từng đội (theoDoi, theo đúng thứ tự đi) khớp mô phỏng độc lập, sai lệch trong mức nhiễu', () => {
   for (const ngua of [THE_18, THE_16]) {
     const tt = the(ngua, 1);
     const a = khaNangBiDa(tt, 0);
     const b = ruiRoMoPhong(tt, 0, 12000, 5);
     for (const r of a) {
       const m = b.find((x) => x.ngua === r.ngua);
-      for (const e of [1, 2, 3]) assert.ok(Math.abs(r.theoDoi[e] - m.motDoi[e]) < 0.015, `ngựa ${r.ngua} đội ${e}: ${r.theoDoi[e]} so với ${m.motDoi[e]}`);
+      for (const e of [1, 2, 3]) assert.ok(Math.abs(r.theoDoi[e] - m.noiTiep[e]) < 0.015, `ngựa ${r.ngua} đội ${e}: ${r.theoDoi[e]} so với ${m.noiTiep[e]}`);
     }
   }
 });
 
-test('KĐ2-01 Rủi ro gộp 3 đội phải tính đúng thứ tự đi (đội trước làm đổi thế cờ đội sau)', { todo: 'KĐ2-01 còn mở' }, () => {
-  // Đỏ ngựa ở ô 15: rui_ro.js báo 17,1%, mô phỏng 3 đội đi nối tiếp cho khoảng 13,7%.
+test('KĐ2-01 Rủi ro gộp 3 đội phải tính đúng thứ tự đi (đội trước làm đổi thế cờ đội sau)', () => {
+  // Đỏ ngựa ở ô 15: bản cũ báo 17,1%, mô phỏng 3 đội đi nối tiếp cho khoảng 13,3–13,7%.
   const tt = the(THE_18, 1);
   const a = khaNangBiDa(tt, 0).find((r) => r.ngua === 1);
   const b = ruiRoMoPhong(tt, 0, 20000, 9).find((r) => r.ngua === 1);
-  assert.ok(Math.abs(a.tong - b.tong) < 0.01, `rui_ro ${a.tong.toFixed(4)}, thật ${b.tong.toFixed(4)}`);
+  assert.ok(Math.abs(a.tong - b.tong) < 0.01 + a.saiSoToiDa, `rui_ro ${a.tong.toFixed(4)}, thật ${b.tong.toFixed(4)}`);
 });
 
-test('KĐ2-02 Nước còn được gieo tiếp thì không được báo "ở lượt sau bị đá x%" như thể địch đi ngay', { todo: 'KĐ2-02 còn mở' }, () => {
+test('KĐ2-02 Nước còn được gieo tiếp thì không được báo "ở lượt sau bị đá x%" như thể địch đi ngay', () => {
   // Đỏ ở tâm, gieo 1-1, nước tốt nhất là ra quân rồi gieo tiếp.
   const tt = the([[55, 10, 5, -1], [40, 30, -1, -1], [3, -1, -1, -1], [28, -1, -1, -1]]);
   const g = [1, 1];
@@ -97,4 +96,30 @@ test('KĐ2 Cỏ kỳ vọng khớp ước lượng độc lập (xúc xắc khá
     const m = s / n, se = 1.96 * Math.sqrt((s2 / n - m * m) / n);
     assert.ok(Math.abs(m - x.coKyVong) < 1.5 * Math.hypot(se, x.saiSo), `nước ${x.chiSo}: ${x.coKyVong} so với ${m}`);
   }
+});
+
+test('KĐ2-03 Kho tri thức: khác vân tay mã thì kết quả cũ lỗi thời, làm lại từ 0, không trộn', async () => {
+  const { banGhiMoi, phanKetQua } = await import('../src/tri_thuc.js');
+  const { moPhongNuoc, gopSoLieu } = await import('../src/phan_tich.js');
+  const tt = the([[10, 30], [40], [], []]);
+  const g = [2, 2];
+  const ds = nuocHopLe(tt, g);
+  const bg = banGhiMoi(tt, g);
+  const kq = phanKetQua(bg, ds, 'v001', { vanTay: 'aaaa' });
+  gopSoLieu(kq.soLieu, moPhongNuoc(tt, g, ds, { seed: kq.seed, tu: 0, den: 20 }));
+  assert.equal(phanKetQua(bg, ds, 'v001', { vanTay: 'aaaa' }).soLieu.n, 20); // cùng vân tay: cộng dồn tiếp
+  const kq2 = phanKetQua(bg, ds, 'v001', { vanTay: 'bbbb' });
+  assert.equal(kq2.soLieu.n, 0);
+  assert.equal(kq.loiThoi, true);
+  assert.ok(Object.values(bg.ketQua).some((v) => v.vanTay === 'aaaa' && v.loiThoi)); // kết quả cũ vẫn giữ lại
+});
+
+test('KĐ2 Ngưỡng ngang nhau 0,5 cỏ (chủ dự án chốt 30/11): chênh dưới 0,5 luôn là ngang nhau dù sai số nhỏ', async () => {
+  const { tongHop } = await import('../src/phan_tich.js');
+  // 2 nước, 1000 ván, nước 1 luôn hơn nước 0 đúng 0,4 cỏ (sai số chênh = 0).
+  const sl = { n: 1000, tong: [300000, 300400], tongBP: [300 * 300 * 1000, 300.4 * 300.4 * 1000], hieuBP: [[0, 160], [160, 0]], thang: [0, 0], khoan: [[0, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0]] };
+  const bang = tongHop(sl, [{ loai: 'raQuan', ngua: 0 }, { loai: 'raQuan', ngua: 1 }]);
+  assert.equal(bang[1].ngangVoiTot, true);
+  sl.tong[1] = 300600; sl.hieuBP = [[0, 360], [360, 0]]; sl.tongBP[1] = 300.6 * 300.6 * 1000;
+  assert.equal(tongHop(sl, [{ loai: 'raQuan', ngua: 0 }, { loai: 'raQuan', ngua: 1 }])[1].ngangVoiTot, false);
 });
