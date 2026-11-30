@@ -8,6 +8,24 @@ node --test "test_kiem_dinh/*.test.js"
 
 ---
 
+## Giai đoạn 1, kiểm lại lần 2 (commit 16348b8, ngày 30/11/2026)
+
+### Kết luận: **CẦN SỬA**, chỉ còn chờ anh Hiền trả lời KĐ1-01
+
+| Mục | Trạng thái | Đã kiểm |
+|---|---|---|
+| KĐ1-01 Hướng buộc ra quân | **Còn mở, chờ chủ dự án** | Chú thích config đã ghi rõ engine đang xét các ô sau lưng ô ra quân và điểm này chưa được xác nhận |
+| KĐ1-02 Checkpoint mô phỏng | **Đã sửa, đạt** | Đã thử 5 tình huống với 5.000 ván: chạy mới; chạy lại khi đợt đã xong (chạy lại từ đầu); checkpoint dở dang cùng vân tay (chạy tiếp, có in CẢNH BÁO); checkpoint dở dang khác vân tay mã (chạy lại từ đầu); cờ `--chay-lai` (chạy lại từ đầu). Lệnh trong `CLAUDE.md` giờ chạy thật 100.000 ván (39,6 giây), ra đúng từng con số cũ, vân tay `828c0e09c6c022b4` |
+| KĐ1-03 Đá bằng 1-6 có gieo tiếp | Còn mở, chờ chủ dự án (không chặn) | |
+| KĐ1-04 `YEU_CAU.md` dòng 53 | Đã sửa, đạt | Câu mới khớp với mục 1.4 và file Word |
+| KĐ1-05 Chú thích `tamBuocRaQuan` | Đã sửa, đạt | |
+
+Commit 16348b8 không đổi `src/engine.js`, `src/rng.js`, `src/van.js`. `npm test` 68/68 đạt, test kiểm định 25/25 đạt.
+
+Khi anh Hiền trả lời KĐ1-01: nếu chọn (a) thì chỉ cần ghi vào luật và thêm test, kiểm định sẽ đóng mục này và kết luận **Đạt**. Nếu chọn (b) thì phải sửa engine, chạy lại 100.000 ván, và kiểm định sẽ chạy lại so chéo đầy đủ.
+
+---
+
 ## Giai đoạn 1: Engine luật và bộ kiểm thử (kiểm trên commit f51a279, ngày 30/11/2026)
 
 ### Kết luận: **CẦN SỬA** (2 việc phải xong trước giai đoạn 2, cả hai đều nhỏ)
