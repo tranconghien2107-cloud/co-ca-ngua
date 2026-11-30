@@ -154,6 +154,8 @@ Tìm **cách chơi tối ưu nhất về cỏ** và đưa ra **nước đi tối
   - **Các yếu tố khác** đáng chú ý, ví dụ ngựa nào đang nằm trong tầm đá của địch, địch có mấy con phía sau.
 - **Không hiển thị** cho người xem các con số trừu tượng như "xác suất thắng", "sai số", "khoảng tin cậy". Các số này vẫn tính bên trong để quyết định và lưu tri thức.
 - Khi hai nước chênh nhau ít hơn sai số thì nói bằng lời thường, ví dụ *"hai nước này gần như ngang nhau"*, thay vì ghi con số sai số.
+- Chênh nhau **dưới 0,5 cỏ** thì luôn coi là ngang nhau, dù đã chạy đủ nhiều ván để thấy bên nào nhỉnh hơn (chủ dự án chốt ngày 30/11/2026).
+- Khả năng bị đá ở lượt sau: nếu nước đó còn được gieo tiếp thì tính sau khi mình gieo tiếp xong (máy chọn nước cho mình), rồi 3 đội địch lần lượt đi theo đúng thứ tự.
 - Lời giải thích tiếng Việt do phần mềm tự sinh từ số liệu, chạy được khi không có mạng. Ví dụ: *"Nên nhích ngựa 2 lên nấc 5: chốt mốc 5, thu 4 cỏ. Nếu đi ngựa 3 tới ô 28 thì ngựa này nằm trong tầm ra quân của Xanh, khả năng bị đá ở lượt sau là 34%…"*
 - Xác suất bị đá ở lượt sau tính **chính xác** bằng cách duyệt cả 36 khả năng gieo của từng đội địch, có tính lượt gieo thêm và đá nối.
 - Chưa gieo xúc xắc thì đánh giá thế cờ, lấy trung bình qua 36 khả năng gieo.

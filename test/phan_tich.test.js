@@ -7,7 +7,7 @@ import { XucXacSeed } from '../src/rng.js';
 import { KHA_NANG_DA_MOT_LAN, taoChonNuoc } from '../src/may.js';
 import { phanTich, moPhongNuoc, gopSoLieu, tongHop, choiTiep, chenhGiua, KHOAN } from '../src/phan_tich.js';
 import { khaNangBiDa } from '../src/rui_ro.js';
-import { giaiThich, moTaNuoc } from '../src/giai_thich.js';
+import { giaiThich, moTaNuoc, yeuToTheCo } from '../src/giai_thich.js';
 import { maTheCo, docMaTheCo } from '../src/the_co.js';
 import { banGhiMoi, phanKetQua, congDon } from '../src/tri_thuc.js';
 
@@ -41,26 +41,40 @@ test('Rủi ro: ngựa trong chuồng đích không bị tính; địch không c
   assert.equal(r[0].tong, 0);
 });
 
-test('Rủi ro: kết quả duyệt chính xác khớp với mô phỏng 40.000 lần (có gieo tiếp, đá nối, ra quân)', () => {
-  const tt = the({ ngua: { [DO]: [30, 10, 0], [XANH]: [dich(XANH, 24), dich(XANH, 2)], [VANG]: [dich(VANG, 22)] } });
+test('Rủi ro (KĐ2-01): 3 đội địch đi nối tiếp đúng thứ tự, kết quả duyệt chính xác khớp với mô phỏng 40.000 lần', () => {
+  const tt = the({ luot: XANH, ngua: { [DO]: [30, 10, 0], [XANH]: [dich(XANH, 24), dich(XANH, 2)], [VANG]: [dich(VANG, 22)], [LUC]: [dich(LUC, 50)] } });
   const r = khaNangBiDa(tt, DO);
   const chon = taoChonNuoc();
   const N = 40000;
   const trung = [0, 0, 0];
   for (let j = 0; j < N; j++) {
     const x = new XucXacSeed(j + 1);
-    let s = { ...saoChep(tt), luot: XANH };
-    for (let lan = 0; s.luot === XANH && s.thang === null && lan < 5; lan++) {
-      const g = x.gieo();
-      const ds = nuocHopLe(s, g);
-      s = apDung(s, g, ds[ds.length === 1 ? 0 : chon(s, g, ds)]).tt;
+    let s = saoChep(tt);
+    for (const e of [XANH, VANG, LUC]) {
+      s.luot = e;
+      for (let lan = 0; s.luot === e && s.thang === null && lan < 5; lan++) {
+        const g = x.gieo();
+        const ds = nuocHopLe(s, g);
+        s = apDung(s, g, ds[ds.length === 1 ? 0 : chon(s, g, ds)]).tt;
+      }
+      if (s.thang !== null) break;
     }
     for (let h = 0; h < 3; h++) if (s.ngua[DO][h] === CHUONG) trung[h]++;
   }
   for (const x of r) {
     const mc = trung[x.ngua] / N;
-    assert.ok(Math.abs(mc - x.theoDoi[XANH]) < 0.01, `ngựa ${x.ngua}: chính xác ${x.theoDoi[XANH]}, mô phỏng ${mc}`);
+    assert.ok(Math.abs(mc - x.tong) < 0.006 + x.saiSoToiDa, `ngựa ${x.ngua}: chính xác ${x.tong}, mô phỏng ${mc}`);
+    assert.ok(Math.abs(x.theoDoi.reduce((a, b) => a + b, 0) - x.tong) < 1e-12);
   }
+  assert.ok(r[0].saiSoToiDa <= 0.011);
+});
+
+test('Rủi ro (KĐ2-02): nước còn được gieo tiếp thì tính cả các lần gieo tiếp của mình trước khi địch đi', () => {
+  // Ngựa Đỏ đứng ở ô ra quân của Xanh. Nếu Đỏ còn gieo tiếp thì ngựa thường chạy khỏi đó trước khi Xanh đi.
+  const tt = the({ luot: XANH, ngua: { [DO]: [14] } });
+  const ketThucLuot = khaNangBiDa(tt, DO)[0].tong;
+  const conGieo = khaNangBiDa({ ...tt, luot: DO }, DO)[0].tong;
+  assert.ok(conGieo < ketThucLuot, `${conGieo} < ${ketThucLuot}`);
 });
 
 test('Mô phỏng: các khoản cỏ cộng lại đúng bằng cỏ cuối ván trừ cỏ hiện tại', () => {
@@ -115,6 +129,28 @@ test('Mục 3.C.1: lời giải thích ghi lợi thế bằng cỏ, có ngắn h
   assert.doesNotMatch(chu, /xác suất thắng|sai số|khoảng tin cậy/i);
 });
 
+test('Chủ dự án chốt 30/11: chênh dưới 0,5 cỏ thì luôn là "ngang nhau", dù sai số nhỏ', () => {
+  const sl = { n: 1000, tong: [300400, 300000], tongBP: [0, 0], hieuBP: [[0, 160.01], [160.01, 0]], thang: [0, 0], khoan: [Array(6).fill(0), Array(6).fill(0)] };
+  const ds = [{ loai: 'raQuan', ngua: 3 }, { loai: 'di', ngua: 0, tu: 5, den: 7 }];
+  const bang = tongHop(sl, ds); // chênh 0,4 cỏ, sai số khoảng 0,0x
+  assert.ok(bang[1].saiSoChenh < 0.1);
+  assert.equal(bang[1].ngangVoiTot, true);
+  const sl2 = { ...sl, tong: [300600, 300000], hieuBP: [[0, 360.01], [360.01, 0]] }; // chênh 0,6 cỏ
+  assert.equal(tongHop(sl2, ds)[1].ngangVoiTot, false);
+});
+
+test('KĐ2-04 Yếu tố khác: số ngựa địch phía sau trong 12 ô, tầm ra quân của địch, đội sắp Thầu', () => {
+  // Xanh ở ô 9 (theo bước của Đỏ) đã gần tâm Xanh, không đi tới ô 18 được nên không tính. Lục ở ô 7 thì tính.
+  const tt = the({ ngua: { [DO]: [52, 18, 15], [XANH]: [dich(XANH, 9)], [VANG]: [dich(VANG, 44), dich(VANG, 30)], [LUC]: [dich(LUC, 7)] } });
+  const ds = yeuToTheCo(tt, DO);
+  const chu = ds.join(' | ');
+  assert.match(chu, /Ngựa 1 \(ô 52\): phía sau trong 12 ô có 1 ngựa địch: Vàng cách 8 ô\./);
+  assert.match(chu, /Ngựa 2 \(ô 18\): phía sau trong 12 ô có 1 ngựa địch: Lục cách 11 ô\./);
+  // Ngựa 3 ở ô 15 cách ô ra quân Xanh (ô 14 của Đỏ) 1 ô, Xanh còn quân trong chuồng.
+  assert.match(chu, /Ngựa 3 đứng cách ô ra quân của Xanh 1 ô/);
+  assert.match(chu, /Ván chưa có Thầu\. Đội có ngựa đủ gần để lên thẳng nấc 6: mình \(cách nấc 6 9 bước\), Xanh \(cách nấc 6 10 bước\)\./);
+});
+
 test('Mô tả nước bằng lời', () => {
   assert.equal(moTaNuoc({ loai: 'raQuan', ngua: 2 }), 'Ra quân (ngựa 3)');
   assert.equal(moTaNuoc({ loai: 'di', ngua: 0, tu: 55, den: nac(2) }), 'Đi ngựa 1 từ tâm lên nấc 2');
@@ -130,7 +166,7 @@ test('Mục 4.2: tri thức cộng dồn tiếp chỉ số mô phỏng, hai lầ
   const g = [2, 2];
   const ds = nuocHopLe(tt, g);
   const bg = banGhiMoi(tt, g);
-  const kq = phanKetQua(bg, ds, 'v001');
+  const kq = phanKetQua(bg, ds, 'v001', { vanTay: 'abc' });
   for (let lan = 0; lan < 2; lan++) {
     const tu = kq.soLieu.n;
     congDon(bg, kq, moPhongNuoc(tt, g, ds, { seed: kq.seed, tu, den: tu + 30 }), ds);
@@ -138,8 +174,13 @@ test('Mục 4.2: tri thức cộng dồn tiếp chỉ số mô phỏng, hai lầ
   assert.deepEqual(kq.soLieu, moPhongNuoc(tt, g, ds, { seed: kq.seed, tu: 0, den: 60 }));
   assert.equal(bg.lichSu.length, 2);
   assert.equal(bg.lichSu[1].soVanCongDon, 60);
-  const kq2 = phanKetQua(bg, ds, 'v001', { phienBan: '9.9.9' });
-  assert.notEqual(kq2, kq);
+  // KĐ2-03: cùng luật nhưng mã máy chơi hoặc cách tính đổi (khác vân tay) thì không cộng dồn vào số cũ.
+  const kq3 = phanKetQua(bg, ds, 'v001', { vanTay: 'xyz' });
+  assert.notEqual(kq3, kq);
   assert.equal(kq.loiThoi, true);
+  assert.equal(kq3.soLieu.n, 0);
+  const kq2 = phanKetQua(bg, ds, 'v001', { L: { phienBan: '9.9.9' }, vanTay: 'xyz' });
+  assert.notEqual(kq2, kq3);
+  assert.equal(kq3.loiThoi, true);
   assert.equal(kq2.soLieu.n, 0);
 });

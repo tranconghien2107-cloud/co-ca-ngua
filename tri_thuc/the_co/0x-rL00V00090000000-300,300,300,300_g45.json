@@ -9,6 +9,60 @@
   "v001@luat1.1.0": {
    "may": "v001",
    "phienBanLuat": "1.1.0",
+   "vanTay": "c3f33756bae1aab0",
+   "seed": 1871163289,
+   "nuoc": [
+    "Đi ngựa 1 từ ô 52 lên nấc 6",
+    "Đi ngựa 2 từ ô 20 tới ô 29"
+   ],
+   "soLieu": {
+    "n": 8000,
+    "tong": [
+     2745152,
+     2508229
+    ],
+    "tongBP": [
+     951838406,
+     797981115
+    ],
+    "hieuBP": [
+     [
+      0,
+      25006705
+     ],
+     [
+      25006705,
+      0
+     ]
+    ],
+    "thang": [
+     4131,
+     3114
+    ],
+    "khoan": [
+     [
+      74369,
+      -70505,
+      144000,
+      65688,
+      -3360,
+      134960
+     ],
+     [
+      87502,
+      -90305,
+      3006,
+      45260,
+      -4430,
+      67196
+     ]
+    ]
+   },
+   "loiThoi": false
+  },
+  "v001@luat1.1.0@cu1": {
+   "may": "v001",
+   "phienBanLuat": "1.1.0",
    "seed": 1871163289,
    "nuoc": [
     "Đi ngựa 1 từ ô 52 lên nấc 6",
@@ -57,7 +111,8 @@
      ]
     ]
    },
-   "loiThoi": false
+   "loiThoi": true,
+   "lyDoLoiThoi": "mã máy chơi hoặc cách tính đã đổi (khác vân tay)"
   }
  },
  "lichSu": [
@@ -84,6 +139,60 @@
      "chenhSoVoiTot": -29.432,
      "saiSoChenh": 1.486,
      "tiLeThang": 0.403
+    }
+   ]
+  },
+  {
+   "ngay": "2026-11-30T08:54:16.779Z",
+   "may": "v001",
+   "phienBanLuat": "1.1.0",
+   "vanTay": "c3f33756bae1aab0",
+   "soVanThem": 4000,
+   "soVanCongDon": 4000,
+   "nuocTot": "Đi ngựa 1 từ ô 52 lên nấc 6",
+   "bang": [
+    {
+     "nuoc": "Đi ngựa 1 từ ô 52 lên nấc 6",
+     "coKyVong": 343.699,
+     "saiSo": 1.095,
+     "chenhSoVoiTot": 0,
+     "saiSoChenh": 0,
+     "tiLeThang": 0.5225
+    },
+    {
+     "nuoc": "Đi ngựa 2 từ ô 20 tới ô 29",
+     "coKyVong": 314.266,
+     "saiSo": 1.187,
+     "chenhSoVoiTot": -29.432,
+     "saiSoChenh": 1.486,
+     "tiLeThang": 0.403
+    }
+   ]
+  },
+  {
+   "ngay": "2026-11-30T09:16:03.623Z",
+   "may": "v001",
+   "phienBanLuat": "1.1.0",
+   "vanTay": "c3f33756bae1aab0",
+   "soVanThem": 4000,
+   "soVanCongDon": 8000,
+   "nuocTot": "Đi ngựa 1 từ ô 52 lên nấc 6",
+   "bang": [
+    {
+     "nuoc": "Đi ngựa 1 từ ô 52 lên nấc 6",
+     "coKyVong": 343.144,
+     "saiSo": 0.769,
+     "chenhSoVoiTot": 0,
+     "saiSoChenh": 0,
+     "tiLeThang": 0.5164
+    },
+    {
+     "nuoc": "Đi ngựa 2 từ ô 20 tới ô 29",
+     "coKyVong": 313.529,
+     "saiSo": 0.834,
+     "chenhSoVoiTot": -29.615,
+     "saiSoChenh": 1.039,
+     "tiLeThang": 0.3892
     }
    ]
   }

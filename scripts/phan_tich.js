@@ -14,12 +14,13 @@ import { Worker, isMainThread, parentPort } from 'node:worker_threads';
 import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
+import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { LUAT, TEN_DOI } from '../src/luat.config.js';
 import { nuocHopLe, apDung, taoVanMoi, kiemTraBatBien } from '../src/engine.js';
 import { moPhongNuoc, soLieuRong, gopSoLieu, tongHop, chenhGiua, CAC_CU_GIEO } from '../src/phan_tich.js';
 import { MAY_V001 } from '../src/may.js';
-import { khaNangBiDa } from '../src/rui_ro.js';
+import { cacLuotRuiRo, ruiRoMotLuot, gopPhanPhoi, ketQuaRuiRo } from '../src/rui_ro.js';
 import { giaiThich, soDep, moTaNuoc } from '../src/giai_thich.js';
 import { maTheCo, docMaTheCo } from '../src/the_co.js';
 import { banGhiMoi, maBanGhi, phanKetQua, congDon } from '../src/tri_thuc.js';
@@ -31,11 +32,33 @@ const THU_MUC = path.join(GOC, 'tri_thuc', 'the_co');
 if (!isMainThread) {
   parentPort.on('message', (m) => {
     if (m === null) return process.exit(0);
+    if (m.loai === 'ruiRo') {
+      parentPort.postMessage({ id: m.id, ruiRo: ruiRoMotLuot(m.phanPhoi, m.doiMinh, m.luot, { may: MAY_V001 }, m.phanSo) });
+      return;
+    }
     const ds = nuocHopLe(m.tt, m.g);
     parentPort.postMessage({ id: m.id, sl: moPhongNuoc(m.tt, m.g, ds, { seed: m.seed, tu: m.tu, den: m.den, may: MAY_V001 }) });
   });
-} else {
-  await chinh();
+}
+
+/** Vân tay sha256 của mã ảnh hưởng tới kết quả phân tích (KĐ2-03). Bỏ khác biệt xuống dòng CRLF/LF. */
+const FILE_VAN_TAY = ['src/engine.js', 'src/luat.config.js', 'src/may.js', 'src/phan_tich.js', 'src/rng.js'];
+function vanTayMa() {
+  const h = crypto.createHash('sha256');
+  for (const f of FILE_VAN_TAY) {
+    h.update(f + '\0');
+    h.update(fs.readFileSync(path.join(GOC, f), 'utf8').replace(/\r\n/g, '\n'));
+  }
+  return h.digest('hex').slice(0, 16);
+}
+
+/** Trọng số máy trong tri_thuc/may_choi/<tên>.json phải khớp với mã, nếu không thì dừng. */
+function kiemTraMay() {
+  const f = path.join(GOC, 'tri_thuc', 'may_choi', MAY_V001.ten + '.json');
+  const j = JSON.parse(fs.readFileSync(f, 'utf8'));
+  if (JSON.stringify(j.trongSo) !== JSON.stringify(MAY_V001.trongSo)) {
+    throw new Error(`Trọng số máy ${MAY_V001.ten} trong ${f} khác với src/may.js. Đổi trọng số thì phải đặt tên máy mới.`);
+  }
 }
 
 function docTheCo(s) {
@@ -70,9 +93,10 @@ function taoBoChay(soLuong) {
             return;
           }
           dangCho++;
-          w.once('message', ({ id, sl }) => {
+          w.once('message', ({ id, sl, ruiRo }) => {
             dangCho--;
-            kq.set(id, kq.has(id) ? gopSoLieu(kq.get(id), sl) : sl);
+            if (ruiRo) kq.set(id, [...(kq.get(id) || []), ruiRo]);
+            else kq.set(id, kq.has(id) ? gopSoLieu(kq.get(id), sl) : sl);
             giao(w);
           });
           w.postMessage(v);
@@ -87,6 +111,44 @@ function taoBoChay(soLuong) {
       for (const w of workers) w.postMessage(null);
     },
   };
+}
+
+/**
+ * Khả năng bị đá (chính xác) sau các nước cho trước. Phần đầu chạy ở luồng chính; lượt của đội địch đi cuối
+ * (tốn nhất) chia nhỏ phân bố thế cờ cho các luồng.
+ */
+async function tinhRuiRo(boChay, chiSo, sauNuoc, doi, soLuong) {
+  // Mỗi nước một dãy lượt (gieo tiếp của mình nếu có, rồi 3 đội địch). Các nước chạy song song; trong mỗi lượt,
+  // phân bố thế cờ được chia nhỏ cho các luồng rồi gộp lại trước lượt kế tiếp.
+  const tienDo = {};
+  for (const i of chiSo) {
+    const s = sauNuoc[i].tt;
+    if (s.thang !== null) continue;
+    tienDo[i] = { luot: cacLuotRuiRo(s, doi), buoc: 0, phanPhoi: [{ tt: s, p: 1 }], cacPhan: [] };
+  }
+  for (;;) {
+    const viec = [];
+    for (const [i, t] of Object.entries(tienDo)) {
+      if (t.buoc >= t.luot.length) continue;
+      const pp = t.phanPhoi;
+      const soPhan = Math.max(1, Math.min(soLuong * 3, Math.ceil(pp.length / 100)));
+      for (let k = 0; k < soPhan; k++) {
+        viec.push({ loai: 'ruiRo', id: +i, doiMinh: doi, luot: t.luot[t.buoc], phanSo: 1 / soPhan, phanPhoi: pp.filter((_, j) => j % soPhan === k) });
+      }
+    }
+    if (!viec.length) break;
+    const kq = await boChay.chay(viec);
+    for (const [i, t] of Object.entries(tienDo)) {
+      if (t.buoc >= t.luot.length) continue;
+      const phan = kq.get(+i) || [];
+      t.cacPhan.push(...phan.map((x) => ({ biDa: x.biDa, saiSoToiDa: x.saiSoToiDa })));
+      t.phanPhoi = gopPhanPhoi(phan.map((x) => x.phanPhoi));
+      t.buoc++;
+    }
+  }
+  const ra = {};
+  for (const [i, t] of Object.entries(tienDo)) ra[i] = ketQuaRuiRo(sauNuoc[i].tt, doi, t.cacPhan);
+  return ra;
 }
 
 function chiaKhoi(id, tt, g, seed, tu, den) {
@@ -110,7 +172,7 @@ function luuBanGhi(bg) {
 async function phanTichGieo(boChay, tt, g, soVan, luu) {
   const ds = nuocHopLe(tt, g);
   const bg = docBanGhi(tt, g);
-  const kq = phanKetQua(bg, ds, MAY_V001.ten);
+  const kq = phanKetQua(bg, ds, MAY_V001.ten, { vanTay: VAN_TAY });
   let slMoi = soLieuRong(ds.length);
   if (ds.length > 1 && soVan > 0) {
     const tu = kq.soLieu.n;
@@ -127,7 +189,11 @@ async function phanTichGieo(boChay, tt, g, soVan, luu) {
   return { ds, bang, soLieu: kq.soLieu, banGhi: bg };
 }
 
+let VAN_TAY = null;
+
 async function chinh() {
+  kiemTraMay();
+  VAN_TAY = vanTayMa();
   const arg = (ten, md) => {
     const i = process.argv.indexOf('--' + ten);
     return i > 0 ? process.argv[i + 1] : md;
@@ -156,11 +222,7 @@ async function chinh() {
       const { ds, bang, soLieu } = await phanTichGieo(boChay, tt, g, soVan, luu);
       const sauNuoc = ds.map((n) => apDung(tt, g, n));
       // Khả năng bị đá chỉ tính cho 3 nước đứng đầu (đủ để giải thích, tính chính xác nên tốn thời gian).
-      const ruiRo = {};
-      for (const x of bang.slice(0, 3)) {
-        const s = sauNuoc[x.chiSo].tt;
-        if (s.thang === null) ruiRo[x.chiSo] = khaNangBiDa(s, doi);
-      }
+      const ruiRo = await tinhRuiRo(boChay, bang.slice(0, 3).map((x) => x.chiSo), sauNuoc, doi, soLuong);
       const gt = giaiThich({ bang, chenh: (i, k) => chenhGiua(soLieu, i, k), sauNuoc, ruiRo, doi });
       if (xuatJson) {
         console.log(JSON.stringify({ maTheCo: maTheCo(tt), gieo: g, phienBanLuat: LUAT.phienBan, may: MAY_V001.ten, soVan: soLieu.n, ...gt, bangKyThuat: bang.map(boNuoc) }, null, 2));
@@ -199,3 +261,6 @@ function boNuoc(x) {
   return { moTa: moTaNuoc(nuoc), ...con };
 }
 
+
+// Chạy sau khi mọi khai báo ở trên đã có giá trị.
+if (isMainThread) await chinh();

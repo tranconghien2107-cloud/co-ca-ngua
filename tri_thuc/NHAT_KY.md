@@ -63,3 +63,13 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 - Đỏ có ngựa ở ô 24 bị Xanh đứng sau 6 ô, gieo 2-3: chạy ngựa bị đe doạ hay đi ngựa khác gần như ngang nhau (0,3 cỏ, sai số 1,4; 5.000 ván mỗi nước). Ghi làm bằng chứng đầu tiên của giả thuyết C1, trạng thái "đang kiểm".
 
 **Kết luận chiến thuật**: chưa chốt kết luận nào. Mọi con số trên phụ thuộc máy v001 dùng để mô phỏng; có máy mạnh hơn thì phải phân tích lại.
+
+## 30/11/2026 (phiên 2, tiếp): Sửa giai đoạn 2 theo kiểm định (KĐ2-01 đến KĐ2-04)
+
+- KĐ2-01: khả năng bị đá giờ duyệt 3 đội địch nối tiếp đúng thứ tự (thế cờ sau lượt đội trước là đầu vào của đội sau), không còn gộp như độc lập. `theoDoi[e]` là khả năng bị đội e đá theo đúng thứ tự, cộng lại bằng `tong`. Số thế cờ phải duyệt lên tới hàng trăm nghìn, nên bỏ các nhánh xác suất nhỏ nhất (tổng tối đa 1%) và chia việc cho nhiều luồng. Con số tính ra chỉ có thể thấp hơn con số thật, tối đa `saiSoToiDa` (khoảng 1 điểm %); đo thực tế việc bỏ nhánh làm con số đổi dưới 0,05 điểm %. Tầm cắt nhánh tính cả đá dây chuyền (KĐ2-05).
+- KĐ2-02: nước còn được gieo tiếp thì rủi ro tính sau khi mình gieo tiếp xong (máy chọn nước), rồi mới tới 3 đội địch; lời giải thích ghi rõ điều này. Thế cờ loại này tốn thời gian nhất (khoảng 50 giây cho 3 nước).
+- KĐ2-03: mỗi kết quả trong kho tri thức lưu vân tay sha256 của engine, luật, máy chơi, cách tính, xúc xắc. Khác vân tay thì kết quả cũ lỗi thời, làm lại từ 0. Script dừng nếu trọng số trong `tri_thuc/may_choi/v001.json` khác `src/may.js`. Các kết quả mẫu cũ (chưa có vân tay) đã bị đánh dấu lỗi thời và chạy lại.
+- KĐ2-04: mục "Yếu tố khác" luôn hiện: từng ngựa có mấy ngựa địch phía sau trong 12 ô (đội nào, cách mấy ô; không tính ngựa địch đã sát tâm của nó), ngựa đứng trong tầm buộc ra quân của địch, đội nào đủ gần để lên Thầu.
+- Anh Hiền chốt: chênh dưới 0,5 cỏ thì luôn ghi "ngang nhau" (YEU_CAU.md mục 3.C.1).
+- KĐ2-06 (chế độ chưa gieo hơi cao hơn thật vì lấy số lớn nhất trong các ước lượng có nhiễu): ghi nhận, chưa sửa.
+- `npm test` 92/92 đạt. Kết quả 3 thế cờ mẫu cập nhật ở `tri_thuc/the_co/mau/ket_qua_mau.txt` (8.000 ván mỗi nước). Kết luận không đổi: lên Thầu hơn khoảng 29 cỏ; ở tâm gieo 1-1 thì ra quân tốt nhất; chạy hay đứng ở thế cờ C1 vẫn ngang nhau.

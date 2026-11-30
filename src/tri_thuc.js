@@ -4,7 +4,8 @@
 //
 // Cộng dồn đúng: mỗi bản ghi có một seed cố định; lần chạy sau tiếp tục chỉ số mô phỏng j từ chỗ lần trước dừng,
 // nên không lần mô phỏng nào bị lặp lại và vẫn giữ số ngẫu nhiên chung giữa các nước.
-// Đổi luật thì kết quả cũ được đánh dấu lỗi thời, không trộn vào số liệu mới.
+// Đổi luật hoặc đổi mã (engine, máy chơi, cách tính: so bằng vân tay) thì kết quả cũ được đánh dấu lỗi thời,
+// không trộn vào số liệu mới.
 
 import { LUAT } from './luat.config.js';
 import { maTheCo } from './the_co.js';
@@ -32,20 +33,29 @@ export function banGhiMoi(tt, g) {
 
 const khoaKetQua = (may, L) => `${may}@luat${L.phienBan}`;
 
-/** Lấy (hoặc tạo) phần số liệu cộng dồn cho máy và luật hiện tại. Đánh dấu lỗi thời các kết quả khác luật. */
-export function phanKetQua(banGhi, ds, may, L = LUAT) {
-  for (const [k, v] of Object.entries(banGhi.ketQua)) if (v.phienBanLuat !== L.phienBan) v.loiThoi = true;
+/**
+ * Lấy (hoặc tạo) phần số liệu cộng dồn cho máy, luật và vân tay mã hiện tại.
+ * vanTay: dấu vân tay mã ảnh hưởng tới kết quả (engine, luật, máy chơi, cách tính, xúc xắc). Khác luật, khác
+ * vân tay, hoặc khác danh sách nước thì kết quả cũ bị đánh dấu lỗi thời và làm lại từ 0, không trộn.
+ */
+export function phanKetQua(banGhi, ds, may, { L = LUAT, vanTay = null } = {}) {
+  for (const v of Object.values(banGhi.ketQua)) if (v.phienBanLuat !== L.phienBan) v.loiThoi = true;
   const k = khoaKetQua(may, L);
   const moTa = ds.map(moTaNuoc);
   let kq = banGhi.ketQua[k];
-  if (kq && JSON.stringify(kq.nuoc) !== JSON.stringify(moTa)) {
-    // Danh sách nước khác (engine đổi mà luật chưa tăng phiên bản): không trộn, làm lại.
-    kq.loiThoi = true;
-    banGhi.ketQua[k + '@cu' + Date.now()] = kq;
-    kq = null;
+  if (kq) {
+    const lyDo = kq.vanTay !== vanTay ? 'mã máy chơi hoặc cách tính đã đổi (khác vân tay)'
+      : JSON.stringify(kq.nuoc) !== JSON.stringify(moTa) ? 'danh sách nước khác'
+      : null;
+    if (lyDo) {
+      kq.loiThoi = true;
+      kq.lyDoLoiThoi = lyDo;
+      banGhi.ketQua[`${k}@cu${Object.keys(banGhi.ketQua).length}`] = kq;
+      kq = null;
+    }
   }
   if (!kq) {
-    kq = banGhi.ketQua[k] = { may, phienBanLuat: L.phienBan, seed: seedBanGhi(banGhi.ma), nuoc: moTa, soLieu: soLieuRong(ds.length), loiThoi: false };
+    kq = banGhi.ketQua[k] = { may, phienBanLuat: L.phienBan, vanTay, seed: seedBanGhi(banGhi.ma), nuoc: moTa, soLieu: soLieuRong(ds.length), loiThoi: false };
   }
   return kq;
 }
@@ -58,6 +68,7 @@ export function congDon(banGhi, kq, slMoi, ds, ngay = new Date().toISOString()) 
     ngay,
     may: kq.may,
     phienBanLuat: kq.phienBanLuat,
+    vanTay: kq.vanTay,
     soVanThem: slMoi.n,
     soVanCongDon: kq.soLieu.n,
     nuocTot: moTaNuoc(bang[0].nuoc),

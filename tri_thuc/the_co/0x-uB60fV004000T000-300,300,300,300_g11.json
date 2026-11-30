@@ -9,6 +9,123 @@
   "v001@luat1.1.0": {
    "may": "v001",
    "phienBanLuat": "1.1.0",
+   "vanTay": "c3f33756bae1aab0",
+   "seed": 3860762868,
+   "nuoc": [
+    "Ra quân (ngựa 4)",
+    "Đi ngựa 1 từ tâm lên nấc 2",
+    "Đi ngựa 2 từ ô 10 tới ô 12",
+    "Đi ngựa 3 từ ô 5 tới ô 7",
+    "Đi ngựa 1 từ tâm lên nấc 1 (dùng một nửa)"
+   ],
+   "soLieu": {
+    "n": 8000,
+    "tong": [
+     2600507,
+     2336935,
+     2581424,
+     2589942,
+     2185559
+    ],
+    "tongBP": [
+     857215841,
+     690815187,
+     843628596,
+     849552670,
+     604165061
+    ],
+    "hieuBP": [
+     [
+      0,
+      25604182,
+      16732595,
+      16253411,
+      37791222
+     ],
+     [
+      25604182,
+      0,
+      24022297,
+      24695357,
+      10415032
+     ],
+     [
+      16732595,
+      24022297,
+      0,
+      16654934,
+      34939649
+     ],
+     [
+      16253411,
+      24695357,
+      16654934,
+      0,
+      36237821
+     ],
+     [
+      37791222,
+      10415032,
+      34939649,
+      36237821,
+      0
+     ]
+    ],
+    "thang": [
+     3643,
+     1821,
+     3320,
+     3477,
+     1163
+    ],
+    "khoan": [
+     [
+      89090,
+      -98107,
+      40860,
+      67322,
+      -1774,
+      103116
+     ],
+     [
+      105379,
+      -120509,
+      -22542,
+      -12789,
+      -3122,
+      -9482
+     ],
+     [
+      86871,
+      -88188,
+      37374,
+      61283,
+      -884,
+      84968
+     ],
+     [
+      86997,
+      -88955,
+      40626,
+      62098,
+      -1636,
+      90812
+     ],
+     [
+      120991,
+      -150742,
+      -22428,
+      -53056,
+      -43766,
+      -65440
+     ]
+    ]
+   },
+   "loiThoi": false
+  },
+  "v001@luat1.1.0@cu1": {
+   "may": "v001",
+   "phienBanLuat": "1.1.0",
    "seed": 3860762868,
    "nuoc": [
     "Ra quân (ngựa 4)",
@@ -120,7 +237,8 @@
      ]
     ]
    },
-   "loiThoi": false
+   "loiThoi": true,
+   "lyDoLoiThoi": "mã máy chơi hoặc cách tính đã đổi (khác vân tay)"
   }
  },
  "lichSu": [
@@ -171,6 +289,108 @@
      "chenhSoVoiTot": -51.985,
      "saiSoChenh": 1.396,
      "tiLeThang": 0.1465
+    }
+   ]
+  },
+  {
+   "ngay": "2026-11-30T08:54:27.204Z",
+   "may": "v001",
+   "phienBanLuat": "1.1.0",
+   "vanTay": "c3f33756bae1aab0",
+   "soVanThem": 4000,
+   "soVanCongDon": 4000,
+   "nuocTot": "Ra quân (ngựa 4)",
+   "bang": [
+    {
+     "nuoc": "Ra quân (ngựa 4)",
+     "coKyVong": 325.103,
+     "saiSo": 1.186,
+     "chenhSoVoiTot": 0,
+     "saiSoChenh": 0,
+     "tiLeThang": 0.4582
+    },
+    {
+     "nuoc": "Đi ngựa 3 từ ô 5 tới ô 7",
+     "coKyVong": 323.547,
+     "saiSo": 1.155,
+     "chenhSoVoiTot": -1.556,
+     "saiSoChenh": 1.392,
+     "tiLeThang": 0.43
+    },
+    {
+     "nuoc": "Đi ngựa 2 từ ô 10 tới ô 12",
+     "coKyVong": 323.002,
+     "saiSo": 1.122,
+     "chenhSoVoiTot": -2.101,
+     "saiSoChenh": 1.406,
+     "tiLeThang": 0.4145
+    },
+    {
+     "nuoc": "Đi ngựa 1 từ tâm lên nấc 2",
+     "coKyVong": 291.488,
+     "saiSo": 0.989,
+     "chenhSoVoiTot": -33.615,
+     "saiSoChenh": 1.42,
+     "tiLeThang": 0.2245
+    },
+    {
+     "nuoc": "Đi ngựa 1 từ tâm lên nấc 1 (dùng một nửa)",
+     "coKyVong": 273.118,
+     "saiSo": 0.927,
+     "chenhSoVoiTot": -51.985,
+     "saiSoChenh": 1.396,
+     "tiLeThang": 0.1465
+    }
+   ]
+  },
+  {
+   "ngay": "2026-11-30T09:16:12.528Z",
+   "may": "v001",
+   "phienBanLuat": "1.1.0",
+   "vanTay": "c3f33756bae1aab0",
+   "soVanThem": 4000,
+   "soVanCongDon": 8000,
+   "nuocTot": "Ra quân (ngựa 4)",
+   "bang": [
+    {
+     "nuoc": "Ra quân (ngựa 4)",
+     "coKyVong": 325.063,
+     "saiSo": 0.845,
+     "chenhSoVoiTot": 0,
+     "saiSoChenh": 0,
+     "tiLeThang": 0.4554
+    },
+    {
+     "nuoc": "Đi ngựa 3 từ ô 5 tới ô 7",
+     "coKyVong": 323.743,
+     "saiSo": 0.815,
+     "chenhSoVoiTot": -1.321,
+     "saiSoChenh": 0.987,
+     "tiLeThang": 0.4346
+    },
+    {
+     "nuoc": "Đi ngựa 2 từ ô 10 tới ô 12",
+     "coKyVong": 322.678,
+     "saiSo": 0.8,
+     "chenhSoVoiTot": -2.385,
+     "saiSoChenh": 1.001,
+     "tiLeThang": 0.415
+    },
+    {
+     "nuoc": "Đi ngựa 1 từ tâm lên nấc 2",
+     "coKyVong": 292.117,
+     "saiSo": 0.7,
+     "chenhSoVoiTot": -32.947,
+     "saiSoChenh": 1.008,
+     "tiLeThang": 0.2276
+    },
+    {
+     "nuoc": "Đi ngựa 1 từ tâm lên nấc 1 (dùng một nửa)",
+     "coKyVong": 273.195,
+     "saiSo": 0.652,
+     "chenhSoVoiTot": -51.868,
+     "saiSoChenh": 0.988,
+     "tiLeThang": 0.1454
     }
    ]
   }

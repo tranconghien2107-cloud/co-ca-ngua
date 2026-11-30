@@ -10,6 +10,9 @@ import { nuocHopLe, apDung, saoChep } from './engine.js';
 import { XucXacSeed } from './rng.js';
 import { MAY_V001, taoChonNuoc } from './may.js';
 
+/** Chênh dưới mức này (cỏ) thì luôn coi là ngang nhau (chủ dự án chốt 30/11/2026, YEU_CAU.md mục 3.C.1). */
+export const NGUONG_NGANG = 0.5;
+
 /** Các khoản cỏ dùng để giải thích "dài hạn": cỏ cuối ván = cỏ hiện tại + tổng các khoản. */
 export const KHOAN = Object.freeze(['daDuoc', 'biDa', 'thau', 'moc', 'sap1', 'ketThuc']);
 export const TEN_KHOAN = Object.freeze({
@@ -145,7 +148,7 @@ export function tongHop(sl, ds) {
       saiSo: ss(sl.tongBP[i], tb[i]),
       chenhSoVoiTot: hieu,
       saiSoChenh: saiSoHieu,
-      ngangVoiTot: i !== tot && Math.abs(hieu) <= saiSoHieu,
+      ngangVoiTot: i !== tot && (Math.abs(hieu) < NGUONG_NGANG || Math.abs(hieu) <= saiSoHieu),
       tiLeThang: sl.thang[i] / n,
       khoanTB: sl.khoan[i].map((x) => x / n),
       soVan: n,
@@ -158,7 +161,7 @@ export function chenhGiua(sl, i, k) {
   const n = sl.n;
   const hieu = (sl.tong[i] - sl.tong[k]) / n;
   const saiSo = n > 1 ? 1.96 * Math.sqrt(Math.max(0, sl.hieuBP[i][k] / n - hieu * hieu) / (n - 1)) : Infinity;
-  return { hieu, saiSo, ngang: Math.abs(hieu) <= saiSo };
+  return { hieu, saiSo, ngang: Math.abs(hieu) < NGUONG_NGANG || Math.abs(hieu) <= saiSo };
 }
 
 /** Phân tích trọn gói trong một luồng (dùng cho test, trình duyệt). Script nhiều luồng chia [tu, den) cho các luồng. */

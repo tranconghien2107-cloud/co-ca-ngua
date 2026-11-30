@@ -6,9 +6,9 @@
 //   - Dài hạn: các khoản cỏ về sau chênh nhau thế nào (Thầu, mốc, bị đá, cháy...).
 //   - Không hiện xác suất thắng hay sai số. Chênh nhỏ hơn sai số thì nói "gần như ngang nhau".
 
-import { TEN_DOI } from './luat.config.js';
-import { TAM, CHUONG, laNac, soNac } from './engine.js';
-import { KHOAN, congKhoan } from './phan_tich.js';
+import { LUAT, TEN_DOI } from './luat.config.js';
+import { TAM, CHUONG, laNac, soNac, oTuyetDoi } from './engine.js';
+import { KHOAN, congKhoan, NGUONG_NGANG } from './phan_tich.js';
 
 export function soDep(x, chuSo = 1) {
   const r = Math.round(x * 10 ** chuSo) / 10 ** chuSo;
@@ -124,7 +124,7 @@ export function giaiThich({ bang, chenh, sauNuoc, ruiRo = {}, doi }) {
   for (const x of bang.slice(1)) {
     chiTiet.push(
       x.ngangVoiTot
-        ? `  • So với "${moTaNuoc(x.nuoc)}": gần như ngang nhau (chênh ${soDep(Math.abs(x.chenhSoVoiTot))} cỏ, quá nhỏ để chắc bên nào hơn).`
+        ? `  • So với "${moTaNuoc(x.nuoc)}": gần như ngang nhau (chênh ${soDep(Math.abs(x.chenhSoVoiTot))} cỏ, ${Math.abs(x.chenhSoVoiTot) < NGUONG_NGANG ? 'dưới ' + soDep(NGUONG_NGANG) + ' cỏ' : 'quá nhỏ để chắc bên nào hơn'}).`
         : `  • Hơn "${moTaNuoc(x.nuoc)}" khoảng ${coDau(-x.chenhSoVoiTot)} cỏ.`
     );
   }
@@ -137,20 +137,19 @@ export function giaiThich({ bang, chenh, sauNuoc, ruiRo = {}, doi }) {
   if (ngayNhi.length) nganHan.push(`Nếu ${moTaNuoc(nhi.nuoc).toLowerCase()} thì: ${ngayNhi.join('; ')}.`);
   const nguyTot = nguaNguyHiem(ruiRo[tot.chiSo]);
   const nguyNhi = nguaNguyHiem(ruiRo[nhi.chiSo]);
-  if (ruiRo[tot.chiSo]) {
-    nganHan.push(
-      nguyTot.length
-        ? 'Sau nước này, ở lượt sau: ' + nguyTot.map(moTaNguy).join('; ') + '.'
-        : 'Sau nước này, không ngựa nào của mình đáng lo bị đá ở lượt sau.'
-    );
-  }
-  if (ruiRo[nhi.chiSo]) {
-    nganHan.push(
-      nguyNhi.length
-        ? `Nếu ${moTaNuoc(nhi.nuoc).toLowerCase()} thì ở lượt sau: ` + nguyNhi.map(moTaNguy).join('; ') + '.'
-        : `Nếu ${moTaNuoc(nhi.nuoc).toLowerCase()} thì không ngựa nào đáng lo bị đá ở lượt sau.`
-    );
-  }
+  // Nước còn được gieo tiếp: rủi ro đã tính cả các lần gieo tiếp của mình (đi như máy) rồi mới tới địch.
+  const gieoTiep = (x) => sauNuoc[x.chiSo].tt.thang === null && sauNuoc[x.chiSo].tt.luot === doi;
+  const moDau = (x, nguy) => {
+    const tien = x === tot ? 'Sau nước này' : `Nếu ${moTaNuoc(x.nuoc).toLowerCase()}`;
+    const thoiDiem = gieoTiep(x)
+      ? 'mình còn được gieo tiếp; tính cả các lần gieo tiếp (giả định đi như máy) rồi tới lượt 3 đội địch'
+      : 'ở lượt sau';
+    return nguy.length
+      ? `${tien}, ${thoiDiem}: ${nguy.map(moTaNguy).join('; ')}.`
+      : `${tien}, ${thoiDiem}: không ngựa nào của mình đáng lo bị đá.`;
+  };
+  if (ruiRo[tot.chiSo]) nganHan.push(moDau(tot, nguyTot));
+  if (ruiRo[nhi.chiSo]) nganHan.push(moDau(nhi, nguyNhi));
   if (nganHan.length) chiTiet.push('Ngắn hạn:', ...nganHan.map((s) => '  • ' + s));
 
   // Dài hạn: các khoản cỏ về sau (trừ phần phát sinh ngay) chênh nhau thế nào.
@@ -168,8 +167,9 @@ export function giaiThich({ bang, chenh, sauNuoc, ruiRo = {}, doi }) {
     chiTiet.push(`Dài hạn (so với ${moTaNuoc(nhi.nuoc).toLowerCase()}, tính trung bình từ sau nước này đến cuối ván):`, ...daiHan.map((s) => '  • ' + s));
   }
 
-  // Yếu tố khác: nước nhìn có vẻ lợi ngay mà về lâu dài kém.
-  const khac = [];
+  // Yếu tố khác: thế cờ sau nước được chọn (ngựa địch phía sau, tầm ra quân của địch, Thầu), và nước
+  // nhìn có vẻ lợi ngay mà về lâu dài kém.
+  const khac = yeuToTheCo(sauNuoc[tot.chiSo].tt, doi);
   const coNgay = (x) => ngayKhoan(x).reduce((a, b) => a + b, 0);
   for (const x of bang.slice(1)) {
     if (coNgay(x) > coNgay(tot) && !x.ngangVoiTot) {
@@ -179,10 +179,69 @@ export function giaiThich({ bang, chenh, sauNuoc, ruiRo = {}, doi }) {
   if (nguyTot.length && nguyNhi.length === 0 && !nhi.ngangVoiTot) {
     khac.push('Nước được chọn để ngựa đứng trong tầm đá, nhưng tính cả ván vẫn lợi hơn nước an toàn.');
   }
-  if (khac.length) chiTiet.push('Yếu tố khác:', ...khac.map((s) => '  • ' + s));
+  chiTiet.push('Yếu tố khác (sau nước được chọn):', ...(khac.length ? khac : ['Không có gì khác đáng chú ý.']).map((s) => '  • ' + s));
 
   chiTiet.push(`Dự kiến cỏ cuối ván của đội ${TEN_DOI[doi]} nếu đi nước được chọn: khoảng ${soDep(tot.coKyVong, 0)} cỏ.`);
   return { tomTat, chiTiet, bangNuoc };
+}
+
+/**
+ * Các yếu tố đáng chú ý của thế cờ, nhìn từ đội `doi`:
+ *   - từng ngựa mình trên đường có mấy ngựa địch phía sau trong 12 ô (đội nào, cách mấy ô);
+ *   - ngựa mình đứng trong 12 ô phía trước ô ra quân của đội địch còn quân trong chuồng (dễ bị buộc ra quân đá);
+ *   - ván chưa có Thầu thì đội nào có ngựa đủ gần để lên thẳng nấc 6.
+ */
+export function yeuToTheCo(tt, doi, L = LUAT) {
+  const ra = [];
+  const N = L.soODuongVong;
+  const thuTu = tt.ngua[doi].map((p, h) => ({ p, h })).filter((x) => x.p >= 0 && x.p <= TAM).sort((a, b) => b.p - a.p);
+  for (const { p, h } of thuTu) {
+    const x = oTuyetDoi(doi, p, L);
+    const sau = [];
+    for (let e = 0; e < L.soDoi; e++) {
+      if (e === doi) continue;
+      tt.ngua[e].forEach((q) => {
+        if (q < 0 || q > TAM) return;
+        const kc = (x - oTuyetDoi(e, q, L) + N) % N;
+        if (kc >= 1 && kc <= 12 && q + kc <= TAM) sau.push({ e, kc });
+      });
+    }
+    sau.sort((a, b) => a.kc - b.kc);
+    ra.push(
+      sau.length
+        ? `Ngựa ${h + 1} (${viTriChu(p)}): phía sau trong 12 ô có ${sau.length} ngựa địch: ${sau.map((s) => `${TEN_DOI[s.e]} cách ${s.kc} ô`).join(', ')}.`
+        : `Ngựa ${h + 1} (${viTriChu(p)}): phía sau trong 12 ô không có ngựa địch nào.`
+    );
+  }
+  for (let e = 0; e < L.soDoi; e++) {
+    if (e === doi || !tt.ngua[e].includes(CHUONG)) continue;
+    const oRa = oTuyetDoi(e, 0, L);
+    // Quân gần nhất trong 12 ô phía trước ô ra quân của e (luật buộc ra quân).
+    for (let d = 1; d <= L.tamBuocRaQuan; d++) {
+      const o = (oRa + d) % N;
+      let ai = null;
+      for (let k = 0; k < L.soDoi && !ai; k++) {
+        tt.ngua[k].forEach((q, h) => {
+          if (q >= 0 && q <= TAM && oTuyetDoi(k, q, L) === o) ai = { k, h };
+        });
+      }
+      if (!ai) continue;
+      if (ai.k === doi) {
+        ra.push(`Ngựa ${ai.h + 1} đứng cách ô ra quân của ${TEN_DOI[e]} ${d} ô: ${TEN_DOI[e]} gieo đôi hoặc 1-6 là bị buộc ra quân, con mới ra có thể đá ngựa này ở lượt kế.`);
+      }
+      break;
+    }
+  }
+  if (tt.thau === null) {
+    const ganThau = [];
+    for (let e = 0; e < L.soDoi; e++) {
+      if (tt.ngua[e].some(laNac)) continue; // đã có ngựa trong chuồng đích thì không lên Thầu được
+      const xa = Math.max(...tt.ngua[e].filter((q) => q >= 0 && q <= TAM), -Infinity);
+      if (xa >= TAM + L.soNacChuong - 12) ganThau.push(`${e === doi ? 'mình' : TEN_DOI[e]} (cách nấc 6 ${TAM + L.soNacChuong - xa} bước)`);
+    }
+    if (ganThau.length) ra.push(`Ván chưa có Thầu. Đội có ngựa đủ gần để lên thẳng nấc 6: ${ganThau.join(', ')}.`);
+  }
+  return ra;
 }
 
 function nguaNguyHiem(rr) {
@@ -196,7 +255,8 @@ function moTaNguy(r) {
     .filter((x) => x.p >= 0.01)
     .sort((a, b) => b.p - a.p)
     .map((x) => `${TEN_DOI[x.e]} ${phanTram(x.p)}`);
-  return `ngựa ${r.ngua + 1} (${viTriChu(r.viTri)}) có khả năng bị đá ${phanTram(r.tong)}${doi.length ? ' (' + doi.join(', ') + ')' : ''}`;
+  const noi = r.viTri === CHUONG ? 'nếu ra quân trong các lần gieo tiếp' : viTriChu(r.viTri);
+  return `ngựa ${r.ngua + 1} (${noi}) có khả năng bị đá ${phanTram(r.tong)}${doi.length ? ' (' + doi.join(', ') + ')' : ''}`;
 }
 
 function loiDaiHan(ten, hieu) {

@@ -1,45 +1,54 @@
 Thế cờ 0x-rL00V00090000000-300,300,300,300, đội Đỏ gieo 4-5
 
-Nên đi ngựa 1 từ ô 52 lên nấc 6: lợi hơn nước tốt thứ hai khoảng +29,4 cỏ tính đến cuối ván.
+Nên đi ngựa 1 từ ô 52 lên nấc 6: lợi hơn nước tốt thứ hai khoảng +29,6 cỏ tính đến cuối ván.
 
 Lợi thế tính đến cuối ván so với từng nước khác:
-  • Hơn "Đi ngựa 2 từ ô 20 tới ô 29" khoảng +29,4 cỏ.
+  • Hơn "Đi ngựa 2 từ ô 20 tới ô 29" khoảng +29,6 cỏ.
 Ngắn hạn:
   • Ngay trong nước này: lên Thầu, thu 18 cỏ.
   • Sau nước này, ở lượt sau: ngựa 2 (ô 20) có khả năng bị đá 4% (Xanh 4%).
-  • Nếu đi ngựa 2 từ ô 20 tới ô 29 thì ở lượt sau: ngựa 1 (ô 52) có khả năng bị đá 30% (Vàng 17%, Xanh 16%).
+  • Nếu đi ngựa 2 từ ô 20 tới ô 29, ở lượt sau: ngựa 1 (ô 52) có khả năng bị đá 21% (Xanh 16%, Vàng 4%).
 Dài hạn (so với đi ngựa 2 từ ô 20 tới ô 29, tính trung bình từ sau nước này đến cuối ván):
-  • Lúc kết thúc ván lợi hơn (dễ thắng hơn, ít bị cháy hơn, xếp hạng tốt hơn), thêm khoảng 8,4 cỏ.
-  • Chốt các mốc 6, 5, 4 thuận lợi hơn, lợi khoảng 2,4 cỏ.
-  • Về sau ít bị đá hơn, đỡ mất khoảng 2,4 cỏ.
-  • Về sau đá được địch ít hơn, kém khoảng 1,5 cỏ.
-Dự kiến cỏ cuối ván của đội Đỏ nếu đi nước được chọn: khoảng 344 cỏ.
+  • Lúc kết thúc ván lợi hơn (dễ thắng hơn, ít bị cháy hơn, xếp hạng tốt hơn), thêm khoảng 8,5 cỏ.
+  • Chốt các mốc 6, 5, 4 thuận lợi hơn, lợi khoảng 2,6 cỏ.
+  • Về sau ít bị đá hơn, đỡ mất khoảng 2,5 cỏ.
+  • Về sau đá được địch ít hơn, kém khoảng 1,6 cỏ.
+Yếu tố khác (sau nước được chọn):
+  • Ngựa 2 (ô 20): phía sau trong 12 ô không có ngựa địch nào.
+  • Ngựa 2 đứng cách ô ra quân của Xanh 6 ô: Xanh gieo đôi hoặc 1-6 là bị buộc ra quân, con mới ra có thể đá ngựa này ở lượt kế.
+Dự kiến cỏ cuối ván của đội Đỏ nếu đi nước được chọn: khoảng 343 cỏ.
 
-(4000 ván mô phỏng mỗi nước, máy v001, luật 1.1.0)
+(8000 ván mô phỏng mỗi nước, máy v001, luật 1.1.0)
 
 ----------------------------------------
 
 Thế cờ 0x-uB60fV004000T000-300,300,300,300, đội Đỏ gieo 1-1
 
-Nên ra quân (ngựa 4): lợi hơn nước tốt thứ hai khoảng +1,6 cỏ tính đến cuối ván.
+Nên ra quân (ngựa 4): lợi hơn nước tốt thứ hai khoảng +1,3 cỏ tính đến cuối ván.
 
 Lợi thế tính đến cuối ván so với từng nước khác:
-  • Hơn "Đi ngựa 3 từ ô 5 tới ô 7" khoảng +1,6 cỏ.
-  • Hơn "Đi ngựa 2 từ ô 10 tới ô 12" khoảng +2,1 cỏ.
-  • Hơn "Đi ngựa 1 từ tâm lên nấc 2" khoảng +33,6 cỏ.
-  • Hơn "Đi ngựa 1 từ tâm lên nấc 1 (dùng một nửa)" khoảng +52 cỏ.
+  • Hơn "Đi ngựa 3 từ ô 5 tới ô 7" khoảng +1,3 cỏ.
+  • Hơn "Đi ngựa 2 từ ô 10 tới ô 12" khoảng +2,4 cỏ.
+  • Hơn "Đi ngựa 1 từ tâm lên nấc 2" khoảng +32,9 cỏ.
+  • Hơn "Đi ngựa 1 từ tâm lên nấc 1 (dùng một nửa)" khoảng +51,9 cỏ.
 Ngắn hạn:
   • Ngay trong nước này: ra thêm 1 quân; được gieo tiếp.
   • Nếu đi ngựa 3 từ ô 5 tới ô 7 thì: được gieo tiếp.
-  • Sau nước này, ở lượt sau: ngựa 1 (tâm) có khả năng bị đá 3% (Xanh 3%); ngựa 4 (ô ra quân) có khả năng bị đá 3% (Xanh 3%).
-  • Nếu đi ngựa 3 từ ô 5 tới ô 7 thì ở lượt sau: ngựa 1 (tâm) có khả năng bị đá 3% (Xanh 3%).
+  • Sau nước này, mình còn được gieo tiếp; tính cả các lần gieo tiếp (giả định đi như máy) rồi tới lượt 3 đội địch: ngựa 4 (ô ra quân) có khả năng bị đá 5% (Xanh 5%); ngựa 2 (ô 10) có khả năng bị đá 3% (Xanh 3%).
+  • Nếu đi ngựa 3 từ ô 5 tới ô 7, mình còn được gieo tiếp; tính cả các lần gieo tiếp (giả định đi như máy) rồi tới lượt 3 đội địch: ngựa 3 (ô 7) có khả năng bị đá 6% (Xanh 6%); ngựa 2 (ô 10) có khả năng bị đá 2% (Xanh 2%).
 Dài hạn (so với đi ngựa 3 từ ô 5 tới ô 7, tính trung bình từ sau nước này đến cuối ván):
-  • Lúc kết thúc ván lợi hơn (dễ thắng hơn, ít bị cháy hơn, xếp hạng tốt hơn), thêm khoảng 1,8 cỏ.
+  • Lúc kết thúc ván lợi hơn (dễ thắng hơn, ít bị cháy hơn, xếp hạng tốt hơn), thêm khoảng 1,5 cỏ.
   • Về sau dễ bị đá hơn, mất thêm khoảng 1,1 cỏ.
   • Chốt các mốc 6, 5, 4 thuận lợi hơn, lợi khoảng 0,7 cỏ.
+Yếu tố khác (sau nước được chọn):
+  • Ngựa 1 (tâm): phía sau trong 12 ô có 2 ngựa địch: Xanh cách 1 ô, Xanh cách 11 ô.
+  • Ngựa 2 (ô 10): phía sau trong 12 ô có 1 ngựa địch: Xanh cách 12 ô.
+  • Ngựa 3 (ô 5): phía sau trong 12 ô có 1 ngựa địch: Xanh cách 7 ô.
+  • Ngựa 4 (ô ra quân): phía sau trong 12 ô có 2 ngựa địch: Xanh cách 2 ô, Xanh cách 12 ô.
+  • Ván chưa có Thầu. Đội có ngựa đủ gần để lên thẳng nấc 6: mình (cách nấc 6 6 bước).
 Dự kiến cỏ cuối ván của đội Đỏ nếu đi nước được chọn: khoảng 325 cỏ.
 
-(4000 ván mô phỏng mỗi nước, máy v001, luật 1.1.0)
+(8000 ván mô phỏng mỗi nước, máy v001, luật 1.1.0)
 
 ----------------------------------------
 
@@ -48,13 +57,19 @@ Thế cờ 0x-PD00500000000000-300,300,300,300, đội Đỏ gieo 2-3
 Đi ngựa 1 từ ô 24 tới ô 29 và đi ngựa 2 từ ô 12 tới ô 17 gần như ngang nhau. Nhỉnh nhất là đi ngựa 1 từ ô 24 tới ô 29.
 
 Lợi thế tính đến cuối ván so với từng nước khác:
-  • So với "Đi ngựa 2 từ ô 12 tới ô 17": gần như ngang nhau (chênh 0,3 cỏ, quá nhỏ để chắc bên nào hơn).
+  • So với "Đi ngựa 2 từ ô 12 tới ô 17": gần như ngang nhau (chênh 0,3 cỏ, dưới 0,5 cỏ).
 Ngắn hạn:
   • Sau nước này, ở lượt sau: ngựa 1 (ô 29) có khả năng bị đá 8% (Xanh 7%).
-  • Nếu đi ngựa 2 từ ô 12 tới ô 17 thì ở lượt sau: ngựa 1 (ô 24) có khả năng bị đá 20% (Xanh 20%).
+  • Nếu đi ngựa 2 từ ô 12 tới ô 17, ở lượt sau: ngựa 1 (ô 24) có khả năng bị đá 20% (Xanh 20%).
 Dài hạn (so với đi ngựa 2 từ ô 12 tới ô 17, tính trung bình từ sau nước này đến cuối ván):
-  • Lúc kết thúc ván lợi hơn (dễ thắng hơn, ít bị cháy hơn, xếp hạng tốt hơn), thêm khoảng 0,4 cỏ.
-  • Cơ hội Thầu kém hơn, thiệt khoảng 0,3 cỏ.
-Dự kiến cỏ cuối ván của đội Đỏ nếu đi nước được chọn: khoảng 309 cỏ.
+  • Lúc kết thúc ván lợi hơn (dễ thắng hơn, ít bị cháy hơn, xếp hạng tốt hơn), thêm khoảng 0,5 cỏ.
+Yếu tố khác (sau nước được chọn):
+  • Ngựa 1 (ô 29): phía sau trong 12 ô có 1 ngựa địch: Xanh cách 11 ô.
+  • Ngựa 2 (ô 12): phía sau trong 12 ô không có ngựa địch nào.
+  • Ngựa 1 đứng cách ô ra quân của Vàng 1 ô: Vàng gieo đôi hoặc 1-6 là bị buộc ra quân, con mới ra có thể đá ngựa này ở lượt kế.
+Dự kiến cỏ cuối ván của đội Đỏ nếu đi nước được chọn: khoảng 308 cỏ.
 
-(5000 ván mô phỏng mỗi nước, máy v001, luật 1.1.0)
+(8000 ván mô phỏng mỗi nước, máy v001, luật 1.1.0)
+
+----------------------------------------
+
