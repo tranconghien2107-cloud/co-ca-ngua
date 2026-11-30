@@ -1,0 +1,18 @@
+{
+  "ngay": "2026-11-30T07:09:03.590Z",
+  "phienBanLuat": "1.1.0",
+  "vanTayMa": "38c80149aa9a78cf",
+  "seed": 20261130,
+  "soVanYeuCau": 100000,
+  "soVanXong": 100000,
+  "soLoi": 0,
+  "loiDauTien": [],
+  "gieoTrungBinhMoiVan": 420.5,
+  "gieoNhieuNhat": 1028,
+  "vanGieoNhieuNhat": 62702,
+  "thangTheoDoi": [24860, 25076, 25012, 25052],
+  "coTrungBinhCuoiVan": [299.82, 300.06, 299.99, 300.13],
+  "tiLeVanCoThau": 0.4761,
+  "thoiGianGiay": 41.1,
+  "soLuong": 11
+}

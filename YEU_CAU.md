@@ -1,7 +1,7 @@
 # YÊU CẦU DỰ ÁN: PHẦN MỀM CỜ CÁ NGỰA (LUẬT RIÊNG) VÀ PHÂN TÍCH NƯỚC ĐI TỐI ƯU
 
 > Người đặt luật và chủ dự án: **Trần Công Hiền**.
-> Tài liệu tổng hợp từ trao đổi ngày 27–28/11/2026, bổ sung ngày 30/11/2026 (tâm, ngựa trong chuồng, mốc 3, số lượt, gieo tiếp khi không có nước, đá hết khi gieo số thường). Luật chi tiết kèm ví dụ nằm trong file `Luat_choi_Co_ca_ngua.docx` (đặt cùng thư mục). Nếu file này và file Word mâu thuẫn, hỏi lại chủ dự án.
+> Tài liệu tổng hợp từ trao đổi ngày 27–28/11/2026, bổ sung ngày 30/11/2026 (tâm, ngựa trong chuồng, mốc 3, số lượt, gieo tiếp khi không có nước, đá hết khi gieo số thường, hướng buộc ra quân, Thầu 1 quân). Luật chi tiết kèm ví dụ nằm trong file `Luat_choi_Co_ca_ngua.docx` (đặt cùng thư mục). Nếu file này và file Word mâu thuẫn, hỏi lại chủ dự án.
 
 ---
 
@@ -61,7 +61,7 @@
    - Gieo số thường cũng **đá hết, đá dây chuyền, đá nhiều ngựa** như gieo đôi, chỉ khác là mỗi bước phải đúng bằng tổng (2-5 thì đúng 7). Ví dụ 2 ngựa mình cùng cách địch đúng 7 ô thì cả 2 cùng đá. Đá bằng số thường xong thì hết lượt; đá bằng đôi hoặc 1-6 thì gieo tiếp.
    - Ra quân mà ô ra quân có ngựa địch đứng thì đá luôn con đó, rồi đá dây chuyền tiếp. Ô ra quân trống thì gieo đôi chỉ được ra quân.
    - Có nhiều cách đá thì chọn cách đá được **nhiều con nhất**. Còn hoà số con thì người chơi chọn.
-2. **Buộc ra quân.** Không đá được, cú gieo cho phép ra quân, và quân gần nhất trong 1–12 ô trước ô ra quân là ngựa địch thì bắt buộc ra quân. Nếu ngựa mình đứng giữa ô ra quân và ngựa địch thì không bắt buộc.
+2. **Buộc ra quân.** Không đá được, cú gieo cho phép ra quân, và quân gần nhất trong 1–12 ô **phía trước** ô ra quân (theo chiều mình đi, tức ngựa địch nằm trong tầm đá của con mới ra) là ngựa địch thì bắt buộc ra quân. Nếu ngựa mình đứng giữa ô ra quân và ngựa địch thì không bắt buộc. Ngựa địch ở sau lưng ô ra quân không tính.
 3. **Buộc đi hết khi gieo đôi.** Không đá được thì phải đi đủ tổng hoặc ra quân. Chỉ đi một nửa theo mục 1.3 (c). Ngoại lệ là được dùng một nửa để lên chuồng.
 4. Không bị buộc gì thì người chơi chọn tự do, kể cả khi có ngựa trong chuồng nhích được bằng đôi.
 
@@ -78,6 +78,7 @@
 **Thầu.**
 - Là ngựa **đầu tiên trong ván lên thẳng nấc 6** (từ ngoài đường hoặc từ tâm, không qua nấc 5). Mỗi ván có tối đa 1 ngựa Thầu.
 - Khi có Thầu, cả 3 đội kia mỗi đội trả 6 cỏ (kể cả đội đã có ngựa ở nấc 6), tổng cộng 18. Thầu không tính thêm khoản đối kháng mốc 6.
+- **Thầu 1 quân**: lúc lên Thầu mà đội đó không còn ngựa nào khác trên sân (trên đường vòng, từ ô ra quân đến tâm; ngựa còn ở chuồng xuất phát không tính) thì nhận gấp đôi: 3 đội kia mỗi đội trả 12 cỏ, đội Thầu thu 36. Các điểm khác giữ như Thầu thường. Đội đã có ngựa trong chuồng đích thì không lên Thầu được (không vượt ngựa mình trong chuồng).
 - Thầu được tính là đội đó đã có mốc 6.
 
 **Đối kháng mốc 6.** Đội lên nấc 6 thì thu cỏ của mỗi đội **chưa có** mốc 6:
@@ -110,7 +111,7 @@ Mức trả cho đội thắng:
   - 2 đội cháy: thu 20 + 20 + 6 = 46.
   - Cả 3 đội cháy: mỗi đội trả 40, thu 120.
 
-**Cỏ cuối ván** bằng 300 cộng trừ toàn bộ các khoản: đá ngựa, Thầu, đối kháng mốc 6, 5, 4, sập 1, thắng thua cuối ván.
+**Cỏ cuối ván** bằng 300 cộng trừ toàn bộ các khoản: đá ngựa, Thầu (thường hoặc 1 quân), đối kháng mốc 6, 5, 4, sập 1, thắng thua cuối ván.
 
 ---
 

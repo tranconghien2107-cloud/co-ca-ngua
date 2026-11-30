@@ -2,7 +2,7 @@
 // Đổi bất kỳ tham số nào ở đây là đổi phiên bản luật: tăng LUAT.phienBan.
 
 export const LUAT = Object.freeze({
-  phienBan: '1.0.0',
+  phienBan: '1.1.0',
 
   soDoi: 4,
   soNguaMoiDoi: 4,
@@ -13,14 +13,17 @@ export const LUAT = Object.freeze({
 
   coBanDau: 300,
 
-  // Tầm xét buộc ra quân: 12 ô liền SAU LƯNG ô ra quân, tức các ô ngựa địch đi qua để tới cửa chuồng mình
-  // (địch ở đó có thể đá con mới ra ở nước sau). Hướng này CHƯA được chủ dự án xác nhận (kiểm định KĐ1-01).
+  // Tầm xét buộc ra quân: 12 ô liền PHÍA TRƯỚC ô ra quân theo chiều mình đi (bước 1..12 của đội mình),
+  // tức ngựa địch nằm trong tầm đá của con mới ra. Chủ dự án xác nhận 30/11/2026 (đóng KĐ1-01, luật 1.1.0).
   tamBuocRaQuan: 12,
 
   // Cỏ mỗi con bị đá, theo cú gieo dùng để đá
   coDa: { doi16: 4, doiKhac: 2, thuong: 1 }, // đôi 1-1, 6-6 | đôi 2-2..5-5 | 1-6 và số thường
 
   coThau: 6, // mỗi đội kia trả
+  // Thầu 1 quân (luật 1.1.0): lúc lên Thầu, đội đó không còn ngựa nào khác trên đường vòng
+  // (từ ô ra quân đến tâm). Ngựa ở chuồng xuất phát và trong chuồng đích không tính. Gấp đôi: mỗi đội kia trả 12.
+  coThauMotQuan: 12,
   coMocLenThang: 3, // mốc 6 (sau khi đã có Thầu), mốc 5, mốc 4
   coMocNhich: 2,
   coSap1: 2, // trả cho mỗi đội còn lại

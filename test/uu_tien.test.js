@@ -61,8 +61,8 @@ test('IV.1 Không được đá ngựa mình', () => {
 });
 
 test('IV.1 Buộc đá đứng trên buộc ra quân và buộc đi hết', () => {
-  // Có địch ngay sau ô ra quân (sẽ buộc ra quân) nhưng có nước đá thì phải đá.
-  const tt = the({ ngua: { [DO]: [10], [XANH]: [dich(XANH, 16)], [VANG]: [dich(VANG, 54)] } });
+  // Có địch 3 ô phía trước ô ra quân (sẽ buộc ra quân) nhưng có nước đá thì phải đá.
+  const tt = the({ ngua: { [DO]: [10], [XANH]: [dich(XANH, 16)], [VANG]: [dich(VANG, 3)] } });
   assert.deepEqual(tomTat(nuoc(tt, [3, 3])), ['da:0:10>16']);
 });
 
@@ -91,27 +91,35 @@ test('Xác nhận 30/11: gieo số thường chỉ đá đúng tổng, ngựa c�
   assert.ok(nuoc(tt, [2, 4]).every((n) => n.loai !== 'da')); // tổng 6, địch cách 3
 });
 
-test('IV.2 Địch cách ô ra quân 11 ô, ngựa mình cách 6 ô thì không bắt buộc ra quân', () => {
-  const tt = the({ ngua: { [DO]: [50], [XANH]: [dich(XANH, 56 - 11)] } });
-  const ds = tomTat(nuoc(tt, [1, 6]));
-  assert.ok(ds.includes('raQuan:1'));
-  assert.ok(ds.includes(`di:0:50>${nac(2)}`));
-});
-
-test('IV.2 Nhưng nếu có địch cách ô ra quân 2 ô thì bắt buộc ra quân', () => {
-  const tt = the({ ngua: { [DO]: [50], [XANH]: [dich(XANH, 56 - 11)], [VANG]: [dich(VANG, 56 - 2)] } });
+test('IV.2 (xác nhận 30/11) Buộc ra quân xét các ô PHÍA TRƯỚC ô ra quân: địch cách 2 ô phía trước thì bắt buộc ra quân', () => {
+  const tt = the({ ngua: { [DO]: [30], [XANH]: [dich(XANH, 2)] } });
   assert.deepEqual(tomTat(nuoc(tt, [1, 6])), ['raQuan:1']);
 });
 
-test('IV.2 Buộc ra quân chỉ xét tầm 12 ô: địch cách 13 ô thì không buộc', () => {
-  const tt = the({ ngua: { [DO]: [20], [XANH]: [dich(XANH, 56 - 13)] } });
+test('IV.2 (xác nhận 30/11) Địch ở SAU LƯNG ô ra quân thì không buộc ra quân', () => {
+  const tt = the({ ngua: { [DO]: [20], [XANH]: [dich(XANH, 56 - 2)] } });
   assert.deepEqual(tomTat(nuoc(tt, [2, 2])), ['di:0:20>24', 'raQuan:1']);
-  const tt2 = the({ ngua: { [DO]: [20], [XANH]: [dich(XANH, 56 - 12)] } });
+});
+
+test('IV.2 Địch cách ô ra quân 11 ô, ngựa mình cách 6 ô (đứng chắn giữa) thì không bắt buộc ra quân', () => {
+  const tt = the({ ngua: { [DO]: [6, 30], [XANH]: [dich(XANH, 11)] } });
+  assert.deepEqual(tomTat(nuoc(tt, [1, 6])), ['di:1:30>37', 'raQuan:2']);
+});
+
+test('IV.2 Nhưng nếu có địch cách ô ra quân 2 ô (trước ngựa mình) thì bắt buộc ra quân', () => {
+  const tt = the({ ngua: { [DO]: [6, 30], [XANH]: [dich(XANH, 11)], [VANG]: [dich(VANG, 2)] } });
+  assert.deepEqual(tomTat(nuoc(tt, [1, 6])), ['raQuan:2']);
+});
+
+test('IV.2 Buộc ra quân chỉ xét tầm 12 ô: địch cách 13 ô thì không buộc, cách 12 ô thì buộc', () => {
+  const tt = the({ ngua: { [DO]: [20], [XANH]: [dich(XANH, 13)] } });
+  assert.deepEqual(tomTat(nuoc(tt, [2, 2])), ['di:0:20>24', 'raQuan:1']);
+  const tt2 = the({ ngua: { [DO]: [20], [XANH]: [dich(XANH, 12)] } });
   assert.deepEqual(tomTat(nuoc(tt2, [2, 2])), ['raQuan:1']);
 });
 
 test('IV.2 Buộc ra quân thì không được nhích trong chuồng bằng đôi (mục III.5)', () => {
-  const tt = the({ ngua: { [DO]: [nac(2)], [XANH]: [dich(XANH, 56 - 8)] } });
+  const tt = the({ ngua: { [DO]: [nac(2)], [XANH]: [dich(XANH, 8)] } });
   assert.deepEqual(tomTat(nuoc(tt, [5, 5])), ['raQuan:1']);
   const tt2 = the({ ngua: { [DO]: [nac(2)] } });
   assert.deepEqual(tomTat(nuoc(tt2, [5, 5])), [`nhich:0:${nac(2)}>${nac(3)}`, 'raQuan:1']);

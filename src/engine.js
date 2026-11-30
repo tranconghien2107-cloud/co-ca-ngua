@@ -17,8 +17,6 @@ export const nac = (k) => TAM + k; // nấc k -> mã vị trí
 export const laNac = (p) => p > TAM; // đang trong chuồng đích
 export const soNac = (p) => (p > TAM ? p - TAM : 0);
 
-const N = LUAT.soODuongVong;
-
 export function oTuyetDoi(doi, buoc, L = LUAT) {
   return (doi * L.soOMoiDoi + buoc) % L.soODuongVong;
 }
@@ -195,11 +193,13 @@ export function nuocHopLe(tt, g, L = LUAT) {
   return ds.map((n) => ({ ...n, uuTien }));
 }
 
-/** Ưu tiên 2: quân gần nhất trong 1..12 ô phía trước ô ra quân là ngựa địch. */
+/**
+ * Ưu tiên 2: quân gần nhất trong 1..12 ô PHÍA TRƯỚC ô ra quân (theo chiều mình đi, tức bước 1..12
+ * của đội mình) là ngựa địch, nghĩa là con mới ra có thể đá nó ở nước sau. Chủ dự án xác nhận 30/11/2026.
+ */
 function buocRaQuan(o, doi, L) {
-  const oRaQuan = oTuyetDoi(doi, 0, L);
   for (let d = 1; d <= L.tamBuocRaQuan; d++) {
-    const v = o[(oRaQuan - d + N * 4) % L.soODuongVong];
+    const v = o[oTuyetDoi(doi, d, L)];
     if (v >= 0) return Math.floor(v / L.soNguaMoiDoi) !== doi;
   }
   return false;
@@ -361,8 +361,10 @@ function xuLyVaoNac(tt, doi, nuoc, mocTruoc, suKien, tra, L) {
   }
   if (moc === 6 && lenThang && tt.thau === null) {
     tt.thau = doi;
-    suKien.push({ loai: 'thau', doi });
-    for (const d of khac) tra(d, doi, L.coThau, 'thau');
+    // Thầu 1 quân: lúc lên Thầu, đội không còn ngựa nào khác trên đường vòng (bước 0..55).
+    const motQuan = !tt.ngua[doi].some((p, h) => h !== nuoc.ngua && p >= 0 && p <= TAM);
+    suKien.push({ loai: 'thau', doi, motQuan });
+    for (const d of khac) tra(d, doi, motQuan ? L.coThauMotQuan : L.coThau, motQuan ? 'thauMotQuan' : 'thau');
     return;
   }
   const muc = lenThang ? L.coMocLenThang : L.coMocNhich;

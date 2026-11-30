@@ -16,11 +16,43 @@ test('V.1 Mức cỏ mỗi con bị đá theo cú gieo: 1-1, 6-6 là 4; đôi kh
 });
 
 test('V.2 Thầu: ngựa đầu tiên lên thẳng nấc 6, mỗi đội kia trả 6 (tổng 18)', () => {
-  const tt = the({ ngua: { [DO]: [52] } });
+  const tt = the({ ngua: { [DO]: [52, 40] } }); // còn đồng đội trên đường: Thầu thường
   const { tt: sau, suKien } = di(tt, [4, 5], `di:0:52>${nac(6)}`);
   assert.equal(sau.thau, DO);
   assert.deepEqual(sau.co, [318, 294, 294, 294]);
   assert.ok(suKien.some((s) => s.loai === 'thau'));
+});
+
+test('V.2a (luật 1.1.0) Thầu 1 quân: đội không còn ngựa nào khác trên đường thì mỗi đội kia trả 12, đội Thầu thu 36', () => {
+  const tt = the({ ngua: { [DO]: [52] } }); // 3 ngựa còn lại ở chuồng xuất phát
+  const { tt: sau, suKien } = di(tt, [4, 5], `di:0:52>${nac(6)}`);
+  assert.equal(sau.thau, DO);
+  assert.deepEqual(sau.co, [336, 288, 288, 288]);
+  assert.ok(suKien.some((s) => s.loai === 'thau' && s.motQuan === true));
+});
+
+test('V.2a Thầu 1 quân lên thẳng từ tâm cũng nhận gấp đôi', () => {
+  const { tt } = di(the({ ngua: { [DO]: [55] } }), [3, 3], `di:0:55>${nac(6)}`);
+  assert.deepEqual(tt.co, [336, 288, 288, 288]);
+});
+
+test('V.2a Còn đồng đội trên đường (kể cả đứng ở ô ra quân) thì chỉ là Thầu thường', () => {
+  for (const p of [0, 30]) {
+    const tt = the({ ngua: { [DO]: [52, p] } });
+    const { tt: sau, suKien } = di(tt, [4, 5], `di:0:52>${nac(6)}`);
+    assert.deepEqual(sau.co, [318, 294, 294, 294], `đồng đội ở bước ${p}`);
+    assert.ok(suKien.some((s) => s.loai === 'thau' && s.motQuan === false));
+  }
+});
+
+test('V.2a Đội đã có ngựa trong chuồng đích thì không thể lên Thầu (không vượt ngựa mình trong chuồng), nên chỉ ngựa trên đường quyết định Thầu 1 quân', () => {
+  const tt = the({ ngua: { [DO]: [52, nac(3)] } });
+  assert.ok(nuocHopLe(tt, [4, 5]).every((n) => n.den !== nac(6)));
+});
+
+test('V.2a Đội đã có ngựa ở nấc 6 vẫn trả 12 khi có Thầu 1 quân, Thầu không thu thêm khoản mốc 6', () => {
+  const { tt } = di(the({ ngua: { [DO]: [52], [XANH]: [nac(6)] } }), [4, 5], `di:0:52>${nac(6)}`);
+  assert.deepEqual(tt.co, [336, 288, 288, 288]);
 });
 
 test('V.2 Thầu lên thẳng từ tâm cũng tính', () => {
@@ -35,7 +67,7 @@ test('V.2 Nhích từ nấc 5 lên 6 không phải Thầu', () => {
 });
 
 test('V.2 Thầu vẫn tính dù lên sau đội khác (đội đó nhích lên 6). Đội Thầu vẫn trả 2 cho đội nhích trước', () => {
-  let tt = the({ luot: XANH, ngua: { [DO]: [52], [XANH]: [dich(XANH, 0), nac(5)] } });
+  let tt = the({ luot: XANH, ngua: { [DO]: [52, 40], [XANH]: [dich(XANH, 0), nac(5)] } });
   // Xanh nhích nấc 5 -> 6 bằng 2-2: thu 2 của mỗi đội chưa có mốc 6
   tt = di(tt, [2, 2], `nhich:1:${nac(5)}>${nac(6)}`).tt;
   assert.deepEqual(tt.co, [298, 306, 298, 298]);
@@ -54,7 +86,7 @@ test('V.2 Đã có Thầu thì ngựa lên thẳng 6 sau đó không là Thầu,
 });
 
 test('V.3 Ví dụ: Đỏ lên Thầu thu 18; sau đó Xanh nhích lên 6 khi 2 đội kia chưa có 6 thu 4', () => {
-  let tt = the({ ngua: { [DO]: [52], [XANH]: [nac(5)] } });
+  let tt = the({ ngua: { [DO]: [52, 40], [XANH]: [nac(5)] } });
   tt = di(tt, [4, 5], `di:0:52>${nac(6)}`).tt;
   assert.deepEqual(tt.co, [318, 294, 294, 294]);
   tt.luot = XANH;
