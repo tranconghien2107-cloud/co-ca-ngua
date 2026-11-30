@@ -8,6 +8,24 @@ node --test "test_kiem_dinh/*.test.js"
 
 ---
 
+## Giai đoạn 3, kiểm lại lần 2 (commit a11a4e5, ngày 30/11/2026)
+
+### Kết luận: **ĐẠT**. Được sang giai đoạn 4.
+
+Việc còn lại là đưa lên GitHub Pages (đang chờ anh Hiền). Khi app đã lên mạng, kiểm định sẽ đo thêm trên iPhone thật: chạy không cần mạng, "Thêm vào Màn hình chính", và thời gian tính rủi ro (KĐ3-05). Phần này dùng để xác nhận tiêu chí "link chơi được trên iPhone", không chặn giai đoạn 4.
+
+| Mục | Trạng thái | Đã kiểm |
+|---|---|---|
+| KĐ3-01 Máy gieo và đi thay người | **Đã sửa, đạt** | Lịch tự động mới (`web/tu_dong.js`): mỗi hẹn giờ mang số lượt lúc đặt, nên hẹn giờ cũ tự bỏ. Máy chỉ gieo và đi khi lượt đó đúng là của máy. Không bao giờ chọn hộ khi người có từ 2 nước trở lên. Đã tái hiện lại đúng các bước cũ trên trình duyệt: 1) để yên 12 giây ở lượt Đỏ, không có nước nào của Đỏ; 2) Đỏ gieo 3-3 có 2 nước, để yên thêm 8 giây, hai nước vẫn chờ người chọn. Có 3 test mới dùng đồng hồ giả |
+| KĐ3-02 Xúc xắc che ngựa | Đã sửa | Xúc xắc nằm giữa hai hàng ngựa trong chuồng |
+| KĐ3-03 Nút ở đáy màn hình điện thoại | Đã sửa | Ở cỡ 375 × 812, nút Gieo và Gợi ý được ghim ở đáy, trang có chừa chỗ để nút không che nội dung |
+| KĐ3-04 Chơi tiếp từ thế cờ đã sắp | Đã sửa | Màn hình Ván mới vẽ đúng thế cờ đã sắp, ghi "Sẽ chơi tiếp từ thế cờ đã sắp, đến lượt Xanh", nút đổi thành "Chơi tiếp từ thế cờ đã sắp" |
+| Test | Đạt | `npm test` 102/102, test kiểm định 36/36 |
+
+Phần engine, phân tích, lưu ván, chạy không cần mạng không đổi so với lần kiểm trước (`src/` không đổi).
+
+---
+
 ## Giai đoạn 3: Giao diện web (kiểm trên commit 7dfd6ca, ngày 30/11/2026)
 
 ### Kết luận: **CẦN SỬA** (1 lỗi nặng ở phần Chơi)
