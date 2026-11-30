@@ -121,7 +121,7 @@ Tìm **cách chơi tối ưu nhất về cỏ** và đưa ra **nước đi tối
 
 - **Thước đo duy nhất để xếp hạng nước đi là cỏ kỳ vọng của cả ván** (tối ưu toàn cục): trung bình cỏ cuối ván của đội đang đi, tính bằng mô phỏng chơi tiếp đến hết ván. Xác suất thắng chỉ để tham khảo.
 - Các yếu tố cục bộ (xác suất bị đá lượt sau, cơ hội đá, cơ hội Thầu, nguy cơ cháy, sập 1…) **chỉ dùng để giải thích**, không dùng để quyết định. Nước có rủi ro bị đá cao hơn mà tính cả ván lợi hơn thì vẫn chọn, và giải thích vì sao.
-- Mọi con số đều kèm sai số (khoảng tin cậy) và số ván mô phỏng đã dùng.
+- Bên trong, mọi con số đều tính kèm sai số (khoảng tin cậy) và số ván mô phỏng đã dùng, và được lưu vào `tri_thuc/`. Cách trình bày cho người xem theo mục 3.C.1 (không hiện xác suất thắng hay sai số).
 
 ---
 
@@ -144,7 +144,16 @@ Tìm **cách chơi tối ưu nhất về cỏ** và đưa ra **nước đi tối
 - Sau đó chọn **Chơi tiếp** hoặc **Phân tích**. Lưu, mở lại và xuất thế cờ (dạng mã ngắn hoặc JSON).
 
 ### C. Phân tích
-- Bảng xếp hạng mọi nước hợp lệ, mỗi nước có: cỏ kỳ vọng, chênh lệch so với nước tốt nhất, xác suất thắng, sai số, số ván mô phỏng. Nước tốt nhất được tô sáng trên bàn cờ.
+- Bảng xếp hạng mọi nước hợp lệ, mỗi nước có chênh lệch cỏ đến cuối ván so với nước tốt nhất. Nước tốt nhất được tô sáng trên bàn cờ.
+
+#### C.1. Cách trình bày kết quả phân tích (chủ dự án yêu cầu ngày 30/11/2026)
+- **Kết quả chính là lợi thế bằng cỏ tính đến cuối ván**, so với từng nước còn lại. Ví dụ: *"Đi ngựa 2 lợi hơn đi ngựa 3 khoảng +5 cỏ, lợi hơn ra quân khoảng +3 cỏ (tính đến cuối ván)."*
+- Kèm **phân tích bằng lời dễ hiểu**:
+  - **Ngắn hạn**: nước đó có lợi gì ngay (đá được mấy con, chốt mốc, thu bao nhiêu cỏ, tránh bị đá ở lượt sau, tránh sập 1…).
+  - **Dài hạn**: nước đó có lợi gì về sau (giữ cơ hội Thầu, tránh cháy, chặn chuồng địch, ngựa về chuồng an toàn hơn…).
+  - **Các yếu tố khác** đáng chú ý, ví dụ ngựa nào đang nằm trong tầm đá của địch, địch có mấy con phía sau.
+- **Không hiển thị** cho người xem các con số trừu tượng như "xác suất thắng", "sai số", "khoảng tin cậy". Các số này vẫn tính bên trong để quyết định và lưu tri thức.
+- Khi hai nước chênh nhau ít hơn sai số thì nói bằng lời thường, ví dụ *"hai nước này gần như ngang nhau"*, thay vì ghi con số sai số.
 - Lời giải thích tiếng Việt do phần mềm tự sinh từ số liệu, chạy được khi không có mạng. Ví dụ: *"Nên nhích ngựa 2 lên nấc 5: chốt mốc 5, thu 4 cỏ. Nếu đi ngựa 3 tới ô 28 thì ngựa này nằm trong tầm ra quân của Xanh, khả năng bị đá ở lượt sau là 34%…"*
 - Xác suất bị đá ở lượt sau tính **chính xác** bằng cách duyệt cả 36 khả năng gieo của từng đội địch, có tính lượt gieo thêm và đá nối.
 - Chưa gieo xúc xắc thì đánh giá thế cờ, lấy trung bình qua 36 khả năng gieo.
@@ -244,7 +253,7 @@ Chủ dự án đưa ra từ kinh nghiệm chơi, sẽ còn bổ sung thêm. M�
 | Giai đoạn | Nội dung | Tiêu chí hoàn thành |
 |---|---|---|
 | 1 | Engine luật và bộ kiểm thử tự động | Mọi ví dụ trong file luật Word thành test và chạy đúng. Chạy 100.000 ván ngẫu nhiên không lỗi, không treo |
-| 2 | Bộ phân tích: cỏ kỳ vọng toàn cục, sai số, rủi ro chính xác, lời giải thích tiếng Việt, lưu tri thức (mục 4) | Phân tích được thế cờ bất kỳ |
+| 2 | Bộ phân tích: cỏ kỳ vọng toàn cục, sai số (tính bên trong), rủi ro chính xác, lời giải thích tiếng Việt theo cách trình bày ở mục 3.C.1, lưu tri thức (mục 4) | Phân tích được thế cờ bất kỳ, ra lợi thế bằng cỏ đến cuối ván của từng nước kèm phân tích ngắn hạn, dài hạn bằng lời |
 | 3 | Giao diện: Chơi (A), Sắp thế cờ (B), bảng phân tích trong game (C) | Link chơi được trên iPhone và máy tính |
 | 4 | Phòng thí nghiệm (D): giải đấu máy, tự điều chỉnh, kiểm chứng giả thuyết (mục 5), báo cáo mẹo | `MEO_UU_TIEN.md` có kết luận bằng số |
 | 5 | Cài máy mạnh nhất vào chế độ chơi và nút gợi ý. Lặp lại vòng rèn luyện qua nhiều phiên | Máy mới thắng máy cũ có ý nghĩa thống kê |
