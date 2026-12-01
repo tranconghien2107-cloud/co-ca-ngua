@@ -8,6 +8,53 @@ node --test "test_kiem_dinh/*.test.js"
 
 ---
 
+## Giai đoạn 4: Phòng thí nghiệm chiến thuật (kiểm trên commit 2acffba, ngày 01/12/2026)
+
+### Kết luận: **CẦN SỬA** (1 việc nhỏ, ở báo cáo "Mẹo ưu tiên")
+
+Phần lõi chắc chắn. Giải đấu chạy lại được đúng từng con số, máy v003 hơn v002 thật (đã thử lại bằng xúc xắc mới và cả chiều ngược lại), và v001 vẫn chơi y như cũ. Riêng báo cáo mẹo, thứ người chơi đọc trong game, có chỗ ghi kết luận dễ hiểu ngược ý. Mức tin cậy ở đó cũng ghi cao hơn thực tế.
+
+### Đã chạy
+
+| Hạng mục | Kết quả |
+|---|---|
+| `npm test` | 108/108 đạt |
+| Test kiểm định | 36/36 đạt. Thay đổi trong `src/may.js` không làm hỏng gì ở giai đoạn 1–3 |
+| v001 không đổi cách chơi | Lấy `src/` của commit 2799326 (trước giai đoạn 4), cho máy v001 chơi 400 ván cùng seed, rồi so với mã mới: 400/400 ván giống hệt từng nước và từng con số cỏ |
+| Tái lập kết quả xác nhận v003 | `node scripts/giai_dau.js --may v003,v002,v002,v002 --van 100000 --seed 798038979` cho đúng +1,65 ± 0,21 như đã lưu |
+| v003 hơn v002, đo bằng xúc xắc mới | Seed 917000001, 1 v003 với 3 v002: **+1,72 ± 0,21**. Chiều ngược lại, seed 917500001, 1 v002 với 3 v003: **−1,85 ± 0,22**. Đo với máy gốc, seed 918000001, 1 v003 với 3 v001: **+9,18 ± 0,22**. Cả ba đều rõ ràng, không phải may mắn |
+| Cách đấu | Mỗi ván xoay chỗ ngồi, nên mỗi máy ngồi đều 4 vị trí. Ván k dùng xúc xắc seed + k, nên kết quả không phụ thuộc số luồng. Xúc xắc dùng để xác nhận (seed 798 triệu) không trùng với xúc xắc dùng để rèn luyện (khoảng 20–50 triệu). Máy mới phải thắng 2 lần (một lần đấu chọn, một lần đấu lại bằng xúc xắc mới) rồi mới được giữ |
+| Kiểm lại giả thuyết bằng xúc xắc mới (seed 931000001, 100.000 ván) | F3 giữ ngựa gần tâm chờ Thầu: **+0,56 ± 0,20**, vẫn có lợi nhưng thấp hơn con số +0,7 trong báo cáo. Lý do là giả thuyết có lợi nhất trong 26 biến thể dễ bị đo cao hơn thật, khi đo lại thì kéo về gần mức thật. B1 chạy đầu đàn: +0,25 ± 0,20, đúng là "chưa rõ". A2 chạy ngựa khác khi địch đã có quân: −0,05 ± 0,20, đúng là "không khác" |
+| Báo cáo `tri_thuc/MEO_UU_TIEN.md` | Có kết luận bằng số cỏ cho 10 giả thuyết, kèm số ván và độ tin cậy. Đạt tiêu chí giai đoạn 4 về nội dung, nhưng phải sửa cách ghi (KĐ4-01) |
+| Máy mô phỏng người | Mới có khung, học từ ván người chơi. Thử với "người giả" là máy v003 thì máy học được chọn trùng phần lớn. Chờ anh Hiền chơi khoảng 20 ván, không chặn giai đoạn này |
+
+Một điều đáng biết: v003 thắng ván **ít hơn** v002 (23,5% so với 26%) mà vẫn được nhiều cỏ hơn. Lý do là luật tính cỏ: thắng ván không phải là tất cả, nhiều cỏ đến từ Thầu, mốc và đá ngựa. Điều này khớp với yêu cầu chỉ xếp hạng nước đi theo cỏ.
+
+### Lỗi phải sửa
+
+**KĐ4-01. Báo cáo "Mẹo ưu tiên" có kết luận dễ đọc ngược ý, và độ tin cậy ghi cao hơn thực tế.**
+
+1. **Nhãn kết luận không khớp với câu hỏi.**
+   - Mục F3, câu hỏi là "Đang chờ Thầu mà địch sát sau: có nên vào nấc 4, 5, bỏ Thầu không?", nhãn ghi **"Nên làm."**. Người đọc sẽ hiểu là nên bỏ Thầu. Nhưng kết quả đo lại là nên **giữ** ngựa chờ Thầu, tức là ngược lại. `gia_thuyet.json` cũng ghi F3 là `xac_nhan`, nên cũng hiểu theo nghĩa ngược.
+   - Mục A3, câu hỏi là "mở chuồng khi gieo số nhỏ, vừa hay lớn?", nhãn ghi "Không nên.". Câu hỏi chọn một trong ba mà trả lời có hoặc không thì không trả lời được câu hỏi.
+   - Cách sửa: thay nhãn chung (Nên làm, Không nên, Tuỳ tình huống) bằng một câu trả lời thẳng vào câu hỏi, sinh từ biến thể có lợi. Ví dụ F3: "Nên giữ ngựa gần tâm chờ Thầu, chưa nên vào nấc 4, 5". Trạng thái trong `gia_thuyet.json` phải nói rõ là xác nhận hay bác bỏ chính câu hỏi đó.
+2. **Độ tin cậy lấy theo biến thể mạnh hơn, chứ không theo biến thể làm nên kết luận.**
+   - Ví dụ F3 ghi "chắc chắn". Nhưng kết luận "nên chờ Thầu" dựa trên con số +0,7 với sai số ±0,4, tức là chỉ "khá chắc". Chữ "chắc chắn" có được là nhờ biến thể kia (−1,7).
+   - Cách sửa: độ tin cậy phải lấy từ chính biến thể làm nên kết luận.
+3. **Mục "Mẹo ưu tiên" trong game đang hiện "sai số khoảng ±0,4 cỏ".**
+   - YEU_CAU 3.C.1 không cho hiện sai số cho người xem, còn mục 3.D thì yêu cầu mỗi mẹo có mức độ tin cậy.
+   - Đề xuất: chỉ ghi bằng lời ("chắc chắn", "khá chắc", "chưa đủ để kết luận"), bỏ con số ±. Việc này cần anh Hiền chọn (xem dưới).
+- Tái hiện: mở `tri_thuc/MEO_UU_TIEN.md`, hoặc mở tab "Mẹo ưu tiên" trong game, xem mục F3 và A3.
+
+### Nên làm (không chặn)
+
+- **KĐ4-02. Kết luận "nên làm" phải được đo lại bằng xúc xắc mới trước khi ghi là xác nhận.** Như F3 ở trên, đo lại thì từ +0,7 còn +0,56, sát ngưỡng 0,5 cỏ. Nên để `kiem_gia_thuyet.js` tự đấu lại biến thể có lợi bằng seed mới, giống cách `toi_uu_may.js` đang làm.
+- **KĐ4-03. Biến thể F3 "giữ ngựa chờ Thầu nhiều hơn" mạnh hơn v003.** Nên đưa vào vòng rèn luyện kế tiếp, có thể ra v004.
+- **KĐ4-04. Tab "Mẹo ưu tiên" đang hiện thô dạng Markdown.** Người đọc sẽ thấy cả dấu `###` và `**`. Nên hiện thành chữ có định dạng.
+- **KĐ4-05. Nhiều giả thuyết được đo gộp mọi tình huống** (C1, F3, A2 đã ghi rõ điều này trong báo cáo). Các câu hỏi gắn với tình huống cụ thể, như "cách đúng 6 ô" hay "địch sát sau", vẫn cần phân tích từng thế cờ.
+
+---
+
 ## Giai đoạn 3, kiểm lại lần 2 (commit a11a4e5, ngày 30/11/2026)
 
 ### Kết luận: **ĐẠT**. Được sang giai đoạn 4.
