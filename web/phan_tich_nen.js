@@ -114,7 +114,7 @@ export function daChac(bang, heSo = 1) {
  * @param {object} o
  * @param {NhomWorker} o.nhom
  * @param {object} [o.kho]      kho IndexedDB (web/kho.js) để đọc và cộng dồn tri thức; thiếu thì không lưu
- * @param {number} o.soVanThem  số lần mô phỏng thêm mỗi nước
+ * @param {number|Function} o.soVanThem  số lần mô phỏng thêm mỗi nước, hoặc hàm (số ván đã có) -> số ván thêm
  * @param {Function} o.khiCoBang (gt, soVan) gọi mỗi khi bảng lợi thế cập nhật
  * @param {Function} o.khiCoRuiRo (gt) gọi khi tính xong khả năng bị đá
  * @param {Function} o.canDung   trả true khi người dùng bấm dừng phần mô phỏng
@@ -129,6 +129,7 @@ export async function phanTichNen(tt, g, { nhom, kho = null, soVanThem = 1000, k
   const bg = (kho && (await kho.layTheCo(maBanGhi(tt, g)))) || banGhiMoi(tt, g);
   const kq = phanKetQua(bg, ds, MAY_V001.ten, { vanTay });
   const tu = kq.soLieu.n;
+  if (typeof soVanThem === 'function') soVanThem = soVanThem(tu);
   const moi = soLieuRong(ds.length);
   let daGop = false; // phần mới đã cộng vào kq.soLieu chưa
   const hienBang = (ruiRo = {}) => {
