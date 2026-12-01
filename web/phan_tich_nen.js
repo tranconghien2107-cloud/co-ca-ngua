@@ -3,7 +3,7 @@
 // phần khả năng bị đá (tốn thời gian nhất) tính sau, xong thì hiện thêm. Người chơi dừng được bất cứ lúc nào.
 
 import { nuocHopLe, apDung } from '../src/engine.js';
-import { soLieuRong, gopSoLieu, tongHop, chenhGiua } from '../src/phan_tich.js';
+import { soLieuRong, gopSoLieu, tongHop, chenhGiua, NGUONG_NGANG } from '../src/phan_tich.js';
 import { cacLuotRuiRo, gopPhanPhoi, ketQuaRuiRo } from '../src/rui_ro.js';
 import { giaiThich } from '../src/giai_thich.js';
 import { banGhiMoi, maBanGhi, phanKetQua, congDon } from '../src/tri_thuc.js';
@@ -97,6 +97,19 @@ export function bangChoNguoiXem(gt) {
 }
 
 /**
+ * Kết quả đã chắc chưa: mọi nước khác hoặc chắc chắn kém nước tốt nhất (chênh từ 0,5 cỏ và lớn hơn sai số),
+ * hoặc chắc chắn ngang (chênh cộng cả sai số vẫn dưới 0,5 cỏ). Để dừng sớm thì đòi hỏi thêm khoảng an toàn
+ * (heSo > 1), tránh trường hợp sát ngưỡng: vừa dừng thì đủ chắc, chạy thêm chút lại thành chưa chắc.
+ */
+export function daChac(bang, heSo = 1) {
+  if (bang.length < 2) return true;
+  return bang.slice(1).every((x) => {
+    const h = Math.abs(x.chenhSoVoiTot);
+    return (h >= NGUONG_NGANG && h > heSo * x.saiSoChenh) || h + heSo * x.saiSoChenh < NGUONG_NGANG;
+  });
+}
+
+/**
  * Phân tích một thế cờ với cú gieo g.
  * @param {object} o
  * @param {NhomWorker} o.nhom
@@ -105,8 +118,10 @@ export function bangChoNguoiXem(gt) {
  * @param {Function} o.khiCoBang (gt, soVan) gọi mỗi khi bảng lợi thế cập nhật
  * @param {Function} o.khiCoRuiRo (gt) gọi khi tính xong khả năng bị đá
  * @param {Function} o.canDung   trả true khi người dùng bấm dừng phần mô phỏng
+ * @param {number} [o.dungKhiChacSau] nếu có: khi tổng số ván (kể cả đã cộng dồn) đạt mức này mà kết quả đã chắc
+ *                                    (xem daChac) thì dừng sớm, không cần chạy hết soVanThem
  */
-export async function phanTichNen(tt, g, { nhom, kho = null, soVanThem = 1000, khiCoBang, khiCoRuiRo, canDung = () => false }) {
+export async function phanTichNen(tt, g, { nhom, kho = null, soVanThem = 1000, khiCoBang, khiCoRuiRo, canDung = () => false, dungKhiChacSau = null }) {
   const ds = nuocHopLe(tt, g);
   const doi = tt.luot;
   const sauNuoc = ds.map((n) => apDung(tt, g, n));
@@ -130,18 +145,20 @@ export async function phanTichNen(tt, g, { nhom, kho = null, soVanThem = 1000, k
     for (let a = tu; a < den; a += KHOI) viec.push({ loai: 'moPhong', tt, g, seed: kq.seed, tu: a, den: Math.min(den, a + KHOI) });
     // Việc phải giao theo thứ tự và chỉ dừng giữa hai việc, để các lần mô phỏng đã chạy luôn liền nhau (cộng dồn đúng).
     let lanCuoi = 0;
+    let chac = false;
     await nhom.chay(viec, (_, r) => {
       gopSoLieu(moi, r.sl);
       const bay = Date.now();
       if (bay - lanCuoi > 250) {
         lanCuoi = bay;
-        const { gt, soVan } = hienBang();
+        const { gt, bang, soVan } = hienBang();
         khiCoBang(gt, soVan);
+        if (dungKhiChacSau !== null && soVan >= dungKhiChacSau && daChac(bang, 1.25)) chac = true;
       }
-    }, canDung);
+    }, () => canDung() || chac);
   }
   const bangDau = hienBang();
-  khiCoBang(bangDau.gt, bangDau.soVan);
+  khiCoBang(bangDau.gt, bangDau.soVan, { daChac: daChac(bangDau.bang) });
   if (kho && moi.n > 0) {
     // Chỉ cộng phần mô phỏng liền mạch từ tu: các việc đã giao đều chạy xong trước khi chay() trả về.
     congDon(bg, kq, moi, ds);

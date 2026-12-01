@@ -124,7 +124,7 @@ export function giaiThich({ bang, chenh, sauNuoc, ruiRo = {}, doi }) {
   for (const x of bang.slice(1)) {
     chiTiet.push(
       x.ngangVoiTot
-        ? `  • So với "${moTaNuoc(x.nuoc)}": gần như ngang nhau (chênh ${soDep(Math.abs(x.chenhSoVoiTot))} cỏ, ${Math.abs(x.chenhSoVoiTot) < NGUONG_NGANG ? 'dưới ' + soDep(NGUONG_NGANG) + ' cỏ' : 'quá nhỏ để chắc bên nào hơn'}).`
+        ? `  • So với "${moTaNuoc(x.nuoc)}": gần như ngang nhau (chênh ${soDep(Math.abs(x.chenhSoVoiTot))} cỏ, ${Math.abs(x.chenhSoVoiTot) < NGUONG_NGANG ? 'dưới ' + soDep(NGUONG_NGANG) + ' cỏ' : `nhưng sau ${x.soVan.toLocaleString('vi-VN')} ván vẫn chưa chắc bên nào hơn`}).`
         : `  • Hơn "${moTaNuoc(x.nuoc)}" khoảng ${coDau(-x.chenhSoVoiTot)} cỏ.`
     );
   }

@@ -15,8 +15,11 @@ import { LichTuDong } from './tu_dong.js';
 
 const $ = (id) => document.getElementById(id);
 const SVG = 'http://www.w3.org/2000/svg';
-// Số ván mô phỏng mỗi nước cho Phân tích và Gợi ý (anh Hiền yêu cầu 01/12/2026: ít nhất 10.000 ván).
-const SO_VAN_PHAN_TICH = 10000;
+// Phân tích: chạy tự động cho tới khi kết quả đã chắc (ít nhất 10.000 ván, tối đa 100.000 ván mỗi nước),
+// anh Hiền yêu cầu 01/12/2026. Gợi ý khi đang chơi: tối đa 30.000 ván để ván không phải chờ quá lâu.
+const SO_VAN_TOI_THIEU = 10000;
+const SO_VAN_TOI_DA = 100000;
+const SO_VAN_GOI_Y = 30000;
 const MAT_XX = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const chonMay = taoChonNuoc();
 const xucXac = new XucXacThat();
@@ -430,7 +433,7 @@ function dungPhanTich() {
   }
 }
 
-function veKetQuaPhanTich(gt, { soVan, dangChay, dangTinhRuiRo }) {
+function veKetQuaPhanTich(gt, { soVan, dangChay, dangTinhRuiRo, ghiChu }) {
   $('khungPhanTich').classList.remove('an');
   $('ptTomTat').textContent = gt.tomTat;
   const bang = bangChoNguoiXem(gt);
@@ -445,7 +448,7 @@ function veKetQuaPhanTich(gt, { soVan, dangChay, dangTinhRuiRo }) {
     t.append(tr);
   }
   $('ptTrangThai').textContent =
-    (dangChay ? `Đang mô phỏng… ${soVan} ván mỗi nước.` : `${soVan} ván mô phỏng mỗi nước.`) +
+    (dangChay ? `Đang mô phỏng… ${soVan} ván mỗi nước (chạy tới khi kết quả chắc chắn).` : `${soVan} ván mô phỏng mỗi nước.${ghiChu ? ' ' + ghiChu : ''}`) +
     (dangTinhRuiRo ? ' Đang tính khả năng bị đá ở lượt sau…' : '');
   const k = $('ptChiTiet');
   k.innerHTML = '';
@@ -458,7 +461,7 @@ function veKetQuaPhanTich(gt, { soVan, dangChay, dangTinhRuiRo }) {
   $('nutDungPhanTich').classList.toggle('an', !(dangChay || dangTinhRuiRo));
 }
 
-async function chayPhanTich(tt, g, soVanThem, khiXong) {
+async function chayPhanTich(tt, g, soVanThem, khiXong, dungKhiChacSau = SO_VAN_TOI_THIEU) {
   dungPhanTich();
   const phien = { dung: false, huy: false };
   ung.phanTich = phien;
@@ -472,15 +475,17 @@ async function chayPhanTich(tt, g, soVanThem, khiXong) {
       nhom: ung.nhom,
       kho: ung.kho,
       soVanThem,
+      dungKhiChacSau,
       canDung: () => phien.dung,
-      khiCoBang: (gt, soVan) => {
+      khiCoBang: (gt, soVan, thongTin) => {
         if (phien.huy) return;
-        veKetQuaPhanTich(gt, { soVan, dangChay: true });
+        veKetQuaPhanTich(gt, { soVan, dangChay: !thongTin });
+        if (thongTin) phien.ghiChu = thongTin.daChac ? 'Kết quả đã chắc chắn.' : 'Đã chạy tới mức tối đa; các nước ghi "ngang nhau" là chưa phân biệt được.';
         if (khiXong) khiXong(gt, false);
       },
       khiCoRuiRo: (gt, xong) => {
         if (phien.huy) return;
-        veKetQuaPhanTich(gt, { soVan: gt.bangNuoc.length ? soVanHienTai() : 0, dangChay: false, dangTinhRuiRo: !xong });
+        veKetQuaPhanTich(gt, { soVan: gt.bangNuoc.length ? soVanHienTai() : 0, dangChay: false, dangTinhRuiRo: !xong, ghiChu: phien.ghiChu });
         if (khiXong) khiXong(gt, xong);
       },
     });
@@ -502,7 +507,7 @@ function goiY() {
   const tt = saoChep(v.tt);
   const g = v.g.slice();
   const ds = v.ds;
-  chayPhanTich(tt, g, SO_VAN_PHAN_TICH, (gt) => {
+  chayPhanTich(tt, g, SO_VAN_GOI_Y, (gt) => {
     // Tô sáng nước tốt nhất: tìm theo mô tả (ds của ván và của phân tích là cùng một danh sách).
     const i = ds.findIndex((n) => moTaNuoc(n) === gt.bangNuoc[0].moTa);
     if (i >= 0 && ung.van === v && v.ds === ds) {
@@ -861,7 +866,7 @@ function ganSuKien() {
   $('nutPhanTich').addEventListener('click', () => {
     const tt = { ...saoChep(ung.sap), thang: null };
     const g = cuGieoSap();
-    const soVan = Math.max(1000, Math.min(50000, +$('soVanPhanTich').value || SO_VAN_PHAN_TICH));
+    const soVan = Math.max(SO_VAN_TOI_THIEU, Math.min(SO_VAN_TOI_DA, +$('soVanPhanTich').value || SO_VAN_TOI_DA));
     if (g) {
       veBan(tt);
       $('khungPhanTich').scrollIntoView({ behavior: 'smooth', block: 'start' });
