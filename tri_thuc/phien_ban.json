@@ -1,8 +1,8 @@
 {
   "phienBanLuat": "1.1.0",
   "phienBanEngine": "0.1.0",
-  "mayManhNhat": "v001",
-  "ghiChu": "Giai đoạn 2: có bộ phân tích nước đi và máy v001 (trọng số đặt tay, chưa rèn luyện). Kết luận chiến thuật phụ thuộc độ mạnh của máy dùng để mô phỏng; khi có máy mạnh hơn (giai đoạn 4, 5) phải phân tích lại.",
+  "mayManhNhat": "v003",
+  "ghiChu": "Giai đoạn 4: máy tự điều chỉnh v002 (hơn v001 7,2 cỏ/ván), v003 (hơn v002 1,7 cỏ/ván). Bộ phân tích và giao diện vẫn dùng v001 cho tới giai đoạn 5 (cài máy mạnh nhất). Kết luận mẹo đo bằng v003.",
   "diemLuatChuaXacNhan": [],
   "diemLuatDaXacNhan": [
     {
@@ -30,6 +30,6 @@
       "noiDung": "Thầu 1 quân: lúc lên Thầu, đội không còn ngựa nào khác trên đường vòng thì mỗi đội kia trả 12, đội Thầu thu 36. Chủ dự án xác nhận: ngựa chưa ra quân hoặc bị đá về chuồng không tính là trên sân; chính con Thầu là con duy nhất trên sân; ván chỉ có một Thầu, đã có Thầu thì đội 1 ngựa lên thẳng 6 tính như bình thường."
     }
   ],
-  "capNhat": "2026-11-30",
+  "capNhat": "2026-12-01",
   "phienBanPhanTich": "0.1.0"
 }

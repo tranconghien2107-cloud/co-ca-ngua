@@ -1,7 +1,8 @@
 // Máy chơi: chọn nước bằng điểm số có trọng số. Dùng để mô phỏng "chơi tiếp đến hết ván" khi phân tích,
 // và làm đối thủ giả định khi tính khả năng bị đá. Không phụ thuộc Node, dùng được trong trình duyệt.
 //
-// Mỗi phiên bản máy là một bộ trọng số (tri_thuc/may_choi/vNNN.json). Giai đoạn 4 sẽ tự điều chỉnh trọng số.
+// Mỗi phiên bản máy là một bộ trọng số (tri_thuc/may_choi/vNNN.json). Giai đoạn 4 tự điều chỉnh trọng số
+// (scripts/toi_uu_may.js) và dùng các biến thể máy để kiểm chứng giả thuyết mẹo (scripts/kiem_gia_thuyet.js).
 
 import { LUAT } from './luat.config.js';
 import { apDung, oTuyetDoi, TAM, CHUONG, laNac } from './engine.js';
@@ -87,25 +88,91 @@ function soNguaChanChuong(ngua, doi, L) {
   return k;
 }
 
-/** Điểm của trạng thái sau nước đi, nhìn từ đội `doi`. */
-export function diemNuoc(ttTruoc, ttSau, doi, may = MAY_V001, L = LUAT) {
-  const w = may.trongSo;
-  let tien = 0, raQuan = 0, vaoChuong = 0;
+/**
+ * Các yếu tố chiến thuật (giai đoạn 4). Máy nào không có trọng số cho yếu tố thì yếu tố đó không được tính,
+ * nên máy v001 vẫn chơi y như trước. Mỗi yếu tố ứng với một nhóm giả thuyết mẹo (YEU_CAU.md mục 5).
+ */
+export const YEU_TO = Object.freeze({
+  co: 'Cỏ thu (hoặc mất) ngay trong nước đi: đá, Thầu, mốc, sập 1',
+  tien: 'Số bước đi được',
+  nguy: 'Mức bị đe doạ sau nước đi (trừ điểm)',
+  raQuan: 'Ra thêm một quân',
+  vaoChuong: 'Đưa ngựa vào chuồng đích',
+  chanChuong: 'Ngựa đứng trong 12 ô phía trước ô ra quân của địch còn quân trong chuồng (G1)',
+  moChuongDichChuaRa: 'Mở chuồng (đi con đang đứng ở ô ra quân, còn quân trong chuồng) khi địch chưa có quân trên sân (A1, A2)',
+  moChuongDichDaRa: 'Mở chuồng khi địch đã có quân trên sân (A1, A2)',
+  moChuongSoNho: 'Mở chuồng bằng số nhỏ, đi 2–5 ô (A3)',
+  moChuongSoVua: 'Mở chuồng bằng số vừa, đi 6–8 ô (A3)',
+  moChuongSoLon: 'Mở chuồng bằng số lớn, đi 9–12 ô (A3)',
+  diBay: 'Số ngựa có ngựa mình đi sau trong 12 ô (đi bầy) (B1)',
+  dauDan: 'Số bước con đầu đàn tiến thêm (chạy đầu đàn) (B1)',
+  nacThap: 'Vào chuồng ở nấc thấp 2 hoặc 3 (F1)',
+  choThau: 'Ván chưa có Thầu: số ngựa mình đứng trong 7 ô cuối trước tâm, sẵn sàng lên Thầu (F3)',
+  tranhSap1: 'Vào nấc 1 (sập 1), ngoài khoản mất 6 cỏ (F4)',
+});
+
+/** Giá trị các yếu tố cho một nước đi (chỉ tính những yếu tố có trong danh sách can). */
+export function dacTrung(ttTruoc, ttSau, doi, can, L = LUAT) {
+  const f = {};
   const truoc = ttTruoc.ngua[doi], sau = ttSau.ngua[doi];
+  let tien = 0, raQuan = 0, vaoChuong = 0, nacThap = 0, sap1 = 0;
+  let moChuong = 0, buocMo = 0;
+  const conChuong = truoc.includes(CHUONG);
   for (let h = 0; h < sau.length; h++) {
     if (sau[h] === truoc[h]) continue;
     if (truoc[h] === CHUONG && sau[h] >= 0) raQuan++;
     else if (sau[h] > truoc[h]) tien += sau[h] - truoc[h];
-    if (laNac(sau[h]) && !laNac(truoc[h])) vaoChuong++;
+    if (laNac(sau[h]) && !laNac(truoc[h])) {
+      vaoChuong++;
+      const k = sau[h] - TAM;
+      if (k === 2 || k === 3) nacThap++;
+      if (k === 1) sap1++;
+    }
+    if (truoc[h] === 0 && sau[h] > 0 && conChuong) {
+      moChuong++;
+      buocMo = sau[h];
+    }
   }
-  return (
-    w.co * (ttSau.co[doi] - ttTruoc.co[doi]) +
-    w.tien * tien +
-    w.raQuan * raQuan +
-    w.vaoChuong * vaoChuong -
-    w.nguy * mucNguy(ttSau.ngua, doi, L) +
-    w.chanChuong * soNguaChanChuong(ttSau.ngua, doi, L)
-  );
+  f.co = ttSau.co[doi] - ttTruoc.co[doi];
+  f.tien = tien;
+  f.raQuan = raQuan;
+  f.vaoChuong = vaoChuong;
+  if (can.nguy) f.nguy = -mucNguy(ttSau.ngua, doi, L);
+  if (can.chanChuong) f.chanChuong = soNguaChanChuong(ttSau.ngua, doi, L);
+  if (can.moChuongDichChuaRa || can.moChuongDichDaRa) {
+    let dichCoQuan = false;
+    for (let e = 0; e < L.soDoi && !dichCoQuan; e++) if (e !== doi) dichCoQuan = ttTruoc.ngua[e].some((p) => p >= 0 && p <= TAM);
+    f.moChuongDichChuaRa = dichCoQuan ? 0 : moChuong;
+    f.moChuongDichDaRa = dichCoQuan ? moChuong : 0;
+  }
+  f.moChuongSoNho = moChuong && buocMo <= 5 ? 1 : 0;
+  f.moChuongSoVua = moChuong && buocMo >= 6 && buocMo <= 8 ? 1 : 0;
+  f.moChuongSoLon = moChuong && buocMo >= 9 ? 1 : 0;
+  if (can.diBay) {
+    const tren = sau.filter((p) => p >= 0 && p <= TAM);
+    f.diBay = tren.filter((p) => tren.some((q) => q < p && p - q <= 12)).length;
+  }
+  if (can.dauDan) {
+    const dau = (a) => Math.max(-1, ...a.filter((p) => p >= 0 && p <= TAM));
+    f.dauDan = Math.max(0, dau(sau) - dau(truoc));
+  }
+  f.nacThap = nacThap;
+  if (can.choThau) f.choThau = ttSau.thau === null && !sau.some(laNac) ? sau.filter((p) => p >= TAM - 6 && p <= TAM).length : 0;
+  f.tranhSap1 = -sap1;
+  return f;
+}
+
+/** Điểm của trạng thái sau nước đi, nhìn từ đội `doi`. */
+export function diemNuoc(ttTruoc, ttSau, doi, may = MAY_V001, L = LUAT) {
+  const w = may.trongSo;
+  const f = dacTrung(ttTruoc, ttSau, doi, w, L);
+  // Cộng đúng thứ tự cũ cho các yếu tố của v001 (giữ nguyên cách chơi của v001), rồi các yếu tố mới.
+  let d = (w.co || 0) * f.co + (w.tien || 0) * f.tien + (w.raQuan || 0) * f.raQuan + (w.vaoChuong || 0) * f.vaoChuong + (w.nguy || 0) * (f.nguy ?? 0) + (w.chanChuong || 0) * (f.chanChuong ?? 0);
+  for (const k in w) {
+    if (k === 'co' || k === 'tien' || k === 'raQuan' || k === 'vaoChuong' || k === 'nguy' || k === 'chanChuong') continue;
+    if (w[k]) d += w[k] * (f[k] ?? 0);
+  }
+  return d;
 }
 
 /** Tạo hàm chọn nước (tt, g, ds) -> chỉ số, dùng được với choiVan. Hoà điểm thì lấy nước đứng trước. */

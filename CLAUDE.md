@@ -21,6 +21,7 @@
 - `scripts/phan_tich.js`: phân tích một thế cờ, đa luồng, lưu và cộng dồn vào `tri_thuc/the_co/`.
 - `web/`: giao diện (giai đoạn 3), HTML + JS thuần, không cần build, dùng thẳng các file trong `src/`. `ban_co.js` hình học bàn cờ; `dieu_khien.js` điều khiển ván (gieo, đi, hoàn tác, bản ghi, phát lại); `phan_tich_nen.js` + `worker.js` phân tích nền bằng Web Worker (bảng lợi thế hiện trước, rủi ro hiện sau); `kho.js` IndexedDB; `sw.js` chạy không cần mạng. Giao diện không được hiện sai số, tỉ lệ thắng, saiSoToiDa (KĐ2-08).
 - `scripts/may_chu_web.js`: máy chủ tĩnh để chạy giao diện trên máy tính. `scripts/tao_bieu_tuong.js`: tạo biểu tượng PNG.
+- `src/giai_dau.js` + `scripts/nhom_luong.js`: giải đấu máy nhiều luồng (bàn 4 máy, xoay chỗ ngồi, ván k dùng seed + k). `scripts/giai_dau.js`: đấu các máy theo tên. `scripts/toi_uu_may.js`: máy tự điều chỉnh trọng số (tiến hoá, đấu lại để tránh may mắn, xác nhận 100.000 ván). `scripts/kiem_gia_thuyet.js`: kiểm giả thuyết mẹo bằng biến thể máy, cập nhật `gia_thuyet.json` và viết `MEO_UU_TIEN.md`. `src/may_nguoi.js` + `scripts/may_nguoi.js`: học máy mô phỏng người từ ván trong `tri_thuc/van_nguoi_choi/`.
 - `tri_thuc/`: tri thức tích luỹ qua nhiều phiên (YEU_CAU.md mục 4).
 
 ## Mã hoá vị trí ngựa
@@ -36,6 +37,10 @@ npm run phan-tich -- --the tri_thuc/the_co/mau/thau_hay_di_con_khac.json --gieo 
 npm run phan-tich -- --the "0x-rL00V00090000000-300,300,300,300"          # chưa gieo: trung bình 36 khả năng gieo
 node --test "test_kiem_dinh/*.test.js"
 npm run web                      # rồi mở http://localhost:8080/web/
+node scripts/giai_dau.js --may v003,v002,v002,v002 --van 40000
+node scripts/toi_uu_may.js --tu v003 --vong 12 --ten v004
+node scripts/kiem_gia_thuyet.js --may v003 --van 30000 --seed <seed mới>   # cộng dồn, mỗi lần một seed khác
+node scripts/may_nguoi.js
 ```
 
 Script mô phỏng chỉ dùng checkpoint để chạy tiếp một đợt bị ngắt giữa chừng. Đợt đã chạy xong, hoặc mã trong `src/` hay script đã đổi (so bằng vân tay sha256), thì luôn chạy lại từ đầu. Thêm `--chay-lai` để luôn bỏ checkpoint.

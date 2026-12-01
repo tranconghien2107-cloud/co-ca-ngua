@@ -1,0 +1,524 @@
+{
+ "ngay": "2026-12-01T01:09:02.684Z",
+ "tu": "v001",
+ "soVong": 12,
+ "soUngVien": 4,
+ "soVan": 12000,
+ "seed": 20261201,
+ "phienBanLuat": "1.1.0",
+ "nhatKy": [
+  {
+   "vong": 1,
+   "ungVien": [
+    {
+     "doi": [
+      "moChuongDichDaRa"
+     ],
+     "chenh": 1.17,
+     "saiSo": 0.63
+    },
+    {
+     "doi": [
+      "diBay"
+     ],
+     "chenh": -0.49,
+     "saiSo": 0.63
+    },
+    {
+     "doi": [
+      "moChuongSoLon"
+     ],
+     "chenh": -0.95,
+     "saiSo": 0.63
+    },
+    {
+     "doi": [
+      "moChuongSoNho"
+     ],
+     "chenh": -1.02,
+     "saiSo": 0.64
+    }
+   ],
+   "chapNhan": false
+  },
+  {
+   "vong": 2,
+   "ungVien": [
+    {
+     "doi": [
+      "choThau",
+      "vaoChuong"
+     ],
+     "chenh": -0.61,
+     "saiSo": 0.63
+    },
+    {
+     "doi": [
+      "tranhSap1",
+      "choThau"
+     ],
+     "chenh": 1.88,
+     "saiSo": 0.66
+    },
+    {
+     "doi": [
+      "tranhSap1"
+     ],
+     "chenh": -0.16,
+     "saiSo": 0.64
+    },
+    {
+     "doi": [
+      "tien"
+     ],
+     "chenh": -0.16,
+     "saiSo": 0.64
+    }
+   ],
+   "chapNhan": true,
+   "dauLai": {
+    "chenh": 2.55,
+    "saiSo": 0.66,
+    "gop": 2.21,
+    "saiSoGop": 0.46
+   },
+   "trongSoMoi": {
+    "co": 1,
+    "tien": 0.08,
+    "nguy": 6,
+    "raQuan": 1.5,
+    "vaoChuong": 2,
+    "chanChuong": 0.5,
+    "tranhSap1": 1.6548,
+    "choThau": 1.5042
+   }
+  },
+  {
+   "vong": 3,
+   "ungVien": [
+    {
+     "doi": [
+      "chanChuong"
+     ],
+     "chenh": 1.61,
+     "saiSo": 0.67
+    },
+    {
+     "doi": [
+      "tien"
+     ],
+     "chenh": -0.32,
+     "saiSo": 0.64
+    },
+    {
+     "doi": [
+      "moChuongSoNho"
+     ],
+     "chenh": 0.57,
+     "saiSo": 0.64
+    },
+    {
+     "doi": [
+      "moChuongSoLon",
+      "co"
+     ],
+     "chenh": 0.11,
+     "saiSo": 0.65
+    }
+   ],
+   "chapNhan": true,
+   "dauLai": {
+    "chenh": 1.19,
+    "saiSo": 0.66,
+    "gop": 1.4,
+    "saiSoGop": 0.47
+   },
+   "trongSoMoi": {
+    "co": 1,
+    "tien": 0.08,
+    "nguy": 6,
+    "raQuan": 1.5,
+    "vaoChuong": 2,
+    "chanChuong": 1.8731,
+    "tranhSap1": 1.6548,
+    "choThau": 1.5042
+   }
+  },
+  {
+   "vong": 4,
+   "ungVien": [
+    {
+     "doi": [
+      "chanChuong",
+      "chanChuong"
+     ],
+     "chenh": -2.4,
+     "saiSo": 0.63
+    },
+    {
+     "doi": [
+      "moChuongDichChuaRa"
+     ],
+     "chenh": 0.33,
+     "saiSo": 0.66
+    },
+    {
+     "doi": [
+      "moChuongDichChuaRa",
+      "moChuongDichChuaRa"
+     ],
+     "chenh": 0.37,
+     "saiSo": 0.67
+    },
+    {
+     "doi": [
+      "moChuongDichDaRa"
+     ],
+     "chenh": 2.12,
+     "saiSo": 0.65
+    }
+   ],
+   "chapNhan": true,
+   "dauLai": {
+    "chenh": 2.27,
+    "saiSo": 0.66,
+    "gop": 2.19,
+    "saiSoGop": 0.46
+   },
+   "trongSoMoi": {
+    "co": 1,
+    "tien": 0.08,
+    "nguy": 6,
+    "raQuan": 1.5,
+    "vaoChuong": 2,
+    "chanChuong": 1.8731,
+    "tranhSap1": 1.6548,
+    "choThau": 1.5042,
+    "moChuongDichDaRa": -1.1439
+   }
+  },
+  {
+   "vong": 5,
+   "ungVien": [
+    {
+     "doi": [
+      "nguy"
+     ],
+     "chenh": -0.14,
+     "saiSo": 0.64
+    },
+    {
+     "doi": [
+      "nacThap"
+     ],
+     "chenh": -3,
+     "saiSo": 0.61
+    },
+    {
+     "doi": [
+      "moChuongDichDaRa",
+      "diBay"
+     ],
+     "chenh": -1.6,
+     "saiSo": 0.65
+    },
+    {
+     "doi": [
+      "tien"
+     ],
+     "chenh": 0.26,
+     "saiSo": 0.64
+    }
+   ],
+   "chapNhan": false
+  },
+  {
+   "vong": 6,
+   "ungVien": [
+    {
+     "doi": [
+      "co"
+     ],
+     "chenh": -3.15,
+     "saiSo": 0.63
+    },
+    {
+     "doi": [
+      "chanChuong"
+     ],
+     "chenh": 0.23,
+     "saiSo": 0.64
+    },
+    {
+     "doi": [
+      "moChuongDichDaRa"
+     ],
+     "chenh": -1.82,
+     "saiSo": 0.64
+    },
+    {
+     "doi": [
+      "tien"
+     ],
+     "chenh": -0.12,
+     "saiSo": 0.64
+    }
+   ],
+   "chapNhan": false
+  },
+  {
+   "vong": 7,
+   "ungVien": [
+    {
+     "doi": [
+      "moChuongSoLon"
+     ],
+     "chenh": -0.6,
+     "saiSo": 0.64
+    },
+    {
+     "doi": [
+      "nguy",
+      "dauDan"
+     ],
+     "chenh": 0.11,
+     "saiSo": 0.64
+    },
+    {
+     "doi": [
+      "choThau"
+     ],
+     "chenh": 1.01,
+     "saiSo": 0.65
+    },
+    {
+     "doi": [
+      "co"
+     ],
+     "chenh": -0.41,
+     "saiSo": 0.63
+    }
+   ],
+   "chapNhan": false
+  },
+  {
+   "vong": 8,
+   "ungVien": [
+    {
+     "doi": [
+      "diBay"
+     ],
+     "chenh": -0.02,
+     "saiSo": 0.63
+    },
+    {
+     "doi": [
+      "tien"
+     ],
+     "chenh": -0.52,
+     "saiSo": 0.63
+    },
+    {
+     "doi": [
+      "tien"
+     ],
+     "chenh": -0.46,
+     "saiSo": 0.63
+    },
+    {
+     "doi": [
+      "raQuan"
+     ],
+     "chenh": -0.11,
+     "saiSo": 0.64
+    }
+   ],
+   "chapNhan": false
+  },
+  {
+   "vong": 9,
+   "ungVien": [
+    {
+     "doi": [
+      "raQuan",
+      "dauDan"
+     ],
+     "chenh": 0.84,
+     "saiSo": 0.65
+    },
+    {
+     "doi": [
+      "moChuongSoVua"
+     ],
+     "chenh": -0.15,
+     "saiSo": 0.63
+    },
+    {
+     "doi": [
+      "tien",
+      "moChuongSoLon"
+     ],
+     "chenh": -0.8,
+     "saiSo": 0.64
+    },
+    {
+     "doi": [
+      "moChuongSoLon",
+      "moChuongDichDaRa"
+     ],
+     "chenh": -2.68,
+     "saiSo": 0.65
+    }
+   ],
+   "chapNhan": false
+  },
+  {
+   "vong": 10,
+   "ungVien": [
+    {
+     "doi": [
+      "choThau"
+     ],
+     "chenh": -2.51,
+     "saiSo": 0.61
+    },
+    {
+     "doi": [
+      "moChuongDichDaRa",
+      "moChuongDichChuaRa"
+     ],
+     "chenh": 0.11,
+     "saiSo": 0.63
+    },
+    {
+     "doi": [
+      "moChuongDichDaRa"
+     ],
+     "chenh": -0.19,
+     "saiSo": 0.63
+    },
+    {
+     "doi": [
+      "tranhSap1",
+      "tranhSap1"
+     ],
+     "chenh": -0.19,
+     "saiSo": 0.64
+    }
+   ],
+   "chapNhan": false
+  },
+  {
+   "vong": 11,
+   "ungVien": [
+    {
+     "doi": [
+      "diBay"
+     ],
+     "chenh": -0.01,
+     "saiSo": 0.62
+    },
+    {
+     "doi": [
+      "moChuongSoNho",
+      "diBay"
+     ],
+     "chenh": -2.06,
+     "saiSo": 0.65
+    },
+    {
+     "doi": [
+      "co",
+      "nacThap"
+     ],
+     "chenh": 2.53,
+     "saiSo": 0.66
+    },
+    {
+     "doi": [
+      "moChuongSoNho",
+      "nacThap"
+     ],
+     "chenh": 2.32,
+     "saiSo": 0.65
+    }
+   ],
+   "chapNhan": true,
+   "dauLai": {
+    "chenh": 2.68,
+    "saiSo": 0.65,
+    "gop": 2.6,
+    "saiSoGop": 0.46
+   },
+   "trongSoMoi": {
+    "co": 1.7154,
+    "tien": 0.08,
+    "nguy": 6,
+    "raQuan": 1.5,
+    "vaoChuong": 2,
+    "chanChuong": 1.8731,
+    "tranhSap1": 1.6548,
+    "choThau": 1.5042,
+    "moChuongDichDaRa": -1.1439,
+    "nacThap": -2.2469
+   }
+  },
+  {
+   "vong": 12,
+   "ungVien": [
+    {
+     "doi": [
+      "tien"
+     ],
+     "chenh": 0.2,
+     "saiSo": 0.64
+    },
+    {
+     "doi": [
+      "dauDan",
+      "tien"
+     ],
+     "chenh": -0.15,
+     "saiSo": 0.64
+    },
+    {
+     "doi": [
+      "moChuongSoNho"
+     ],
+     "chenh": 0.19,
+     "saiSo": 0.64
+    },
+    {
+     "doi": [
+      "choThau"
+     ],
+     "chenh": 0.79,
+     "saiSo": 0.65
+    }
+   ],
+   "chapNhan": false
+  }
+ ],
+ "trongSoCuoi": {
+  "co": 1.7154,
+  "tien": 0.08,
+  "nguy": 6,
+  "raQuan": 1.5,
+  "vaoChuong": 2,
+  "chanChuong": 1.8731,
+  "tranhSap1": 1.6548,
+  "choThau": 1.5042,
+  "moChuongDichDaRa": -1.1439,
+  "nacThap": -2.2469
+ },
+ "xacNhan": {
+  "ngay": "2026-12-01",
+  "doiThu": "v001 (3 máy)",
+  "soVan": 100000,
+  "seed": 798038978,
+  "coTrungBinh": 307.179,
+  "chenh": 7.179,
+  "saiSo": 0.231,
+  "tiLeThang": 0.2778
+ }
+}

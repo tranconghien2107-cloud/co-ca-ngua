@@ -1,0 +1,47 @@
+{
+  "ten": "v003",
+  "ngay": "2026-12-01",
+  "phienBanLuat": "1.1.0",
+  "moTa": "Máy tự điều chỉnh từ v002 (14 vòng tiến hoá, mỗi ứng viên 12000 ván).",
+  "trongSo": {
+    "co": 1.7154,
+    "tien": 0.08,
+    "nguy": 6,
+    "raQuan": -1.5074,
+    "vaoChuong": 2,
+    "chanChuong": 1.8731,
+    "tranhSap1": 1.6548,
+    "choThau": 1.5042,
+    "moChuongDichDaRa": -1.1439,
+    "nacThap": -4.866
+  },
+  "yeuTo": {
+    "co": "Cỏ thu (hoặc mất) ngay trong nước đi: đá, Thầu, mốc, sập 1",
+    "tien": "Số bước đi được",
+    "nguy": "Mức bị đe doạ sau nước đi (trừ điểm)",
+    "raQuan": "Ra thêm một quân",
+    "vaoChuong": "Đưa ngựa vào chuồng đích",
+    "chanChuong": "Ngựa đứng trong 12 ô phía trước ô ra quân của địch còn quân trong chuồng (G1)",
+    "tranhSap1": "Vào nấc 1 (sập 1), ngoài khoản mất 6 cỏ (F4)",
+    "choThau": "Ván chưa có Thầu: số ngựa mình đứng trong 7 ô cuối trước tâm, sẵn sàng lên Thầu (F3)",
+    "moChuongDichDaRa": "Mở chuồng khi địch đã có quân trên sân (A1, A2)",
+    "nacThap": "Vào chuồng ở nấc thấp 2 hoặc 3 (F1)"
+  },
+  "nguon": {
+    "tu": "v002",
+    "script": "scripts/toi_uu_may.js",
+    "seed": 20261202
+  },
+  "thanhTich": [
+    {
+      "ngay": "2026-12-01",
+      "doiThu": "v002 (3 máy)",
+      "soVan": 100000,
+      "seed": 798038979,
+      "coTrungBinh": 301.648,
+      "chenh": 1.648,
+      "saiSo": 0.207,
+      "tiLeThang": 0.2354
+    }
+  ]
+}

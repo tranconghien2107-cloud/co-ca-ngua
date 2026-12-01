@@ -98,3 +98,26 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 - KĐ3-03: trên điện thoại, nút Gieo, Gợi ý, Hoàn tác và danh sách nước ghim ở đáy màn hình.
 - KĐ3-04: "Chơi tiếp từ thế cờ này" vẽ đúng thế cờ đã sắp, ghi rõ sẽ chơi tiếp từ đó.
 - `npm test` 102/102 đạt.
+
+## 01/12/2026: Giai đoạn 4, phòng thí nghiệm chiến thuật
+
+**Máy chơi**
+- Thêm 10 yếu tố chiến thuật có trọng số vào máy (`src/may.js`, `YEU_TO`): mở chuồng (theo địch đã có quân chưa, theo số nhỏ/vừa/lớn), đi bầy, chạy đầu đàn, vào nấc thấp, chờ Thầu, tránh sập 1. Máy v001 vẫn chơi y như cũ (đã so 200 ván: giống hệt).
+- Giải đấu nhiều luồng: khoảng 2.200 ván mỗi giây trên 11 luồng.
+- Máy tự điều chỉnh (`scripts/toi_uu_may.js`, tiến hoá, ứng viên hơn rõ thì đấu lại bằng xúc xắc mới):
+  - v002 (12 vòng từ v001): đấu 1 v002 với 3 v001, 100.000 ván: **+7,18 ± 0,23 cỏ mỗi ván**.
+  - v003 (14 vòng từ v002): đấu 1 v003 với 3 v002, 100.000 ván: **+1,65 ± 0,21 cỏ mỗi ván**.
+  - Thay đổi lớn nhất: coi trọng cỏ thu ngay hơn, đứng chặn trước ô ra quân địch, giữ ngựa gần tâm chờ Thầu, tránh vào nấc 2, 3 sớm, hạn chế mở chuồng khi địch đã có quân.
+- Bộ phân tích và giao diện vẫn dùng v001; cài máy mạnh nhất là việc của giai đoạn 5.
+
+**Kiểm chứng giả thuyết** (máy v003, mỗi cách chơi 30.000 ván, seed 20261210, tổng 780.000 ván; chi tiết `tri_thuc/thi_nghiem/gia_thuyet_v003.json`, báo cáo `tri_thuc/MEO_UU_TIEN.md`)
+- Xác nhận: F3 giữ ngựa gần tâm chờ Thầu (+0,7; không chờ −1,7).
+- Bác bỏ: A1 ưu tiên mở chuồng (−1,6); A2 mở chuồng khi địch đã có quân (−1,6); A3 mở chuồng bằng số nhỏ (−0,9), vừa (−0,6), lớn (−0,5); F1 vào luôn nấc 2, 3 (−0,9).
+- Tuỳ tình huống: C2 ra nhiều quân (−1,0) hay ít quân (−0,7) đều thiệt, giữ mức như máy.
+- Chưa thấy khác biệt (dưới 0,5 cỏ): A2 khi địch chưa có quân, B1 đi bầy hay đầu đàn, C1 chạy khỏi tầm đá, F4 sập 1, G1 chặn chuồng địch.
+- Chưa kiểm bằng giải đấu (cần thế cờ cụ thể): C3, D1, E1, F2, G2.
+- Kết luận thay đổi so với trước: C1 trước đó có 1 thế cờ (ngang nhau 0,3 cỏ, máy v001), nay giải đấu v003 vẫn ngang nhau. Không có kết luận nào bị đảo.
+
+**Máy mô phỏng người**: khung học trọng số từ ván người chơi (`scripts/may_nguoi.js`), thử với "người giả" là máy v003 thì học lại trùng trên 75% lựa chọn. Chờ anh Hiền chơi khoảng 20 ván và xuất dữ liệu vào `tri_thuc/van_nguoi_choi/`.
+
+**Test**: `npm test` 108/108 đạt.
