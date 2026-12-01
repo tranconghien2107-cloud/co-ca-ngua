@@ -3,12 +3,12 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { O_DUONG, oNac, gocChuong, CO_CHUONG, toaDo, viTriTuO, O_GIUA } from '../web/ban_co.js';
 
-test('Bàn cờ: 56 ô đường vòng khác nhau, ô liền nhau thì sát nhau (kể cả ô góc), đi ngược chiều kim đồng hồ', () => {
+test('Bàn cờ: 56 ô đường vòng khác nhau, ô liền nhau thì sát cạnh nhau (rẽ vuông góc, không đi chéo), đi ngược chiều kim đồng hồ', () => {
   assert.equal(O_DUONG.length, 56);
   assert.equal(new Set(O_DUONG.map((o) => o.join(','))).size, 56);
   for (let i = 0; i < 56; i++) {
     const [a, b] = O_DUONG[i], [c, d] = O_DUONG[(i + 1) % 56];
-    assert.ok(Math.max(Math.abs(a - c), Math.abs(b - d)) === 1, `ô ${i} và ${i + 1}`);
+    assert.equal(Math.abs(a - c) + Math.abs(b - d), 1, `ô ${i} và ${i + 1}`);
   }
   // Từ nhánh trên đi sang nhánh trái rồi nhánh dưới: ngược chiều kim đồng hồ trên màn hình.
   assert.deepEqual(O_DUONG[0], [0, 6]);
@@ -30,10 +30,10 @@ test('Bàn cờ: tâm mỗi đội là ô đầu nhánh, nấc 1 sát tâm, nấ
     }
     const [gh, gc] = gocChuong(d);
     for (let h = gh; h < gh + CO_CHUONG; h++) for (let c = gc; c < gc + CO_CHUONG; c++) assert.ok(!daDung.has(`${h},${c}`), `chuồng đội ${d}`);
-    // Ô ra quân nằm gần chuồng xuất phát của đội (cách một dải ô trống).
+    // Ô ra quân nằm sát chuồng xuất phát của đội.
     const [rh, rc] = toaDo(d, 0);
     const kc = Math.max(Math.max(gh - rh, rh - (gh + CO_CHUONG - 1), 0), Math.max(gc - rc, rc - (gc + CO_CHUONG - 1), 0));
-    assert.ok(kc <= 2, `đội ${d} ô ra quân gần chuồng`);
+    assert.ok(kc <= 1, `đội ${d} ô ra quân sát chuồng`);
   }
 });
 

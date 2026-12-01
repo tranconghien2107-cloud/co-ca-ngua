@@ -1,9 +1,9 @@
 // Hình học bàn cờ: lưới 15 × 15 ô hình chữ thập, mỗi nhánh rộng 3 ô.
 //   - Đường vòng 56 ô chạy ngược chiều kim đồng hồ quanh hình chữ thập: mỗi nhánh có 6 ô cột trái, 1 ô đầu nhánh,
-//     6 ô cột phải, cộng 1 ô góc chỗ hai nhánh gặp nhau. 4 × 14 = 56 ô.
+//     6 ô cột phải, cộng 1 ô góc trong chỗ hai nhánh gặp nhau (đi tới ô thứ 6 rồi rẽ vuông góc). 4 × 14 = 56 ô.
 //   - Ô đầu nhánh là tâm của một đội (bước 55); ô kế tiếp theo chiều đi là ô ra quân của đội đó (bước 0).
 //   - Chuồng đích 6 nấc là cột giữa của nhánh, từ đầu nhánh đi vào giữa bàn (nấc 6 sát ô giữa có cúp).
-//   - Chuồng xuất phát là ô vuông 5 × 5 ở góc, ngay cạnh ô ra quân của đội (ô góc của đường vòng nằm sát nó).
+//   - Chuồng xuất phát là ô vuông 6 × 6 ở góc, ngay cạnh ô ra quân của đội.
 // Không phụ thuộc DOM, dùng chung cho vẽ và kiểm thử.
 
 import { LUAT } from '../src/luat.config.js';
@@ -24,7 +24,7 @@ function quay([h, c], k) {
 // Nhánh trên: hàng 0..5, cột 6..8. Đầu nhánh (tâm đội 0) là (0, 7); ô ra quân đội 0 là (0, 6).
 const DOAN_DOI_0 = [
   [0, 6], [1, 6], [2, 6], [3, 6], [4, 6], [5, 6], // cột trái nhánh trên, đi xuống
-  [5, 5], // ô góc
+  [6, 6], // ô góc: ô góc trong của hình chữ thập, nên đường đi rẽ vuông góc liền mạch
   [6, 5], [6, 4], [6, 3], [6, 2], [6, 1], [6, 0], // hàng trên nhánh trái, đi sang trái
   [7, 0], // đầu nhánh trái (tâm đội 1)
 ];
@@ -44,9 +44,9 @@ export function oNac(d, k) {
 /** Ô giữa bàn (cúp). */
 export const O_GIUA = [7, 7];
 
-export const CO_CHUONG = 5;
+export const CO_CHUONG = 6;
 
-/** Góc trên trái của chuồng xuất phát 5 × 5 của đội d (đội 0 ở góc trên trái). */
+/** Góc trên trái của chuồng xuất phát 6 × 6 của đội d (đội 0 ở góc trên trái). */
 export function gocChuong(d) {
   const [h, c] = quay([0, 0], d);
   const [h2, c2] = quay([CO_CHUONG - 1, CO_CHUONG - 1], d);
@@ -56,7 +56,7 @@ export function gocChuong(d) {
 /** 4 chỗ đứng trong chuồng xuất phát của đội d (hàng, cột của ô). */
 export function choTrongChuong(d) {
   const [h, c] = gocChuong(d);
-  return [[h + 1, c + 1], [h + 1, c + 3], [h + 3, c + 1], [h + 3, c + 3]];
+  return [[h + 1, c + 1], [h + 1, c + 4], [h + 4, c + 1], [h + 4, c + 4]];
 }
 
 /** Ô (hàng, cột) của vị trí p (bước của đội d). Ngựa trong chuồng dùng chỗ đứng thứ i. */
