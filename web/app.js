@@ -15,6 +15,8 @@ import { LichTuDong } from './tu_dong.js';
 
 const $ = (id) => document.getElementById(id);
 const SVG = 'http://www.w3.org/2000/svg';
+// Số ván mô phỏng mỗi nước cho Phân tích và Gợi ý (anh Hiền yêu cầu 01/12/2026: ít nhất 10.000 ván).
+const SO_VAN_PHAN_TICH = 10000;
 const MAT_XX = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const chonMay = taoChonNuoc();
 const xucXac = new XucXacThat();
@@ -500,7 +502,7 @@ function goiY() {
   const tt = saoChep(v.tt);
   const g = v.g.slice();
   const ds = v.ds;
-  chayPhanTich(tt, g, 600, (gt) => {
+  chayPhanTich(tt, g, SO_VAN_PHAN_TICH, (gt) => {
     // Tô sáng nước tốt nhất: tìm theo mô tả (ds của ván và của phân tích là cùng một danh sách).
     const i = ds.findIndex((n) => moTaNuoc(n) === gt.bangNuoc[0].moTa);
     if (i >= 0 && ung.van === v && v.ds === ds) {
@@ -859,7 +861,7 @@ function ganSuKien() {
   $('nutPhanTich').addEventListener('click', () => {
     const tt = { ...saoChep(ung.sap), thang: null };
     const g = cuGieoSap();
-    const soVan = Math.max(100, Math.min(20000, +$('soVanPhanTich').value || 1000));
+    const soVan = Math.max(1000, Math.min(50000, +$('soVanPhanTich').value || SO_VAN_PHAN_TICH));
     if (g) {
       veBan(tt);
       $('khungPhanTich').scrollIntoView({ behavior: 'smooth', block: 'start' });
