@@ -22,7 +22,8 @@ const SO_VAN_LAN_DAU = 100000;
 const SO_VAN_LAN_SAU = 50000;
 const SO_VAN_TOI_THIEU = 10000;
 const SO_VAN_GOI_Y = 30000;
-const chonMay = taoChonNuoc();
+// Máy đối thủ trong ván: dùng máy mạnh nhất đã rèn luyện (tri_thuc/may_choi/v003.json), tải xong thì thay v001.
+let chonMay = taoChonNuoc();
 const xucXac = new XucXacThat();
 
 const ung = {
@@ -41,6 +42,82 @@ const ung = {
 
 // ------------------------------------------------------------------ khởi động
 
+/** Tải máy mạnh nhất cho đối thủ trong ván. Không tải được (mất mạng lần đầu) thì vẫn dùng v001. */
+async function taiMayManh() {
+  try {
+    const j = await fetch('../tri_thuc/may_choi/v003.json').then((r) => r.json());
+    chonMay = taoChonNuoc({ ten: j.ten, trongSo: j.trongSo });
+    lich.chonMay = chonMay;
+    ung.tenMay = j.ten;
+  } catch {
+    ung.tenMay = 'v001';
+  }
+}
+
+/**
+ * Thống kê người chơi trên máy này: cộng dồn cỏ thắng thua của các vị trí "Người" qua các ván đã chơi xong
+ * (không tính ván tự chơi tập vì có hoàn tác). So với máy: tổng cỏ của các vị trí "Máy" trong cùng các ván.
+ */
+async function veThongKe() {
+  const o = $('thongKe');
+  if (!o) return;
+  if (!ung.kho) { o.textContent = ''; return; }
+  const ds = (await ung.kho.dsVan()).filter((x) => x.ketQua && !x.tap && x.vaiTro.includes('nguoi') && x.vaiTro.includes('may'));
+  if (!ds.length) { o.textContent = 'Chưa có ván nào chơi xong với máy (không tính ván tự chơi tập).'; return; }
+  let coNguoi = 0, coMay = 0, soNguoi = 0, soMay = 0, thangNguoi = 0;
+  for (const x of ds) {
+    x.vaiTro.forEach((v, d) => {
+      const chenh = x.ketQua.co[d] - 300;
+      if (v === 'nguoi') { coNguoi += chenh; soNguoi++; if (x.ketQua.thang === d) thangNguoi++; }
+      else { coMay += chenh; soMay++; }
+    });
+  }
+  const dau = (x) => (x > 0 ? '+' : x < 0 ? '−' : '') + Math.abs(Math.round(x * 10) / 10).toLocaleString('vi-VN');
+  const tbN = coNguoi / soNguoi, tbM = coMay / soMay;
+  o.innerHTML = `<b>Thành tích của anh</b> (${ds.length} ván với máy): tổng <b>${dau(coNguoi)} cỏ</b>, trung bình ${dau(tbN)} cỏ mỗi ván, thắng ${thangNguoi} ván. Máy trung bình ${dau(tbM)} cỏ mỗi ván. ${tbN > tbM ? 'Anh đang hơn máy.' : tbN < tbM ? 'Máy đang hơn anh.' : 'Đang ngang máy.'}`;
+}
+
+/** Pháo hoa nhẹ nhàng mừng đội thắng (khoảng 3 giây). */
+function phaoHoa(mau) {
+  const c = document.createElement('canvas');
+  c.className = 'phao-hoa';
+  const khung = $('khungBan');
+  khung.append(c);
+  const r = khung.getBoundingClientRect();
+  c.width = r.width * devicePixelRatio;
+  c.height = r.height * devicePixelRatio;
+  const ctx = c.getContext('2d');
+  const mauDs = [mau, '#f5b301', '#ffffff', mau, '#ff7043'];
+  const hat = [];
+  for (let k = 0; k < 5; k++) {
+    const x = c.width * (0.2 + 0.6 * Math.random()), y = c.height * (0.2 + 0.4 * Math.random());
+    const tre = k * 350;
+    for (let i = 0; i < 40; i++) {
+      const goc = (i / 40) * Math.PI * 2, v = (1.5 + Math.random() * 2.5) * devicePixelRatio;
+      hat.push({ x, y, vx: Math.cos(goc) * v, vy: Math.sin(goc) * v, tre, mau: mauDs[(k + i) % mauDs.length] });
+    }
+  }
+  const bd = performance.now();
+  const ve = (t) => {
+    const tg = t - bd;
+    ctx.clearRect(0, 0, c.width, c.height);
+    for (const h of hat) {
+      const s = (tg - h.tre) / 16;
+      if (s < 0) continue;
+      const song = 1 - s / 90;
+      if (song <= 0) continue;
+      ctx.globalAlpha = song;
+      ctx.fillStyle = h.mau;
+      ctx.beginPath();
+      ctx.arc(h.x + h.vx * s, h.y + h.vy * s + 0.02 * s * s * devicePixelRatio, 2.4 * devicePixelRatio, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    if (tg < 3600) requestAnimationFrame(ve);
+    else c.remove();
+  };
+  requestAnimationFrame(ve);
+}
+
 async function khoiDong() {
   try {
     ung.kho = await taoKho();
@@ -55,6 +132,8 @@ async function khoiDong() {
   datTocDoChu();
   capNhatTatCa();
   hienCo(ung.coHien, false);
+  taiMayManh();
+  veThongKe();
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 }
 
@@ -66,7 +145,7 @@ function dungChonVaiTro() {
     l.style.setProperty('--mau', MAU_DOI[d]);
     l.style.setProperty('--mau-nhat', MAU_NHAT[d]);
     l.innerHTML = `<b>${TEN_DOI[d]}</b> <select data-doi="${d}"><option value="nguoi">Người</option><option value="may">Máy</option></select>`;
-    l.querySelector('select').value = d === 0 ? 'nguoi' : 'may';
+    l.querySelector('select').value = d === 2 ? 'nguoi' : 'may'; // mặc định anh Hiền cầm quân Vàng (phía người ngồi), 3 máy
     k.append(l);
   }
 }
@@ -233,6 +312,7 @@ function capNhatChoi() {
       : 'Chọn Người hoặc Máy cho từng đội rồi bắt đầu ván mới.');
     veNhatKy([]);
     $('dsNuoc').innerHTML = '';
+    veThongKe();
     return;
   }
   const tt = v.tt;
@@ -251,7 +331,7 @@ function capNhatChoi() {
     if (nguoiDi && ung.goiY !== null && v.ds[ung.goiY]) nguaCuaNuoc(v.ds[ung.goiY], doi).forEach(([d, h]) => totNhat.add(`${d},${h}`));
   }
   hienXucXac(v.g, doi, nhapNhay.size > 0);
-  veBan(tt, { chonDuoc, totNhat, nhapNhay, muiTen });
+  veBan(tt, { chonDuoc, totNhat, nhapNhay, muiTen, mauMuiTen: MAU_DOI[doi] });
   veBangCo(tt, v.ketThuc ? null : doi, v.vaiTro);
   veNhatKy(v.nhatKy);
   $('nutGieo').disabled = !nguoiDi || !!v.g;
@@ -271,7 +351,13 @@ function capNhatChoi() {
       k.append(b);
     });
   }
-  if (v.ketThuc) thongBao(`${TEN_DOI[tt.thang]} thắng ván! Cỏ cuối ván: ${tt.co.map((c, d) => `${TEN_DOI[d]} ${c}`).join(', ')}.`);
+  if (v.ketThuc) {
+    thongBao(`${TEN_DOI[tt.thang]} thắng ván! Cỏ cuối ván: ${tt.co.map((c, d) => `${TEN_DOI[d]} ${c}`).join(', ')}.`);
+    if (ung.daBanPhaoHoa !== v) {
+      ung.daBanPhaoHoa = v;
+      phaoHoa(MAU_DOI[tt.thang]);
+    }
+  }
   else if (v.laMay()) thongBao(`Máy (${TEN_DOI[doi]}) đang đi…`);
   else if (!v.g) thongBao(`Đến lượt ${TEN_DOI[doi]}: bấm Gieo.`);
   else if (v.ds.length === 1 && v.ds[0].loai === 'boLuot') thongBao(`${TEN_DOI[doi]} gieo ${v.g[0]}-${v.g[1]}: không có nước đi.`);
@@ -284,7 +370,7 @@ function toSangNuoc(n, doi) {
   if (!v) return;
   const ngua = nguaCuaNuoc(n, doi);
   const chonDuoc = new Set(ngua.map(([d, h]) => `${d},${h}`));
-  veBan(v.tt, { chonDuoc, muiTen: muiTenCuaNuoc(v.tt, [n]) });
+  veBan(v.tt, { chonDuoc, muiTen: muiTenCuaNuoc(v.tt, [n]), mauMuiTen: MAU_DOI[doi] });
 }
 
 // ------------------------------------------------------------------ luồng chơi
@@ -357,6 +443,7 @@ async function luuVan() {
   if (!ung.kho || !ung.van) return;
   const ghi = ung.van.banGhi();
   await ung.kho.luuVan({ id: ung.idVan, ngay: new Date().toISOString(), ...ghi }).catch(() => {});
+  if (ghi.ketQua) veThongKe();
 }
 
 // ------------------------------------------------------------------ phân tích (dùng chung cho Gợi ý và Sắp thế cờ)

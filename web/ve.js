@@ -124,6 +124,9 @@ export function veBan(svg, tt, tuyChon = {}) {
     const lopMt = tao('g', { class: 'mui-ten' }, svg);
     for (const ds of tuyChon.muiTen) {
       if (ds.length < 2) continue;
+      // Ô mũi tên chỉ tới nháy màu quân cờ khoảng 0,5 giây.
+      const [dh, dc] = ds.at(-1);
+      tao('circle', { class: 'nhay-dich', cx: dc + 0.5, cy: dh + 0.5, r: 0.43, fill: tuyChon.mauMuiTen || '#1f2a37' }, lopMt);
       tao('polyline', { points: ds.map(([h, c]) => `${c + 0.5},${h + 0.5}`).join(' '), fill: 'none', stroke: '#111', 'stroke-width': 0.045, 'stroke-linejoin': 'round', 'marker-end': 'url(#dauMuiTen)' }, lopMt);
     }
   }

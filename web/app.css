@@ -43,8 +43,9 @@ textarea { width: 100%; }
 #bangCo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
 .the-doi { position: relative; border-radius: 10px; padding: 6px 8px; background: var(--mau-nhat); border: 2px solid transparent; }
 .the-doi.dang-di { border-color: var(--mau); box-shadow: 0 0 0 2px var(--mau) inset; }
-.the-doi .ten { font-weight: 700; color: var(--mau); font-size: .78rem; white-space: nowrap; overflow: hidden; }
-.the-doi .vai { font-size: .7rem; font-weight: 500; color: var(--chu-nhat); }
+.the-doi { padding: 6px 5px; }
+.the-doi .ten { font-weight: 700; color: var(--mau); font-size: .68rem; white-space: nowrap; overflow: hidden; letter-spacing: -.01em; }
+.the-doi .vai { font-size: .62rem; font-weight: 500; color: var(--chu-nhat); }
 .the-doi .co { font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 2px; }
 .the-doi .bui-co { width: 1.05em; height: 1.05em; flex: none; }
 .the-doi .co.nhap-nhay { animation: nhapNhay .45s ease-in-out 3; }
@@ -66,8 +67,8 @@ textarea { width: 100%; }
 #thongBao { min-height: 1.4em; margin: 8px 2px 0; font-weight: 600; }
 
 /* Danh sách nước và phân tích */
-#dsNuoc { display: grid; gap: 6px; }
-#dsNuoc button { text-align: left; }
+#dsNuoc { display: grid; gap: 3px; }
+#dsNuoc button { text-align: left; font-size: .72rem; min-height: 0; padding: 4px 8px; line-height: 1.25; }
 #dsNuoc button.tot-nhat { border-color: var(--vang-sang); box-shadow: 0 0 0 2px var(--vang-sang); }
 #ptBang { width: 100%; border-collapse: collapse; font-size: .95rem; }
 #ptBang td, #ptBang th { padding: 6px 4px; border-bottom: 1px solid #eee; text-align: left; vertical-align: top; }
@@ -88,7 +89,7 @@ dialog { border: 1px solid var(--vien); border-radius: 12px; max-width: 520px; w
 @media (max-width: 899px) {
   #thanhDay { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; background: rgba(255, 255, 255, .97); border-top: 1px solid var(--vien); box-shadow: 0 -4px 14px rgba(0, 0, 0, .08); padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); max-height: 42vh; overflow: auto; }
   #thanhDay .hang-nut button { flex: 1; min-height: 48px; font-size: 1.05rem; }
-  #dsNuoc button { min-height: 44px; }
+  #dsNuoc button { min-height: 30px; }
 }
 
 /* Xúc xắc vẽ trong SVG (chuồng của đội đang gieo); lớp cũ không dùng nữa. */
@@ -101,3 +102,11 @@ dialog { border: 1px solid var(--vien); border-radius: 12px; max-width: 520px; w
 /* Ngựa bị đá: đỏ rực, rung rồi bay về chuồng. */
 .ngua.bi-da .hinh { animation: biDa .12s ease-in-out 6 alternate; filter: drop-shadow(0 0 .12px #ff1744) saturate(2); }
 @keyframes biDa { to { opacity: .35; } }
+
+/* Ô đích của mũi tên nháy màu quân cờ rồi mờ đi (khoảng 0,5 giây). */
+.nhay-dich { opacity: 0; animation: nhayDich .6s ease-out 1; }
+@keyframes nhayDich { 0% { opacity: .85; } 80% { opacity: .85; } 100% { opacity: 0; } }
+/* Pháo hoa mừng thắng ván. */
+.phao-hoa { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#thongKe { margin: 0; }
+.mui-ten { pointer-events: none; }
