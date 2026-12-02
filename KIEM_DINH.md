@@ -8,6 +8,33 @@ node --test "test_kiem_dinh/*.test.js"
 
 ---
 
+## Giai đoạn 4, kiểm lại lần 2, kèm bản sửa giao diện (commit b26f0e9, ngày 02/12/2026)
+
+### Kết luận: **ĐẠT**. Được sang giai đoạn 5.
+
+| Mục | Trạng thái | Đã kiểm |
+|---|---|---|
+| KĐ4-01 Báo cáo Mẹo ưu tiên | **Đã sửa, đạt** | Mỗi mẹo có dòng **"Trả lời:"** nói thẳng vào câu hỏi. Ví dụ F3 ghi "Nên giữ ngựa gần tâm chờ Thầu, chưa vào nấc 4, 5", và `gia_thuyet.json` ghi F3 là `bac_bo`, tức là bác bỏ việc bỏ Thầu, đúng nghĩa. A3 trả lời đúng dạng câu hỏi chọn một: "không nên chủ động mở chuồng với cú gieo nào…, nếu phải chọn thì số lớn ít thiệt nhất". Độ tin cậy tính từ chính biến thể làm nên kết luận, F3 giờ là "khá chắc" |
+| Số sai số ± trong Mẹo ưu tiên | **Đạt** | Anh Hiền chốt giữ số ±. Commit b26f0e9 đã thêm lại "sai số khoảng ±0,4 cỏ" ở cả 10 mẹo. Mục 3.C.1 (không hiện sai số) vẫn chỉ áp dụng cho phần phân tích nước đi: đã xem lại, phần đó không hiện sai số hay tỉ lệ thắng |
+| KĐ4-02 Đo lại bằng xúc xắc mới | Đã sửa | Báo cáo có thêm cột "đo lại bằng xúc xắc mới" cho biến thể làm nên kết luận. F3 đo lại được +0,5, khớp với lần đo độc lập của kiểm định (+0,56 ± 0,20) |
+| KĐ4-04 Tab Mẹo hiện thô Markdown | Đã sửa | Tab giờ hiện chữ có định dạng: tiêu đề, chữ đậm |
+| Test | Đạt | `npm test` 109/109, test kiểm định 36/36. `src/engine.js` không đổi |
+
+**Bản sửa giao diện theo ý anh Hiền (commit 9f34501, 36bfa4c, ae9e724):**
+- **Bàn cờ.** Đường đi rẽ vuông góc qua ô góc trong (6, 6), chuồng xuất phát 6 × 6. Test bàn cờ (56 ô khác nhau, ô liền nhau sát cạnh, đúng chiều) vẫn đạt. Đã đối chiếu tay trên trình duyệt: ngựa Đỏ ô 22 nằm đúng cột trái nhánh dưới, Xanh ô 4 nằm đúng hàng dưới nhánh trái.
+- **Ngựa đánh số lại theo độ xa sau mỗi nước.** Bản ghi có `sapXep: true` nên phát lại đúng, có test riêng cho trường hợp bị đá. Engine không theo dõi danh tính từng con ngựa, nên đổi thứ tự không làm sai luật.
+- **Hiệu ứng ngựa đi từng ô.** Lịch tự động chờ hiệu ứng chạy xong rồi mới áp dụng nước. Hiệu ứng đang chạy mà người chơi đổi tab, hoàn tác hay bắt đầu ván mới thì nước đó bị bỏ, không áp dụng chồng.
+- **Lỗi cũ KĐ3-01 không quay lại.** Chơi 40 giây trên trình duyệt (Đỏ là người, 3 máy): 2 lần Đỏ có nhiều nước đều phải chờ người chọn, không lần nào bị chọn hộ, không có lỗi JavaScript.
+- **Phân tích 100.000 ván mỗi nước (anh Hiền chọn).** Trên máy tính 12 luồng chạy khoảng 1.900 ván mỗi giây cho mỗi nước. Thế cờ 2 nước mất chừng 1 phút 45 giây, bảng lợi thế cập nhật dần trong lúc chạy và có nút Dừng. Xem KĐ4-06.
+
+### Nên làm (không chặn)
+
+- **KĐ4-06. Phân tích 100.000 ván trên iPhone sẽ khá lâu.** Thế cờ có 4–5 nước có thể mất 10–30 phút, vì máy ít luồng và chạy chậm hơn máy tính. Bảng đã hiện dần nên vẫn dùng được. Nên ghi rõ thời gian còn lại, hoặc dừng sớm khi các nước đã chênh nhau rõ (như cách làm ở commit eb27897).
+- **KĐ4-07. Một vài câu trả lời trong Mẹo ưu tiên còn hơi khó đọc.** Ví dụ A2: "không nên mở chuồng khi địch đã có quân hơn mức máy mạnh nhất đang chơi". Nên viết lại thành "khi địch đã có quân, không nên mở chuồng nhiều hơn mức máy đang chơi".
+- **KĐ4-03** (giữ nguyên): biến thể "giữ ngựa chờ Thầu nhiều hơn" mạnh hơn v003. Nên đưa vào vòng rèn luyện máy tiếp theo ở giai đoạn 5.
+
+---
+
 ## Giai đoạn 4: Phòng thí nghiệm chiến thuật (kiểm trên commit 2acffba, ngày 01/12/2026)
 
 ### Kết luận: **CẦN SỬA** (1 việc nhỏ, ở báo cáo "Mẹo ưu tiên")
