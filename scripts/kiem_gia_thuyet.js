@@ -245,7 +245,7 @@ for (const g of gt.giaThuyet) {
 const mot = (g) => '    { ' + JSON.stringify(g, null, 0).slice(1, -1).replace(/","/g, '", "').replace(/":/g, '": ') + ' }';
 fs.writeFileSync(fileGT, ['{', '  "ghiChu": ' + JSON.stringify(gt.ghiChu) + ',', '  "giaThuyet": [', gt.giaThuyet.map(mot).join(',\n'), '  ]', '}'].join('\n') + '\n');
 
-// Báo cáo cho mục "Mẹo ưu tiên" trong game. Không ghi sai số bằng số (YEU_CAU 3.C.1), chỉ ghi độ tin cậy bằng lời.
+// Báo cáo cho mục "Mẹo ưu tiên" trong game. Giữ con số sai số ± như cách ghi cũ (anh Hiền chốt 02/12/2026).
 const dong = [];
 dong.push('# Mẹo ưu tiên', '');
 dong.push(`Cập nhật ${ngay}. Luật ${LUAT.phienBan}. Máy dùng để kiểm: **${tenMay}** (máy mạnh nhất hiện tại). Tổng cộng ${tongVan.toLocaleString('vi-VN')} ván.`, '');
@@ -259,7 +259,7 @@ for (const ds of xepHang) {
   const g = gt.giaThuyet.find((y) => y.ma === ds[0].t.ma);
   dong.push(`### ${g.ma}. ${g.noiDung}`, '');
   dong.push(`**Trả lời:** ${g.traLoi}`, '');
-  for (const x of ds) dong.push(`- ${x.t.phan ? `*${hoaDau(x.t.phan)}:* ` : ''}${traLoi(x)} (${soLieuCau(x)}.) Độ tin cậy: ${doTinCay(x)}; ${x.n.soVan.toLocaleString('vi-VN')} ván mỗi cách chơi.${x.t.ghiChu ? ' Lưu ý: ' + x.t.ghiChu : ''}`);
+  for (const x of ds) dong.push(`- ${x.t.phan ? `*${hoaDau(x.t.phan)}:* ` : ''}${traLoi(x)} (${soLieuCau(x)}.) Độ tin cậy: ${doTinCay(x)}; ${x.n.soVan.toLocaleString('vi-VN')} ván mỗi cách chơi, sai số khoảng ±${so(Math.max(x.n.saiSo, x.it.saiSo))} cỏ.${x.t.ghiChu ? ' Lưu ý: ' + x.t.ghiChu : ''}`);
   dong.push('');
 }
 const chuaKiem = gt.giaThuyet.filter((g) => !nhomTheoMa[g.ma]);
