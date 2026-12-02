@@ -200,3 +200,22 @@ export async function phanTichNen(tt, g, { nhom, kho = null, soVanThem = 1000, k
   khiCoRuiRo(cuoi.gt, true);
   return cuoi;
 }
+
+/**
+ * Máy mạnh suy nghĩ kỹ (anh Hiền yêu cầu 02/12/2026): chơi thử mỗi nước K ván tới hết bằng máy nền, chọn nước có
+ * cỏ cuối ván trung bình cao nhất. Mọi nước dùng chung dãy xúc xắc (số ngẫu nhiên chung). Chạy trên các worker.
+ */
+let demSuyNghi = 0;
+export async function suyNghiNuoc(nhom, tt, g, ds, mayNen, K = 80) {
+  const seed = (Date.now() ^ (++demSuyNghi * 2654435761)) >>> 0;
+  const phan = Math.max(1, Math.ceil(K / 20));
+  const viec = [];
+  ds.forEach((nuoc, i) => {
+    for (let p = 0; p < phan; p++) viec.push({ loai: 'suyNghi', i, tt, g, nuoc, may: mayNen, seed, tu: Math.floor((p * K) / phan), den: Math.floor(((p + 1) * K) / phan) });
+  });
+  const tong = ds.map(() => 0);
+  await nhom.chay(viec, (v, r) => { tong[v.i] += r.tong; });
+  let tot = 0;
+  tong.forEach((x, i) => { if (x > tong[tot]) tot = i; });
+  return tot;
+}

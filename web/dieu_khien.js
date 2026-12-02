@@ -78,7 +78,7 @@ export class VanChoi {
     return this.tt.thang !== null;
   }
   laMay(d = this.tt.luot) {
-    return this.vaiTro[d] === 'may';
+    return this.vaiTro[d] !== 'nguoi'; // 'may' (máy nhanh) hoặc 'may_manh' (máy suy nghĩ kỹ)
   }
 
   /** Gieo xúc xắc (hoặc dùng cú gieo cho trước khi bắt đầu từ thế cờ sắp sẵn). Trả về danh sách nước hợp lệ. */

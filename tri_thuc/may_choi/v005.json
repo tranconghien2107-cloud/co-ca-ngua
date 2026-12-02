@@ -1,0 +1,38 @@
+{
+  "ten": "v005",
+  "ngay": "2026-12-02",
+  "phienBanLuat": "1.1.0",
+  "moTa": "v004 cộng hai chiến thuật anh Hiền gửi đã được kiểm chứng: ưu tiên nhích ngựa trong chuồng khi có đôi (H2), ra thêm quân (C2).",
+  "trongSo": {
+    "co": 1.7154,
+    "tien": -0.0085,
+    "nguy": 6,
+    "raQuan": 0.0334,
+    "vaoChuong": 2,
+    "chanChuong": 1.8731,
+    "tranhSap1": 1.6548,
+    "choThau": 1.5042,
+    "moChuongDichDaRa": -1.1439,
+    "nacThap": -4.866
+  },
+  "moRong": {
+    "nhichChuong": 5
+  },
+  "nguon": {
+    "tu": "v004",
+    "script": "ghép tay từ kết quả kiem_gia_thuyet.js (H2, C2)",
+    "seedChon": 880000001
+  },
+  "thanhTich": [
+    {
+      "ngay": "2026-12-02",
+      "doiThu": "v004 (3 máy)",
+      "soVan": 100000,
+      "seed": 890000001,
+      "coTrungBinh": 302.733,
+      "chenh": 2.733,
+      "saiSo": 0.202,
+      "tiLeThang": 0.2864
+    }
+  ]
+}

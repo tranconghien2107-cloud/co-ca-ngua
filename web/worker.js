@@ -4,7 +4,11 @@
 import { nuocHopLe } from '../src/engine.js';
 import { moPhongNuoc } from '../src/phan_tich.js';
 import { ruiRoMotLuot } from '../src/rui_ro.js';
-import { MAY_V001 } from '../src/may.js';
+import { MAY_V001, taoChonNuoc } from '../src/may.js';
+import { taoChonNuocMoRong } from '../src/may_mo_rong.js';
+import { choiTiep } from '../src/phan_tich.js';
+import { apDung, saoChep } from '../src/engine.js';
+import { XucXacSeed } from '../src/rng.js';
 
 self.onmessage = (ev) => {
   const m = ev.data;
@@ -13,6 +17,13 @@ self.onmessage = (ev) => {
       const ds = nuocHopLe(m.tt, m.g);
       const sl = moPhongNuoc(m.tt, m.g, ds, { seed: m.seed, tu: m.tu, den: m.den, may: MAY_V001 });
       self.postMessage({ maViec: m.maViec, sl });
+    } else if (m.loai === 'suyNghi') {
+      // Máy mạnh: chơi thử nước m.i từ lần j = tu..den-1, máy nền chơi tiếp; trả tổng cỏ cuối ván của đội đang đi.
+      const chon = m.may.moRong ? taoChonNuocMoRong(m.may) : taoChonNuoc(m.may);
+      const sau = apDung(m.tt, m.g, m.nuoc).tt;
+      let tong = 0;
+      for (let j = m.tu; j < m.den; j++) tong += choiTiep(saoChep(sau), m.tt.luot, new XucXacSeed((m.seed + j * 7919) >>> 0), chon).tt.co[m.tt.luot];
+      self.postMessage({ maViec: m.maViec, tong });
     } else if (m.loai === 'ruiRo') {
       self.postMessage({ maViec: m.maViec, ruiRo: ruiRoMotLuot(m.phanPhoi, m.doiMinh, m.luot, { may: MAY_V001 }, m.phanSo) });
     }

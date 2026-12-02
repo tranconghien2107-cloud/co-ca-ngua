@@ -202,3 +202,26 @@ test('Anh Hiền chốt 01/12: ngựa đánh số theo độ xa (ngựa 1 xa nh�
   assert.ok(soLanBiDa > 0);
   assert.deepEqual(phatLaiBanGhi(JSON.parse(JSON.stringify(van.banGhi()))).cuoi, van.tt);
 });
+
+test('Máy mạnh (02/12): máy chọn nước trả Promise vẫn đi đúng lượt; người không bị đi hộ; vai trò may_manh là máy', async () => {
+  const van = new VanChoi({ vaiTro: ['may_manh', 'may', 'nguoi', 'may_manh'], xucXac: new XucXacSeed(21) });
+  assert.equal(van.laMay(0), true);
+  assert.equal(van.laMay(2), false);
+  const dh = dongHoGia();
+  const chonNhanh = taoChonNuoc();
+  const lich = new LichTuDong({
+    chonMay: (tt, g, ds, vai) => (vai === 'may_manh' ? Promise.resolve(chonNhanh(tt, g, ds)) : chonNhanh(tt, g, ds)),
+    caiDat: () => ({ tocDo: 700, tuGieo: false, tuDiMotNuoc: false, dangChoi: true }),
+    hen: dh.hen,
+    huy: dh.huy,
+  });
+  lich.datVan(van);
+  lich.tiep();
+  for (let k = 0; k < 400 && !(van.tt.luot === 2 && !van.g); k++) {
+    dh.toi(5000);
+    await new Promise((r) => setImmediate(r));
+  }
+  assert.equal(van.tt.luot, 2, 'dừng ở lượt người (Vàng)');
+  assert.ok(van.ghi.buoc.length > 0);
+  assert.ok(van.ghi.buoc.every(([doi]) => doi !== 2));
+});

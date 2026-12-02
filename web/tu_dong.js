@@ -11,7 +11,7 @@
 export class LichTuDong {
   /**
    * @param {object} o
-   * @param {(tt, g, ds) => number} o.chonMay     máy chọn nước
+   * @param {(tt, g, ds, vaiTro) => number|Promise<number>} o.chonMay  máy chọn nước (máy mạnh trả Promise)
    * @param {() => object} o.caiDat               { tocDo (ms), tuGieo, tuDiMotNuoc, dangChoi }
    * @param {(ketQua) => void} o.sauKhiDoi        gọi sau mỗi lần gieo hoặc đi (để vẽ lại, lưu ván)
    * @param {Function} [o.hen] setTimeout          (thay được bằng đồng hồ giả khi kiểm thử)
@@ -117,11 +117,24 @@ export class LichTuDong {
           this.gieoChoTruoc = null;
           this.sauKhiDoi({ loai: 'gieo' });
         }
-        const i = van.ds.length === 1 ? 0 : this.chonMay(van.tt, van.g, van.ds);
-        this._dat((van2) => {
+        const cho = this.choSauGieo ? this.choSauGieo(van) : Math.max(150, cd.tocDo * 0.6);
+        const datDi = (i) => this._dat((van2) => {
           if (!van2.laMay() || !van2.ds) return;
           this.di(i);
-        }, this.choSauGieo ? this.choSauGieo(van) : Math.max(150, cd.tocDo * 0.6));
+        }, cho);
+        if (van.ds.length === 1) return datDi(0);
+        const kq = this.chonMay(van.tt, van.g, van.ds, van.vaiTro[van.tt.luot]);
+        if (typeof kq === 'number') return datDi(kq);
+        // Máy mạnh suy nghĩ trong nền: chỉ đi nếu trong lúc nghĩ không có gì thay đổi.
+        const so = this.soLuot, ds = van.ds;
+        const bd = Date.now();
+        Promise.resolve(kq).then((i) => {
+          if (so !== this.soLuot || van !== this.van || van.ds !== ds) return;
+          this._dat((van2) => {
+            if (!van2.laMay() || van2.ds !== ds) return;
+            this.di(i);
+          }, Math.max(0, cho - (Date.now() - bd)));
+        });
       }, cd.tocDo);
       return;
     }

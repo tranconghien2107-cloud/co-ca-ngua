@@ -9,7 +9,8 @@ import { maTheCo, docMaTheCo } from '../src/the_co.js';
 import { CAC_CU_GIEO } from '../src/phan_tich.js';
 import { toaDo, viTriTuO, MAU_DOI, MAU_NHAT, KICH_THUOC } from './ban_co.js';
 import { VanChoi, nguaCuaNuoc, dichCuaNgua, phatLaiBanGhi } from './dieu_khien.js';
-import { NhomWorker, phanTichNen, bangChoNguoiXem } from './phan_tich_nen.js';
+import { NhomWorker, phanTichNen, bangChoNguoiXem, suyNghiNuoc } from './phan_tich_nen.js';
+import { taoChonNuocMoRong } from '../src/may_mo_rong.js';
 import { taoKho } from './kho.js';
 import { LichTuDong } from './tu_dong.js';
 import { veBan as veBanSvg, muiTenCuaNuoc, nuocAnCo, hoatHinhNuoc } from './ve.js';
@@ -22,8 +23,15 @@ const SO_VAN_LAN_DAU = 100000;
 const SO_VAN_LAN_SAU = 50000;
 const SO_VAN_TOI_THIEU = 10000;
 const SO_VAN_GOI_Y = 30000;
-// Máy đối thủ trong ván: dùng máy mạnh nhất đã rèn luyện (tên ghi ở tri_thuc/phien_ban.json), tải xong thì thay v001.
-let chonMay = taoChonNuoc();
+// Máy đối thủ trong ván: máy mạnh nhất đã rèn luyện (tên ghi ở tri_thuc/phien_ban.json), tải xong thì thay v001.
+// "Máy nhanh" chấm điểm từng nước ngay; "Máy mạnh" chơi thử mỗi nước SO_VAN_SUY_NGHI ván rồi mới chọn (chậm hơn).
+const SO_VAN_SUY_NGHI = 80;
+let mayNen = null;
+let chonNhanh = taoChonNuoc();
+function chonMay(tt, g, ds, vaiTro) {
+  if (vaiTro === 'may_manh' && mayNen) return suyNghiNuoc(ung.nhomMay, tt, g, ds, mayNen, SO_VAN_SUY_NGHI);
+  return chonNhanh(tt, g, ds);
+}
 const xucXac = new XucXacThat();
 
 const ung = {
@@ -47,8 +55,8 @@ async function taiMayManh() {
   try {
     const pb = await fetch('../tri_thuc/phien_ban.json').then((r) => r.json());
     const j = await fetch(`../tri_thuc/may_choi/${pb.mayManhNhat}.json`).then((r) => r.json());
-    chonMay = taoChonNuoc({ ten: j.ten, trongSo: j.trongSo });
-    lich.chonMay = chonMay;
+    mayNen = { ten: j.ten, trongSo: j.trongSo, ...(j.moRong ? { moRong: j.moRong } : {}) };
+    chonNhanh = j.moRong ? taoChonNuocMoRong(mayNen) : taoChonNuoc(mayNen);
     ung.tenMay = j.ten;
   } catch {
     ung.tenMay = 'v001';
@@ -63,7 +71,7 @@ async function veThongKe() {
   const o = $('thongKe');
   if (!o) return;
   if (!ung.kho) { o.textContent = ''; return; }
-  const ds = (await ung.kho.dsVan()).filter((x) => x.ketQua && !x.tap && x.vaiTro.includes('nguoi') && x.vaiTro.includes('may'));
+  const ds = (await ung.kho.dsVan()).filter((x) => x.ketQua && !x.tap && x.vaiTro.includes('nguoi') && x.vaiTro.some((v) => v !== 'nguoi'));
   if (!ds.length) { o.textContent = 'Chưa có ván nào chơi xong với máy (không tính ván tự chơi tập).'; return; }
   let coNguoi = 0, coMay = 0, soNguoi = 0, soMay = 0, thangNguoi = 0;
   for (const x of ds) {
@@ -127,6 +135,7 @@ async function khoiDong() {
   }
   const soLuong = Math.min(4, Math.max(1, (navigator.hardwareConcurrency || 2) - 1));
   ung.nhom = new NhomWorker(soLuong);
+  ung.nhomMay = new NhomWorker(soLuong);
   dungChonVaiTro();
   dungNhapSap();
   ganSuKien();
@@ -145,7 +154,7 @@ function dungChonVaiTro() {
     const l = document.createElement('label');
     l.style.setProperty('--mau', MAU_DOI[d]);
     l.style.setProperty('--mau-nhat', MAU_NHAT[d]);
-    l.innerHTML = `<b>${TEN_DOI[d]}</b> <select data-doi="${d}"><option value="nguoi">Người</option><option value="may">Máy</option></select>`;
+    l.innerHTML = `<b>${TEN_DOI[d]}</b> <select data-doi="${d}"><option value="nguoi">Người</option><option value="may">Máy nhanh</option><option value="may_manh">Máy mạnh</option></select>`;
     l.querySelector('select').value = d === 2 ? 'nguoi' : 'may'; // mặc định anh Hiền cầm quân Vàng (phía người ngồi), 3 máy
     k.append(l);
   }
@@ -210,7 +219,7 @@ function veBangCo(tt, doiDangDi, vaiTro) {
   for (let d = 0; d < 4; d++) {
     const the = k.children[d];
     the.classList.toggle('dang-di', d === doiDangDi);
-    the.querySelector('.vai').textContent = vaiTro ? (vaiTro[d] === 'may' ? 'Máy' : 'Người') : '';
+    the.querySelector('.vai').textContent = vaiTro ? ({ may: 'Máy', may_manh: 'Máy mạnh', nguoi: 'Người' }[vaiTro[d]] || '') : '';
     const moc = soMocDaChot(tt.ngua[d]);
     const ds = [];
     // "6T": đội lên mốc 6 bằng Thầu. Đội có mốc 6 mà không Thầu thì chỉ ghi 6.
@@ -359,7 +368,7 @@ function capNhatChoi() {
       phaoHoa(MAU_DOI[tt.thang]);
     }
   }
-  else if (v.laMay()) thongBao(`Máy (${TEN_DOI[doi]}) đang đi…`);
+  else if (v.laMay()) thongBao(v.vaiTro[doi] === 'may_manh' && v.g && v.ds?.length > 1 ? `Máy mạnh (${TEN_DOI[doi]}) đang suy nghĩ…` : `Máy (${TEN_DOI[doi]}) đang đi…`);
   else if (!v.g) thongBao(`Đến lượt ${TEN_DOI[doi]}: bấm Gieo.`);
   else if (v.ds.length === 1 && v.ds[0].loai === 'boLuot') thongBao(`${TEN_DOI[doi]} gieo ${v.g[0]}-${v.g[1]}: không có nước đi.`);
   else thongBao(`${TEN_DOI[doi]} gieo ${v.g[0]}-${v.g[1]}: chạm ngựa đang nhấp nháy hoặc chọn nước bên dưới.`);
