@@ -22,7 +22,7 @@ const SO_VAN_LAN_DAU = 100000;
 const SO_VAN_LAN_SAU = 50000;
 const SO_VAN_TOI_THIEU = 10000;
 const SO_VAN_GOI_Y = 30000;
-// Máy đối thủ trong ván: dùng máy mạnh nhất đã rèn luyện (tri_thuc/may_choi/v003.json), tải xong thì thay v001.
+// Máy đối thủ trong ván: dùng máy mạnh nhất đã rèn luyện (tên ghi ở tri_thuc/phien_ban.json), tải xong thì thay v001.
 let chonMay = taoChonNuoc();
 const xucXac = new XucXacThat();
 
@@ -45,7 +45,8 @@ const ung = {
 /** Tải máy mạnh nhất cho đối thủ trong ván. Không tải được (mất mạng lần đầu) thì vẫn dùng v001. */
 async function taiMayManh() {
   try {
-    const j = await fetch('../tri_thuc/may_choi/v003.json').then((r) => r.json());
+    const pb = await fetch('../tri_thuc/phien_ban.json').then((r) => r.json());
+    const j = await fetch(`../tri_thuc/may_choi/${pb.mayManhNhat}.json`).then((r) => r.json());
     chonMay = taoChonNuoc({ ten: j.ten, trongSo: j.trongSo });
     lich.chonMay = chonMay;
     ung.tenMay = j.ten;
