@@ -1,6 +1,6 @@
 // Máy tự điều chỉnh trọng số (YEU_CAU.md mục 3.D): tiến hoá đơn giản, giữ lại kiểu chơi tốt nhất.
 //
-//   node scripts/toi_uu_may.js [--tu v001] [--vong 10] [--ung-vien 4] [--van 15000] [--seed 20261201] [--ten v002]
+//   node scripts/toi_uu_may.js [--tu v001] [--vong 10] [--ung-vien 4] [--van 15000] [--seed 20261201] [--ten v002] [--buoc 1]
 //
 // Mỗi vòng:
 //   1. Tạo vài ứng viên: lấy máy vô địch, đổi ngẫu nhiên 1–2 trọng số (có thể bật yếu tố mới).
@@ -35,6 +35,8 @@ const soUngVien = +arg('ung-vien', 4);
 const soVan = +arg('van', 15000);
 const seedGoc = +arg('seed', 20261201) >>> 0;
 const tenMoi = arg('ten', null);
+const uuTien = arg('uu-tien', '').split(',').filter(Boolean); // yếu tố mới: một nửa số lần đổi rơi vào các yếu tố này
+const heSoBuoc = +arg('buoc', 1); // < 1: đổi trọng số ít hơn (tinh chỉnh khi máy đã mạnh)
 
 const ngauNhien = new XucXacSeed(seedGoc ^ 0x5bd1e995);
 const deu = () => ngauNhien.u32() / 2 ** 32;
@@ -46,8 +48,8 @@ function dotBien(may, vong, j) {
   const soDoi = 1 + (deu() < 0.4 ? 1 : 0);
   const doi = [];
   for (let k = 0; k < soDoi; k++) {
-    const t = ten[Math.floor(deu() * ten.length)];
-    w[t] = +((w[t] || 0) + chuan() * THANG_DO[t]).toFixed(4);
+    const t = uuTien.length && deu() < 0.5 ? uuTien[Math.floor(deu() * uuTien.length)] : ten[Math.floor(deu() * ten.length)];
+    w[t] = +((w[t] || 0) + chuan() * THANG_DO[t] * heSoBuoc).toFixed(4);
     doi.push(t);
   }
   if (!(w.co > 0)) w.co = 0.1; // cỏ thu ngay luôn phải được coi là tốt

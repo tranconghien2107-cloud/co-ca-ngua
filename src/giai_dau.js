@@ -5,6 +5,7 @@
 
 import { LUAT } from './luat.config.js';
 import { taoChonNuoc } from './may.js';
+import { taoChonNuocSuyNghi } from './may_suy_nghi.js';
 import { XucXacSeed } from './rng.js';
 import { choiVan } from './van.js';
 
@@ -30,7 +31,8 @@ export function gopGiaiDau(a, b) {
  * @param {object[]} ban  4 máy ({ ten, trongSo })
  */
 export function dauBan(ban, { seed, tu, den, L = LUAT }) {
-  const chon = ban.map((m) => taoChonNuoc(m, L));
+  // Máy có suyNghi: { K, catBot } thì chơi thử từng nước trước khi chọn (chậm hơn nhiều).
+  const chon = ban.map((m, i) => (m.suyNghi ? taoChonNuocSuyNghi(m, m.suyNghi.K, (seed ^ 0x9e3779b9) + i * 101 + tu * 7, m.suyNghi.catBot ?? Infinity, L) : taoChonNuoc(m, L)));
   const sl = soLieuGiaiDauRong(4);
   for (let k = tu; k < den; k++) {
     const r = k % 4;
