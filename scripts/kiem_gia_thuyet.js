@@ -40,8 +40,24 @@ export const THI_NGHIEM = [
   { ma: 'F1', cau: 'Ngựa già gieo ra số chỉ vào được nấc thấp (2, 3): vào luôn hay chờ?', nhieu: cong('nacThap', 3), it: cong('nacThap', -3), moTaNhieu: 'vào luôn nấc 2, 3', moTaIt: 'chờ, đi con khác' },
   { ma: 'F3', cau: 'Đang chờ Thầu: có nên giữ ngựa gần tâm chờ Thầu không?', nhieu: cong('choThau', 3), it: cong('choThau', -3), moTaNhieu: 'giữ ngựa gần tâm chờ Thầu, chưa vào nấc 4, 5', moTaIt: 'vào nấc 4, 5, bỏ Thầu', co: 'it', ghiChu: 'Đo chung cho mọi lúc chờ Thầu, chưa tách riêng lúc có địch sát sau.' },
   { ma: 'F4', cau: 'Có nên chấp nhận sập 1 để vào chuồng an toàn?', nhieu: cong('tranhSap1', -4), it: cong('tranhSap1', 4), moTaNhieu: 'dễ chấp nhận sập 1', moTaIt: 'tránh sập 1' },
+  // Chiến thuật anh Hiền gửi ngày 02/12/2026 (thêm yếu tố mở rộng trong src/may_mo_rong.js).
+  { ma: 'H1', cau: 'Ưu tiên chờ Thầu hay lên luôn nấc 4, 5 không chờ Thầu?', moRong: { nhieu: { vaoNacKhiChuaThau: 3 }, it: { vaoNacKhiChuaThau: -3 } }, moTaNhieu: 'lên luôn nấc 4, 5 không chờ Thầu', moTaIt: 'chờ Thầu, chưa vào nấc 4, 5' },
+  { ma: 'H2', cau: 'Có đôi mà không bị buộc: nhích ngựa trong chuồng lên hay ra quân?', moRong: { nhieu: { nhichChuong: 3 }, it: { nhichChuong: -3 } }, moTaNhieu: 'ưu tiên nhích ngựa trong chuồng', moTaIt: 'ưu tiên ra quân hoặc đi con khác' },
+  { ma: 'H3', cau: 'Né ngựa mình khỏi tầm dễ bị đá 5–8 ô hay kệ?', moRong: { nhieu: { nguyGiua: 8 }, it: { nguyGiua: -4 } }, moTaNhieu: 'né tầm 5–8 ô', moTaIt: 'kệ tầm 5–8 ô' },
+  { ma: 'H4', cau: 'Có nên đi ngựa để canh tầm đá 6 (ngựa địch đứng đúng 6 ô phía trước)?', moRong: { nhieu: { canh6: 1.5 }, it: { canh6: -1.5 } }, moTaNhieu: 'canh tầm đá 6', moTaIt: 'tránh đứng canh tầm 6' },
+  { ma: 'H5', cau: 'Có nên đứng ô 1, 2 ngay trước ô ra quân địch (chặn chuồng) khi địch còn nhiều quân chưa ra?', moRong: { nhieu: { chanSat: 2 }, it: { chanSat: -2 } }, moTaNhieu: 'đứng chặn sát ô ra quân địch', moTaIt: 'tránh đứng sát ô ra quân địch' },
+  { ma: 'H6', cau: 'Ngựa địch sắp về chuồng mà mình đứng chắn trước: chặn tiếp hay chạy qua?', moRong: { nhieu: { chanDichGanChuong: 2 }, it: { chanDichGanChuong: -2 } }, moTaNhieu: 'đứng chặn ngựa địch sắp về', moTaIt: 'chạy qua, không chặn' },
+  { ma: 'H7', cau: 'Đội địch đã có ngựa nấc 6: có nên lên sớm nấc 4 trở lên không?', moRong: { nhieu: { vaoNacKhiDichCo6: 3 }, it: { vaoNacKhiDichCo6: -3 } }, moTaNhieu: 'lên sớm nấc 4 trở lên khi địch đã có nấc 6', moTaIt: 'chưa lên, đi con khác' },
   { ma: 'G1', cau: 'Đứng ngay trước ô ra quân của địch (chặn chuồng địch) có lợi không?', nhieu: cong('chanChuong', 2), it: cong('chanChuong', -2), moTaNhieu: 'ưu tiên đứng chặn trước ô ra quân địch', moTaIt: 'tránh đứng trước ô ra quân địch', co: 'nhieu' },
 ];
+
+/** Máy biến thể: đổi trọng số gốc (nhieu/it là hàm), hoặc thêm yếu tố mở rộng (moRong: { nhieu, it }). */
+const ma0 = (w) => w;
+function bienThe(t, huong, may) {
+  const m = { ten: `${t.ma}_${huong}`, trongSo: (t[huong] || ma0)(may.trongSo) };
+  if (t.moRong) m.moRong = t.moRong[huong];
+  return m;
+}
 
 const khoaTN = (t) => t.ma + (t.phan ? ' / ' + t.phan : '');
 
@@ -66,7 +82,7 @@ if (process.argv.includes('--dau-lai')) {
     const kl = ketLuan(ketQuaMay(m.nhieu.soLieu, 0), ketQuaMay(m.it.soLieu, 0));
     for (const huong of bienTheQuyetDinh(kl.huong)) {
       if (m[huong].dauLai?.seeds?.includes(seed)) continue;
-      ban.push({ t, huong, ban: banThu({ ten: `${t.ma}_${huong}_lai`, trongSo: t[huong](may.trongSo) }, may), seed, soVan });
+      ban.push({ t, huong, ban: banThu(bienThe(t, huong, may), may), seed, soVan });
     }
   }
   const nhom = new NhomLuong();
@@ -90,7 +106,7 @@ if (process.argv.includes('--dau-lai')) {
   const ds = THI_NGHIEM.filter((t) => !chi || chi.includes(t.ma));
   const ban = [];
   for (const t of ds) {
-    for (const huong of ['nhieu', 'it']) ban.push({ t, huong, ban: banThu({ ten: `${t.ma}_${huong}`, trongSo: t[huong](may.trongSo) }, may), seed, soVan });
+    for (const huong of ['nhieu', 'it']) ban.push({ t, huong, ban: banThu(bienThe(t, huong, may), may), seed, soVan });
   }
   const nhom = new NhomLuong();
   const batDau = Date.now();
