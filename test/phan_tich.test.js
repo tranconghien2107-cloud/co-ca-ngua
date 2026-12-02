@@ -158,7 +158,7 @@ test('KĐ2-10: ngựa địch phía sau bị ngựa khác chắn thì ghi rõ l�
 });
 
 test('Mô tả nước bằng lời', () => {
-  assert.equal(moTaNuoc({ loai: 'raQuan', ngua: 2 }), 'Ra quân (ngựa 3)');
+  assert.equal(moTaNuoc({ loai: 'raQuan', ngua: 2 }), 'Ra quân ngựa 3');
   assert.equal(moTaNuoc({ loai: 'di', ngua: 0, tu: 55, den: nac(2) }), 'Đi ngựa 1 từ tâm lên nấc 2');
   assert.equal(moTaNuoc({ loai: 'nhich', ngua: 1, tu: nac(4), den: nac(5) }), 'Nhích ngựa 2 từ nấc 4 lên nấc 5');
   assert.equal(

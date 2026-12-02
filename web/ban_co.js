@@ -53,10 +53,13 @@ export function gocChuong(d) {
   return [Math.min(h, h2), Math.min(c, c2)];
 }
 
-/** 4 chỗ đứng trong chuồng xuất phát của đội d (hàng, cột của ô). */
+/**
+ * 4 chỗ đứng trong chuồng xuất phát của đội d, xếp một hàng ngang ở đáy chuồng (toạ độ thực, cùng hệ với ô:
+ * vẽ ở (cột + 0,5, hàng + 0,5)). Phần trên của chuồng để trống cho tên đội và xúc xắc.
+ */
 export function choTrongChuong(d) {
   const [h, c] = gocChuong(d);
-  return [[h + 1, c + 1], [h + 1, c + 4], [h + 4, c + 1], [h + 4, c + 4]];
+  return [0, 1, 2, 3].map((i) => [h + 4.45, c + 0.4 + i * 1.4]);
 }
 
 /** Ô (hàng, cột) của vị trí p (bước của đội d). Ngựa trong chuồng dùng chỗ đứng thứ i. */

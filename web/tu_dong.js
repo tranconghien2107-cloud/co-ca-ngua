@@ -17,8 +17,11 @@ export class LichTuDong {
    * @param {Function} [o.hen] setTimeout          (thay được bằng đồng hồ giả khi kiểm thử)
    * @param {Function} [o.huy] clearTimeout
    */
-  constructor({ chonMay, caiDat, sauKhiDoi = () => {}, hen = (f, ms) => setTimeout(f, ms), huy = (id) => clearTimeout(id) }) {
+  constructor({ chonMay, caiDat, sauKhiDoi = () => {}, hen = (f, ms) => setTimeout(f, ms), huy = (id) => clearTimeout(id), hoatHinh = null, choSauGieo = null }) {
     this.chonMay = chonMay;
+    this.hoatHinh = hoatHinh; // (van, i) => Promise: hiệu ứng ngựa đi trước khi áp dụng nước (giao diện)
+    this.choSauGieo = choSauGieo; // (van) => ms máy chờ sau khi gieo, cho người xem kịp thấy mũi tên
+    this.dangDi = false;
     this.caiDat = caiDat;
     this.sauKhiDoi = sauKhiDoi;
     this.hen = hen;
@@ -64,10 +67,22 @@ export class LichTuDong {
     return ds;
   }
 
-  /** Đi nước thứ i. */
+  /** Đi nước thứ i. Có hiệu ứng thì chạy hiệu ứng xong mới áp dụng nước. */
   di(i) {
     const v = this.van;
-    if (!v || !v.ds) return null;
+    if (!v || !v.ds || this.dangDi) return null;
+    if (!this.hoatHinh) return this._apDung(v, i);
+    this.dangDi = true;
+    this.dung();
+    const so = this.soLuot;
+    return Promise.resolve(this.hoatHinh(v, i)).catch(() => {}).then(() => {
+      this.dangDi = false;
+      if (so !== this.soLuot || v !== this.van || !v.ds) return null; // đã đổi ván, hoàn tác hay đổi tab trong lúc chạy
+      return this._apDung(v, i);
+    });
+  }
+
+  _apDung(v, i) {
     const kq = v.di(i);
     this.sauKhiDoi({ loai: 'di', ...kq });
     this.tiep();
@@ -77,7 +92,7 @@ export class LichTuDong {
   /** Người chơi đi: chỉ khi đang là lượt người. */
   nguoiDi(i) {
     const v = this.van;
-    if (!v || v.laMay() || !v.ds) return null;
+    if (!v || v.laMay() || !v.ds || this.dangDi) return null;
     return this.di(i);
   }
 
@@ -106,7 +121,7 @@ export class LichTuDong {
         this._dat((van2) => {
           if (!van2.laMay() || !van2.ds) return;
           this.di(i);
-        }, Math.max(150, cd.tocDo * 0.6));
+        }, this.choSauGieo ? this.choSauGieo(van) : Math.max(150, cd.tocDo * 0.6));
       }, cd.tocDo);
       return;
     }

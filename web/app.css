@@ -43,9 +43,10 @@ textarea { width: 100%; }
 #bangCo { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
 .the-doi { position: relative; border-radius: 10px; padding: 6px 8px; background: var(--mau-nhat); border: 2px solid transparent; }
 .the-doi.dang-di { border-color: var(--mau); box-shadow: 0 0 0 2px var(--mau) inset; }
-.the-doi .ten { font-weight: 700; color: var(--mau); font-size: .9rem; }
-.the-doi .vai { font-size: .75rem; color: var(--chu-nhat); }
-.the-doi .co { font-size: 1.35rem; font-weight: 800; font-variant-numeric: tabular-nums; transition: color .3s; }
+.the-doi .ten { font-weight: 700; color: var(--mau); font-size: .78rem; white-space: nowrap; overflow: hidden; }
+.the-doi .vai { font-size: .7rem; font-weight: 500; color: var(--chu-nhat); }
+.the-doi .co { font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 2px; }
+.the-doi .bui-co { width: 1.05em; height: 1.05em; flex: none; }
 .the-doi .co.nhap-nhay { animation: nhapNhay .45s ease-in-out 3; }
 .the-doi .phu { font-size: .72rem; color: var(--chu-nhat); min-height: 1em; }
 @keyframes nhapNhay { 50% { opacity: .2; } }
@@ -89,3 +90,14 @@ dialog { border: 1px solid var(--vien); border-radius: 12px; max-width: 520px; w
   #thanhDay .hang-nut button { flex: 1; min-height: 48px; font-size: 1.05rem; }
   #dsNuoc button { min-height: 44px; }
 }
+
+/* Xúc xắc vẽ trong SVG (chuồng của đội đang gieo); lớp cũ không dùng nữa. */
+#xucXac { display: none; }
+/* Lượt có nước ăn cỏ: xúc xắc nhấp nháy 1,5 giây, ngựa có thể đá hoặc ăn cỏ nhấp nháy 1 giây. */
+.nhap-nhay-xx { animation: nhapNhayXx .25s ease-in-out 6 alternate; }
+@keyframes nhapNhayXx { to { opacity: .25; } }
+.ngua.nhap-nhay-ngua .hinh { animation: nhapNhayNgua .25s ease-in-out 4 alternate; }
+@keyframes nhapNhayNgua { to { opacity: .2; filter: drop-shadow(0 0 .15px #f5b301) brightness(1.6); } }
+/* Ngựa bị đá: đỏ rực, rung rồi bay về chuồng. */
+.ngua.bi-da .hinh { animation: biDa .12s ease-in-out 6 alternate; filter: drop-shadow(0 0 .12px #ff1744) saturate(2); }
+@keyframes biDa { to { opacity: .35; } }

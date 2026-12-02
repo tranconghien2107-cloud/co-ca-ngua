@@ -30,7 +30,7 @@ export function moTaNuoc(nuoc) {
   const ten = (h) => 'ngựa ' + (h + 1);
   switch (nuoc.loai) {
     case 'raQuan':
-      return `Ra quân (${ten(nuoc.ngua)})`;
+      return `Ra quân ${ten(nuoc.ngua)}`;
     case 'di':
       return `Đi ${ten(nuoc.ngua)} từ ${viTriChu(nuoc.tu)} ${laNac(nuoc.den) ? 'lên' : 'tới'} ${viTriChu(nuoc.den)}${nuoc.motNua ? ' (dùng một nửa)' : ''}`;
     case 'nhich':

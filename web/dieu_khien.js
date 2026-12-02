@@ -6,6 +6,15 @@ import { taoVanMoi, nuocHopLe, apDung, saoChep, chonNguoiDiTruoc, CHUONG } from 
 import { moTaNuoc } from '../src/giai_thich.js';
 import { maTheCo, docMaTheCo } from '../src/the_co.js';
 
+/**
+ * Đánh số lại ngựa mỗi đội theo độ xa: ngựa 1 là con đi xa nhất (kể cả trong chuồng đích), quân chưa ra ở cuối
+ * (anh Hiền chốt 01/12/2026). Ngựa không vượt được đồng đội nên thứ tự chỉ đổi khi có con bị đá về chuồng.
+ * Ván mới đều đánh số lại sau mỗi nước (bản ghi có sapXep: true); ván lưu trước đó vẫn phát lại theo cách cũ.
+ */
+export function sapXepNgua(tt) {
+  return { ...tt, ngua: tt.ngua.map((a) => a.slice().sort((x, y) => y - x)) };
+}
+
 /** Danh sách các ngựa (đội, chỉ số) mà một nước làm di chuyển, để tô sáng và chạm chọn. */
 export function nguaCuaNuoc(nuoc, doi) {
   if (nuoc.loai === 'da') return [...new Set(nuoc.buoc.map((b) => b.ngua))].map((h) => [doi, h]);
@@ -51,12 +60,12 @@ export class VanChoi {
     if (theCo) {
       // Đánh số lại ngựa theo mã thế cờ (con đi xa nhất là ngựa 1) để bản ghi phát lại đúng từng ngựa.
       this.tt = docMaTheCo(maTheCo(theCo), L);
-      this.ghi = { phienBanLuat: L.phienBan, theCoDau: maTheCo(theCo), gieoDiTruoc: [], diTruoc: theCo.luot, buoc: [] };
+      this.ghi = { phienBanLuat: L.phienBan, theCoDau: maTheCo(theCo), gieoDiTruoc: [], diTruoc: theCo.luot, buoc: [], sapXep: true };
       this.nhatKy.push(`Bắt đầu từ thế cờ đã sắp. Đến lượt ${TEN_DOI[theCo.luot]}.`);
     } else {
       const { doi, lich } = chonNguoiDiTruoc(xucXac, L);
       this.tt = taoVanMoi(doi, L);
-      this.ghi = { phienBanLuat: L.phienBan, theCoDau: null, gieoDiTruoc: lich.map((v) => v.map((x) => [x.doi, x.g])), diTruoc: doi, buoc: [] };
+      this.ghi = { phienBanLuat: L.phienBan, theCoDau: null, gieoDiTruoc: lich.map((v) => v.map((x) => [x.doi, x.g])), diTruoc: doi, buoc: [], sapXep: true };
       for (const vong of lich) this.nhatKy.push('Gieo chọn người đi trước: ' + vong.map((x) => `${TEN_DOI[x.doi]} ${x.g[0]}-${x.g[1]}`).join(', '));
       this.nhatKy.push(`${TEN_DOI[doi]} có tổng cao nhất, đi trước.`);
     }
@@ -97,7 +106,7 @@ export class VanChoi {
     if (tt.thang !== null) dong += ` ${TEN_DOI[tt.thang]} chốt đủ mốc 6, 5, 4, 3 và thắng ván.`;
     else if (tt.luot === doi) dong += ' Được gieo tiếp.';
     this.nhatKy.push(dong);
-    this.tt = tt;
+    this.tt = sapXepNgua(tt);
     this.g = null;
     this.ds = null;
     return { suKien, dong };
@@ -140,6 +149,7 @@ export function phatLaiBanGhi(ghi, L = LUAT) {
     if (!(i < ds.length)) throw new Error('Bản ghi có nước không còn hợp lệ (có thể khác phiên bản luật)');
     cacBuoc.push({ tt, g, ds, i });
     tt = apDung(tt, g, ds[i], L).tt;
+    if (ghi.sapXep) tt = sapXepNgua(tt);
   }
   return { cacBuoc, cuoi: tt };
 }

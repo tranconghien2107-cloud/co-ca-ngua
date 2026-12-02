@@ -7,11 +7,12 @@ import { taoChonNuoc } from '../src/may.js';
 import { moTaNuoc, soDep } from '../src/giai_thich.js';
 import { maTheCo, docMaTheCo } from '../src/the_co.js';
 import { CAC_CU_GIEO } from '../src/phan_tich.js';
-import { O_DUONG, oNac, O_GIUA, gocChuong, CO_CHUONG, toaDo, viTriTuO, MAU_DOI, MAU_NHAT, KICH_THUOC } from './ban_co.js';
+import { toaDo, viTriTuO, MAU_DOI, MAU_NHAT, KICH_THUOC } from './ban_co.js';
 import { VanChoi, nguaCuaNuoc, dichCuaNgua, phatLaiBanGhi } from './dieu_khien.js';
 import { NhomWorker, phanTichNen, bangChoNguoiXem } from './phan_tich_nen.js';
 import { taoKho } from './kho.js';
 import { LichTuDong } from './tu_dong.js';
+import { veBan as veBanSvg, muiTenCuaNuoc, nuocAnCo, hoatHinhNuoc } from './ve.js';
 
 const $ = (id) => document.getElementById(id);
 const SVG = 'http://www.w3.org/2000/svg';
@@ -21,7 +22,6 @@ const SO_VAN_LAN_DAU = 100000;
 const SO_VAN_LAN_SAU = 50000;
 const SO_VAN_TOI_THIEU = 10000;
 const SO_VAN_GOI_Y = 30000;
-const MAT_XX = ['', '⚀', '⚁', '⚂', '⚃', '⚄', '⚅'];
 const chonMay = taoChonNuoc();
 const xucXac = new XucXacThat();
 
@@ -105,86 +105,15 @@ function dungNhapSap() {
 
 // ------------------------------------------------------------------ vẽ bàn cờ
 
-function tao(ten, thuocTinh = {}, cha = null) {
-  const e = document.createElementNS(SVG, ten);
-  for (const [k, v] of Object.entries(thuocTinh)) e.setAttribute(k, v);
-  if (cha) cha.append(e);
-  return e;
-}
-
-/** Vẽ bàn cờ và ngựa. tuyChon: { chonDuoc: Set('d,h'), dich: [[hàng, cột]], totNhat: Set('d,h'), keoTha: bool } */
+/** Vẽ bàn cờ (web/ve.js). Xúc xắc đang hiện (ung.xxHien) được vẽ trong chuồng của đội vừa gieo. */
 function veBan(tt, tuyChon = {}) {
-  const svg = $('ban');
-  svg.innerHTML = '';
-  const nen = tao('g', {}, svg);
-  // Chuồng xuất phát
-  for (let d = 0; d < 4; d++) {
-    const [h, c] = gocChuong(d);
-    tao('rect', { x: c + 0.15, y: h + 0.15, width: CO_CHUONG - 0.3, height: CO_CHUONG - 0.3, rx: 0.5, fill: MAU_NHAT[d], stroke: MAU_DOI[d], 'stroke-width': 0.08 }, nen);
-    const t = tao('text', { x: c + CO_CHUONG / 2, y: h + CO_CHUONG - 0.3, 'text-anchor': 'middle', 'font-size': 0.5, 'font-weight': 700, fill: MAU_DOI[d], opacity: 0.55 }, nen);
-    t.textContent = TEN_DOI[d];
-  }
-  // Đường vòng
-  O_DUONG.forEach(([h, c], i) => {
-    const d = Math.floor(i / 14), b = i % 14;
-    const laRaQuan = b === 0;
-    const laTam = b === 13; // ô đầu nhánh = tâm của đội kế tiếp
-    const doiTam = (d + 1) % 4;
-    tao('circle', {
-      cx: c + 0.5, cy: h + 0.5, r: 0.43,
-      fill: laRaQuan ? MAU_NHAT[d] : '#fff',
-      stroke: laRaQuan ? MAU_DOI[d] : laTam ? MAU_DOI[doiTam] : '#b9b2a3',
-      'stroke-width': laRaQuan || laTam ? 0.12 : 0.05,
-    }, nen);
-    if (laTam) {
-      const t = tao('text', { x: c + 0.5, y: h + 0.62, 'text-anchor': 'middle', 'font-size': 0.36, 'font-weight': 700, fill: MAU_DOI[doiTam], opacity: 0.8 }, nen);
-      t.textContent = 'T';
-    }
-    if (laRaQuan) {
-      const t = tao('text', { x: c + 0.5, y: h + 0.62, 'text-anchor': 'middle', 'font-size': 0.3, fill: MAU_DOI[d], opacity: 0.8 }, nen);
-      t.textContent = '▶';
-    }
-  });
-  // Chuồng đích
-  for (let d = 0; d < 4; d++) {
-    for (let k = 1; k <= 6; k++) {
-      const [h, c] = oNac(d, k);
-      tao('rect', { x: c + 0.07, y: h + 0.07, width: 0.86, height: 0.86, rx: 0.12, fill: MAU_DOI[d], opacity: 0.25 + k * 0.08 }, nen);
-      const t = tao('text', { x: c + 0.5, y: h + 0.66, 'text-anchor': 'middle', 'font-size': 0.45, 'font-weight': 800, fill: '#fff' }, nen);
-      t.textContent = k;
-    }
-  }
-  const [gh, gc] = O_GIUA;
-  tao('rect', { x: gc + 0.05, y: gh + 0.05, width: 0.9, height: 0.9, rx: 0.15, fill: '#fff6d6', stroke: '#e3c45a', 'stroke-width': 0.05 }, nen);
-  tao('text', { x: gc + 0.5, y: gh + 0.72, 'text-anchor': 'middle', 'font-size': 0.6 }, nen).textContent = '🏆';
-
-  // Ô đích của nước đang chọn
-  for (const [h, c] of tuyChon.dich || []) {
-    tao('circle', { cx: c + 0.5, cy: h + 0.5, r: 0.47, fill: 'none', stroke: '#1f2a37', 'stroke-width': 0.07, 'stroke-dasharray': '0.12 0.08' }, nen);
-  }
-
-  // Ngựa
-  const lop = tao('g', {}, svg);
-  for (let d = 0; d < 4; d++) {
-    let iChuong = 0;
-    tt.ngua[d].forEach((p, h) => {
-      const [hang, cot] = toaDo(d, p, p < 0 ? iChuong++ : 0);
-      const khoa = `${d},${h}`;
-      const g = tao('g', { class: 'ngua', 'data-doi': d, 'data-ngua': h, transform: `translate(${cot + 0.5} ${hang + 0.5})` }, lop);
-      if (tuyChon.totNhat?.has(khoa)) tao('circle', { r: 0.5, fill: 'none', stroke: '#f5b301', 'stroke-width': 0.12 }, g);
-      if (tuyChon.chonDuoc?.has(khoa)) {
-        g.classList.add('chon-duoc');
-        tao('circle', { r: 0.47, fill: 'none', stroke: '#1f2a37', 'stroke-width': 0.08 }, g).innerHTML = '<animate attributeName="r" values="0.42;0.5;0.42" dur="1.2s" repeatCount="indefinite"/>';
-      }
-      if (tuyChon.keoTha) g.classList.add('keo');
-      tao('circle', { r: 0.36, fill: MAU_DOI[d], stroke: '#fff', 'stroke-width': 0.07 }, g);
-      const t = tao('text', { y: 0.14, 'text-anchor': 'middle', 'font-size': 0.4, 'font-weight': 800, fill: '#fff' }, g);
-      t.textContent = h + 1;
-    });
-  }
+  veBanSvg($('ban'), tt, { xucXac: ung.xxHien, ...tuyChon });
 }
 
-/** Bảng 4 đội: tên, vai trò, cỏ, mốc đã chốt, Thầu. */
+// Bụi cỏ 3 lá vẽ sau số cỏ, để biết đơn vị là cỏ.
+const BUI_CO = '<svg class="bui-co" viewBox="0 0 24 24" aria-label="cỏ"><path d="M12 22 C11 15 7 9 3 7 C7 12 9 17 9.5 22 Z" fill="#3a9a46"/><path d="M12 22 C12 14 12 7 12 2 C14 8 14.5 15 13.5 22 Z" fill="#2e8b3e"/><path d="M12.5 22 C13.5 16 17 10 21 8 C17.5 13 15.5 18 15 22 Z" fill="#4caf50"/></svg>';
+
+/** Bảng 4 đội: tên, vai trò, cỏ, mốc đã chốt (6T nếu lên mốc 6 bằng Thầu). */
 function veBangCo(tt, doiDangDi, vaiTro) {
   const k = $('bangCo');
   if (k.children.length !== 4) {
@@ -194,7 +123,7 @@ function veBangCo(tt, doiDangDi, vaiTro) {
       the.className = 'the-doi';
       the.style.setProperty('--mau', MAU_DOI[d]);
       the.style.setProperty('--mau-nhat', MAU_NHAT[d]);
-      the.innerHTML = `<div class="ten">${TEN_DOI[d]} <span class="vai"></span></div><div class="co"></div><div class="phu"></div>`;
+      the.innerHTML = `<div class="ten">${TEN_DOI[d]} <span class="vai"></span></div><div class="co"><span class="so"></span>${BUI_CO}</div><div class="phu"></div>`;
       k.append(the);
     }
   }
@@ -204,8 +133,8 @@ function veBangCo(tt, doiDangDi, vaiTro) {
     the.querySelector('.vai').textContent = vaiTro ? (vaiTro[d] === 'may' ? 'Máy' : 'Người') : '';
     const moc = soMocDaChot(tt.ngua[d]);
     const ds = [];
-    if (tt.thau === d) ds.push('Thầu');
-    if (moc > 0) ds.push('mốc ' + Array.from({ length: Math.min(moc, 4) }, (_, i) => mocTuSoMoc(i + 1)).join(','));
+    // "6T": đội lên mốc 6 bằng Thầu. Đội có mốc 6 mà không Thầu thì chỉ ghi 6.
+    if (moc > 0) ds.push('mốc ' + Array.from({ length: Math.min(moc, 4) }, (_, i) => mocTuSoMoc(i + 1) + (i === 0 && tt.thau === d ? 'T' : '')).join(','));
     if (tt.thang === d) ds.push('THẮNG');
     the.querySelector('.phu').textContent = ds.join(' · ');
   }
@@ -217,7 +146,7 @@ function hienCo(coMoi, coThayDoi = true) {
   for (let d = 0; d < 4; d++) {
     const the = k.children[d];
     if (!the) continue;
-    const o = the.querySelector('.co');
+    const o = the.querySelector('.co .so');
     const cu = ung.coHien[d];
     const moi = coMoi[d];
     if (!coThayDoi || cu === moi) {
@@ -229,9 +158,10 @@ function hienCo(coMoi, coThayDoi = true) {
     so.textContent = (moi > cu ? '+' : '−') + Math.abs(moi - cu);
     the.append(so);
     setTimeout(() => so.remove(), 2500);
-    o.classList.remove('nhap-nhay');
-    void o.offsetWidth;
-    o.classList.add('nhap-nhay');
+    const khung = the.querySelector('.co');
+    khung.classList.remove('nhap-nhay');
+    void khung.offsetWidth;
+    khung.classList.add('nhap-nhay');
     // Đổi số chậm vừa phải trong khoảng 1,2 giây.
     const batDau = performance.now();
     const buoc = (t) => {
@@ -244,14 +174,9 @@ function hienCo(coMoi, coThayDoi = true) {
   ung.coHien = coMoi.slice();
 }
 
-/** Hiện xúc xắc trong chuồng xuất phát của đội vừa gieo (khoảng trống lớn, dễ nhìn). */
-function hienXucXac(g, doi = null) {
-  const o = $('xucXac');
-  o.textContent = g ? MAT_XX[g[0]] + MAT_XX[g[1]] : '';
-  const d = doi ?? 0;
-  const [h, c] = gocChuong(d);
-  o.style.left = ((c + CO_CHUONG / 2) / KICH_THUOC) * 100 + '%';
-  o.style.top = ((h + CO_CHUONG / 2) / KICH_THUOC) * 100 + '%'; // hàng giữa chuồng, giữa hai hàng ngựa
+/** Ghi lại xúc xắc đang hiện; veBan vẽ nó to trong chuồng của đội vừa gieo. nhapNhay: lượt có nước ăn cỏ. */
+function hienXucXac(g, doi = null, nhapNhay = false) {
+  ung.xxHien = g ? { g, doi: doi ?? 0, nhapNhay } : null;
 }
 
 function thongBao(chu) {
@@ -298,10 +223,10 @@ function capNhatChoi() {
   if (!v) {
     const tuSap = ung.theCoBatDau;
     const tt = tuSap || taoVanMoi(0);
+    hienXucXac(tuSap ? ung.gieoBatDau : null, tt.luot);
     veBan(tt);
     veBangCo(tt, tuSap ? tt.luot : null, null);
     hienCo(tt.co, false);
-    hienXucXac(tuSap ? ung.gieoBatDau : null, tt.luot);
     $('nutVanMoi').textContent = tuSap ? 'Chơi tiếp từ thế cờ đã sắp' : 'Bắt đầu ván mới';
     thongBao(tuSap
       ? `Sẽ chơi tiếp từ thế cờ đã sắp, đến lượt ${TEN_DOI[tt.luot]}${ung.gieoBatDau ? `, cú gieo đầu là ${ung.gieoBatDau[0]}-${ung.gieoBatDau[1]}` : ''}. Chọn Người hoặc Máy cho từng đội rồi bấm nút bên dưới.`
@@ -314,15 +239,20 @@ function capNhatChoi() {
   const doi = tt.luot;
   const nguoiDi = !v.laMay() && !v.ketThuc;
   const chonDuoc = new Set();
-  const dich = [];
   const totNhat = new Set();
-  if (v.ds && nguoiDi) {
-    v.ds.forEach((n) => nguaCuaNuoc(n, doi).forEach(([d, h]) => chonDuoc.add(`${d},${h}`)));
-    if (ung.goiY !== null && v.ds[ung.goiY]) nguaCuaNuoc(v.ds[ung.goiY], doi).forEach(([d, h]) => totNhat.add(`${d},${h}`));
+  const nhapNhay = new Set();
+  let muiTen = [];
+  if (v.ds && !v.ketThuc) {
+    // Mũi tên cho mọi nước hợp lệ (buộc đá thì chỉ con đá có mũi tên), cho cả người và máy.
+    if (!(v.ds.length === 1 && v.ds[0].loai === 'boLuot')) muiTen = muiTenCuaNuoc(tt, v.ds);
+    // Nước làm đổi cỏ (đá, Thầu, mốc): ngựa đó nhấp nháy, xúc xắc nhấp nháy.
+    v.ds.forEach((n) => { if (nuocAnCo(tt, v.g, n)) nguaCuaNuoc(n, doi).forEach(([d, h]) => nhapNhay.add(`${d},${h}`)); });
+    if (nguoiDi) v.ds.forEach((n) => nguaCuaNuoc(n, doi).forEach(([d, h]) => chonDuoc.add(`${d},${h}`)));
+    if (nguoiDi && ung.goiY !== null && v.ds[ung.goiY]) nguaCuaNuoc(v.ds[ung.goiY], doi).forEach(([d, h]) => totNhat.add(`${d},${h}`));
   }
-  veBan(tt, { chonDuoc, dich, totNhat });
+  hienXucXac(v.g, doi, nhapNhay.size > 0);
+  veBan(tt, { chonDuoc, totNhat, nhapNhay, muiTen });
   veBangCo(tt, v.ketThuc ? null : doi, v.vaiTro);
-  hienXucXac(v.g, doi);
   veNhatKy(v.nhatKy);
   $('nutGieo').disabled = !nguoiDi || !!v.g;
   $('nutGoiY').disabled = !(nguoiDi && v.ds && v.ds.length > 1);
@@ -354,8 +284,7 @@ function toSangNuoc(n, doi) {
   if (!v) return;
   const ngua = nguaCuaNuoc(n, doi);
   const chonDuoc = new Set(ngua.map(([d, h]) => `${d},${h}`));
-  const dich = ngua.map(([, h]) => dichCuaNgua(n, h)).filter((p) => p !== null).map((p) => toaDo(doi, p));
-  veBan(v.tt, { chonDuoc, dich });
+  veBan(v.tt, { chonDuoc, muiTen: muiTenCuaNuoc(v.tt, [n]) });
 }
 
 // ------------------------------------------------------------------ luồng chơi
@@ -383,6 +312,13 @@ function tocDo() {
 const lich = new LichTuDong({
   chonMay,
   caiDat: () => ({ tocDo: tocDo(), tuGieo: $('tuGieo').checked, tuDiMotNuoc: $('tuDiMotNuoc').checked, dangChoi: ung.che === 'choi' && !!ung.van }),
+  // Ngựa đi qua từng ô tới ô đích; ngựa bị đá bay về chuồng.
+  hoatHinh: (van, i) => {
+    $('dsNuoc').innerHTML = '';
+    return hoatHinhNuoc($('ban'), van.tt, van.ds[i]);
+  },
+  // Máy gieo xong: hiện mũi tên 0,5 giây (1,5 giây nếu có nước ăn cỏ, để xúc xắc kịp nhấp nháy) rồi mới đi.
+  choSauGieo: (van) => (van.ds.some((n) => nuocAnCo(van.tt, van.g, n)) ? 1500 : Math.max(500, tocDo() * 0.6)),
   sauKhiDoi: (kq) => {
     ung.goiY = null;
     if (kq.loai === 'di') {
@@ -522,10 +458,11 @@ function goiY() {
 
 function capNhatSap() {
   const tt = ung.sap;
+  const gs = cuGieoSap();
+  hienXucXac(gs, tt.luot);
   veBan(tt, { keoTha: true });
   veBangCo(tt, tt.luot, null);
   hienCo(tt.co, false);
-  hienXucXac(null);
   for (const inp of document.querySelectorAll('#nhapCo input')) inp.value = tt.co[+inp.dataset.doi];
   $('chonThau').value = tt.thau === null ? '' : tt.thau;
   $('chonLuot').value = tt.luot;
@@ -733,20 +670,21 @@ function batDauXemLai(ghi) {
 function capNhatXemLai() {
   const x = ung.xemLai;
   if (!x) {
+    hienXucXac(null);
     veBan(taoVanMoi(0));
     veDsVan();
     return;
   }
   const tt = x.i < x.cacBuoc.length ? x.cacBuoc[x.i].tt : x.cuoi;
-  veBan(tt);
+  if (x.i < x.cacBuoc.length) hienXucXac(x.cacBuoc[x.i].g, x.cacBuoc[x.i].tt.luot);
+  else hienXucXac(null);
+  veBan(tt, x.i < x.cacBuoc.length ? { muiTen: muiTenCuaNuoc(tt, [x.cacBuoc[x.i].ds[x.cacBuoc[x.i].i]]) } : {});
   veBangCo(tt, tt.thang === null ? tt.luot : null, x.ghi.vaiTro);
   hienCo(tt.co, false);
   if (x.i < x.cacBuoc.length) {
     const b = x.cacBuoc[x.i];
-    hienXucXac(b.g, b.tt.luot);
     thongBao(`Nước ${x.i + 1}/${x.cacBuoc.length}: ${TEN_DOI[b.tt.luot]} gieo ${b.g[0]}-${b.g[1]}, đi: ${moTaNuoc(b.ds[b.i])}.`);
   } else {
-    hienXucXac(null);
     thongBao(`Hết ván (${x.cacBuoc.length} nước).`);
   }
   $('buocXemLai').textContent = `${x.i}/${x.cacBuoc.length}`;
@@ -792,6 +730,23 @@ async function danhGiaVan() {
   if (ung.phanTich === phien) ung.phanTich = null;
 }
 
+/** Đổi Markdown đơn giản (tiêu đề, đậm, nghiêng, danh sách, đoạn) sang HTML để hiện mục Mẹo ưu tiên. */
+function mdSangHtml(md) {
+  const thoat = (x) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const dong = (x) => thoat(x).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+  const ra = [];
+  let trongDs = false;
+  for (const l of md.split('\n')) {
+    const m = /^(#{1,3}) (.*)$/.exec(l);
+    if (!l.startsWith('- ') && trongDs) { ra.push('</ul>'); trongDs = false; }
+    if (m) ra.push(`<h${m[1].length + 1}>${dong(m[2])}</h${m[1].length + 1}>`);
+    else if (l.startsWith('- ')) { if (!trongDs) { ra.push('<ul>'); trongDs = true; } ra.push(`<li>${dong(l.slice(2))}</li>`); }
+    else if (l.trim()) ra.push(`<p>${dong(l)}</p>`);
+  }
+  if (trongDs) ra.push('</ul>');
+  return ra.join('');
+}
+
 function taiFile(ten, noiDung) {
   const a = document.createElement('a');
   a.href = URL.createObjectURL(new Blob([noiDung], { type: 'application/json' }));
@@ -815,7 +770,9 @@ function ganSuKien() {
       $('khungPhanTich').classList.add('an');
       ung.che = b.dataset.che;
       if (ung.che === 'meo') {
-        $('noiDungMeo').textContent = await fetch('../tri_thuc/MEO_UU_TIEN.md').then((r) => r.text()).catch(() => 'Không tải được mẹo (cần mở qua mạng hoặc đã lưu ngoại tuyến).');
+        const md = await fetch('../tri_thuc/MEO_UU_TIEN.md').then((r) => r.text()).catch(() => null);
+        if (md) $('noiDungMeo').innerHTML = mdSangHtml(md);
+        else $('noiDungMeo').textContent = 'Không tải được mẹo (cần mở qua mạng hoặc đã lưu ngoại tuyến).';
       }
       capNhatTatCa();
       if (ung.che === 'choi') buocTiep();

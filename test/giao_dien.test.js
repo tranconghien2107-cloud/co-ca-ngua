@@ -188,3 +188,17 @@ test('Tự gieo cho người chỉ gieo, chỉ tự đi khi đúng một nước
     for (const [doi, a, b, i] of van.ghi.buoc) assert.equal(i, 0);
   }
 });
+
+test('Anh Hiền chốt 01/12: ngựa đánh số theo độ xa (ngựa 1 xa nhất, quân chưa ra ở cuối), kể cả sau khi bị đá; bản ghi vẫn phát lại đúng', () => {
+  const van = new VanChoi({ vaiTro: ['may', 'may', 'may', 'may'], xucXac: new XucXacSeed(11) });
+  const chon = taoChonNuoc();
+  let soLanBiDa = 0;
+  for (let k = 0; k < 1_000_000 && !van.ketThuc; k++) {
+    van.gieo();
+    const { suKien } = van.di(van.ds.length === 1 ? 0 : chon(van.tt, van.g, van.ds));
+    if (suKien.some((s) => s.loai === 'da')) soLanBiDa++;
+    for (const a of van.tt.ngua) assert.deepEqual(a, a.slice().sort((x, y) => y - x));
+  }
+  assert.ok(soLanBiDa > 0);
+  assert.deepEqual(phatLaiBanGhi(JSON.parse(JSON.stringify(van.banGhi()))).cuoi, van.tt);
+});
