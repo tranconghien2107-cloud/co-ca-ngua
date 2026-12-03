@@ -13,6 +13,7 @@ Ghi lại nguyên ý anh Hiền để các phiên sau dùng khi rèn máy và ph
 3. Có lựa chọn đi vào "chuồng đối phương": vài trường hợp nên vào, nhưng đa số không vào thì tốt hơn. Cần phân tích nhiều tình huống.
 4. Cẩn thận các nước dẫn tới việc nước sau ngựa gần chuồng của mình bị buộc phải đi, không còn lựa chọn, nên không chủ động né được ô sập 1.
 5. Sau khi đi, nếu xuất hiện khả năng địch đá đôi, đá ba ở nước sau, thì phải chọn đi quân nào cho hợp tình huống.
+6. (Bổ sung cùng ngày) Trên bàn có ngựa (bất kỳ màu nào) đang đứng ở ô ra quân của một đội khác màu: khi mình có nhiều nước để chọn, phải cân nhắc đi quân nào, vì nước đi của mình ảnh hưởng tới khả năng con ngựa đó bị đá. Phân tích theo từng tình huống cụ thể để chọn nước có lợi cho mình.
 
 **Đo kiểm (scripts/danh_gia_quyet_dinh.js, mỗi nước chơi thử 1.500 ván bằng máy v004):** 424 lần anh phải chọn trong 19 ván đã xong. Thiệt trung bình so với nước tốt nhất:
 

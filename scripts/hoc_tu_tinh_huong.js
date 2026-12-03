@@ -64,6 +64,8 @@ if (!isMainThread && workerData?.loai === 'gan_nhan') {
       return false;
     };
     if (ds.some(sat)) r.push('vao_chuong_dich');
+    // Có ngựa (bất kỳ màu) đứng ở ô ra quân của đội khác màu còn quân trong chuồng (anh Hiền bổ sung 02/12).
+    if (tt.ngua.some((a, d) => a.some((p) => p >= 0 && p <= TAM && [0, 1, 2, 3].some((e) => e !== d && tt.ngua[e].includes(CHUONG) && oTuyetDoi(d, p) === oTuyetDoi(e, 0))))) r.push('ngua_o_cua_dich');
     if (tt.ngua[doi].some((p) => p >= TAM - 6 && p <= TAM)) r.push('gan_chuong');
     return r;
   };
