@@ -7,6 +7,8 @@
 // - Buộc ra quân xét 12 ô PHÍA TRƯỚC ô ra quân, theo chiều mình đi (ngựa địch trong tầm đá của con mới ra).
 // - Thầu 1 quân: lúc lên Thầu mà đội không còn ngựa nào khác trên đường vòng (ô ra quân .. tâm) thì
 //   mỗi đội kia trả 12 thay vì 6.
+// Theo luật 1.2.0 (chủ dự án chốt 03/12/2026): gieo đôi, ngựa vào chuồng được bằng cả đôi thì không được vào bằng
+// một nửa; chỉ dùng một nửa để vào chuồng khi cả đôi không vào được.
 
 const O = 56, MOI = 14, TAM = 55;
 const abs = (d, p) => (MOI * d + p) % O;
@@ -184,7 +186,9 @@ export function thamChieu(tt0, g) {
     for (let h = 0; h < 4; h++) {
       const q = diThuong(tt0.ngua, d, h, g[0]);
       if (q === null) continue;
-      if (q > TAM || (!duTong && !raDuoc && !nhich)) ds.push(diToi(h, q));
+      // Luật 1.2.0: một nửa để vào chuồng chỉ khi ngựa đó không vào được bằng cả đôi (quá nấc 6 hoặc vướng ngựa mình).
+      if (q > TAM) { if (diThuong(tt0.ngua, d, h, S) === null) ds.push(diToi(h, q)); }
+      else if (!duTong && !raDuoc && !nhich) ds.push(diToi(h, q));
     }
   }
   if (!ds.length) ds.push(khoiTao(tt0));

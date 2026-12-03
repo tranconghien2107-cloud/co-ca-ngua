@@ -8,6 +8,63 @@ node --test "test_kiem_dinh/*.test.js"
 
 ---
 
+## Luật 1.2.0 và các thay đổi sau giai đoạn 4 (kiểm trên commit c253d79, ngày 03/12/2026)
+
+### Kết luận: **CẦN SỬA** (2 việc nhỏ, không đụng engine)
+
+Luật 1.2.0 trong engine đúng. Máy v006 mạnh thật cả dưới luật mới. Máy mạnh 6 giây, bài học và phân tích bằng máy mạnh nhất đều chạy đúng. Còn 2 chỗ phải sửa:
+- Ván đã lưu theo luật cũ không phát lại được, hoặc có thể bị phát lại sai.
+- Script rèn máy ghi cứng "luật 1.1.0" vào máy mới.
+
+### Đã chạy
+
+| Hạng mục | Kết quả |
+|---|---|
+| Luật 1.2.0 trong engine | Đúng ý anh Hiền. Engine chỉ bỏ cách vào chuồng bằng một nửa khi chính con ngựa đó vào chuồng được bằng cả đôi. Nếu cả đôi quá nấc 6 hoặc vướng ngựa mình trong chuồng thì vẫn được vào bằng một nửa. Một nửa đi trên đường (mục 1.3 c) và một nửa để đá không bị ảnh hưởng |
+| Bộ luật tham chiếu của kiểm định | Đã cập nhật lên 1.2.0, viết độc lập với engine. So chéo 420.000 thế cờ ngẫu nhiên và 2.000 ván: **0 lệch** |
+| Test mới cho luật 1.2.0 | Cách tâm 2 ô gieo 4-4 chỉ lên thẳng nấc 6. Ở tâm gieo 1-1 chỉ lên nấc 2. Cả đôi quá nấc 6 thì vẫn vào bằng một nửa (cách tâm 1 ô gieo 5-5 vào nấc 4). Cả đôi vướng ngựa mình ở nấc 3 thì vẫn vào nấc 2 bằng một nửa. Một bài cũ (ở tâm gieo 2-2) đã sửa theo luật mới |
+| `npm test` | 112/112 đạt. Test kiểm định 40/40 đạt |
+| Mô phỏng 100.000 ván, seed 20261130, chạy lại từ đầu (`--chay-lai`) | 0 lỗi, 0 treo, khớp từng con số với `ngau_nhien_100k_seed20261130_luat1.2.0.json` (vân tay 0179c967d413f5c6) |
+| File Word và YEU_CAU | Đã có luật 1.2.0 và ví dụ. Bản 1.1.0 giữ ở `luat_cu/`. Còn sót một câu cũ, xem KĐ5-03 |
+| Máy v006 dưới luật 1.2.0, xúc xắc mới | 1 v006 với 3 v005, 100.000 ván: **+3,49 ± 0,21** cỏ mỗi ván. 1 v006 với 3 v003, 60.000 ván: **+7,90 ± 0,28**. Khớp với con số đã ghi theo luật 1.1.0 (+3,37), nên đổi luật không làm v006 yếu đi |
+| Máy mạnh suy nghĩ 6 giây (Chrome headless, 4 đội Máy mạnh, 90 giây) | Đếm ngược hiện từ 5 đến 1. Mỗi lần nghĩ chơi thử khoảng 4.800 ván bằng v006. Đi được 44 nước, không có lỗi JavaScript. Hẹn giờ của máy mạnh bỏ kết quả nếu trong lúc nghĩ có gì thay đổi, nên lỗi KĐ3-01 không quay lại |
+| Bài học (IndexedDB) | CSDL lên phiên bản 2: thêm bảng `bai_hoc`, các bảng cũ còn nguyên. Mỗi lần máy mạnh nghĩ lưu một bản ghi gồm thế cờ, cú gieo, cỏ kỳ vọng từng nước, số ván và tên máy (v006) |
+| Phân tích, Gợi ý, rủi ro dùng máy mạnh nhất | Kho tri thức lưu theo tên máy, nên số liệu v001 cũ không trộn với v006. Vân tay mã có thêm `may_mo_rong.js` |
+| 20 ván anh Hiền chơi (luật 1.1.0) | Phát lại bằng luật 1.2.0 cho kết quả giống hệt luật 1.1.0, vì trong 20 ván này anh không đi nước nào mà luật mới bỏ. Tuy vậy vẫn có rủi ro với các ván sau này, xem KĐ5-01 |
+
+### Lỗi phải sửa
+
+**KĐ5-01. Phát lại ván đã lưu luôn dùng luật hiện tại, không dùng luật lúc chơi.**
+- `phatLaiBanGhi` (`web/dieu_khien.js`) không đọc `ghi.phienBanLuat`. Ván chơi theo luật 1.1.0 mà có nước vào chuồng bằng một nửa (nay bị bỏ) sẽ gặp một trong hai chuyện:
+  - không xem lại được, báo "Bản ghi có nước không còn hợp lệ";
+  - tệ hơn, nếu cùng cú gieo đó có hai con cùng vào chuồng bằng một nửa, chỉ số nước bị lệch và phát lại thành một nước khác mà không báo gì.
+- Ván người chơi rất quý vì dùng để dựng máy mô phỏng người. Riêng `may_nguoi.js` thì đã bỏ qua ván khác luật.
+- Tái hiện: thế cờ Đỏ ở tâm và ô 30, gieo 2-2.
+  - Theo luật 1.1.0, nước thứ 4 trong danh sách là "Đi ngựa 1 từ tâm lên nấc 2 (dùng một nửa)".
+  - Bản ghi có `phienBanLuat: '1.1.0'` chọn nước 4. Đem phát lại bằng `phatLaiBanGhi` thì bị lỗi "Bản ghi có nước không còn hợp lệ".
+- Cách sửa: dựng bộ tham số luật theo `ghi.phienBanLuat` (luật 1.1.0 thì `nuaVaoChuongChiKhiKhongVaoHet: false`). `Ván đã lưu`, `scripts/danh_gia_quyet_dinh.js` và `scripts/hoc_tu_tinh_huong.js` đều phát lại bằng bộ đó. Thêm test bằng chính tình huống trên.
+
+**KĐ5-02. Máy mới được rèn bị ghi cứng là luật 1.1.0.**
+- `scripts/hoc_tu_tinh_huong.js:188` ghi `phienBanLuat: '1.1.0'` vào file máy mới. Từ nay máy nào rèn theo luật 1.2.0 cũng sẽ bị ghi sai.
+- Cách sửa: dùng `LUAT.phienBan`.
+- Nên làm thêm:
+  - Ghi `seed` vào thành tích xác nhận của máy để tái lập được (`v006.json` hiện không có seed).
+  - Thêm cho v006 một dòng thành tích dưới luật 1.2.0 (kiểm định đã đo được: +3,49 ± 0,21 với v005, seed 941000001).
+
+### Nên làm (không chặn)
+
+- **KĐ5-03. Còn sót câu cũ, mâu thuẫn với luật 1.2.0.**
+  - `YEU_CAU.md` dòng 95 và file Word mục V.5 (Sập 1) vẫn ghi "kể cả khi chọn nhích từ tâm lên nấc 1".
+  - `tri_thuc/phien_ban.json` ghi chú "bộ phân tích vẫn mô phỏng bằng v001", nhưng phân tích đã chuyển sang v006.
+- **KĐ5-04. Máy mạnh suy nghĩ có hai chỗ nên chặt hơn.**
+  - Chú thích trong `suyNghiNuoc` (`web/phan_tich_nen.js`) ghi "chỉ so trên số ván chung", nhưng mã vẫn chia theo số ván riêng của từng nước. Các nước có thể lệch nhau một đợt 10 ván, phần lệch đó không còn dùng chung xúc xắc.
+  - Lời hứa (promise) suy nghĩ trong `tu_dong.js` không bắt lỗi. Nếu worker lỗi thì máy đứng yên mãi. Nên có đường dự phòng: lỗi thì đi theo Máy nhanh.
+- **KĐ5-05. Ở phòng thí nghiệm, máy suy nghĩ chơi thử bằng máy nền nhưng bỏ yếu tố mở rộng.** `src/may_suy_nghi.js` gọi `taoChonNuoc` chứ không phải `taoChonNuocMay`, nên máy nền có `moRong` (v005, v006) sẽ chơi thử thiếu yếu tố. Chỉ ảnh hưởng thí nghiệm. Trong game, worker dùng đúng máy.
+- **KĐ5-06. Tệp `tri_thuc/may_choi/<máy>.json` chưa nằm trong danh sách tải sẵn của service worker.** Lần đầu mở mà mất mạng thì game dùng v001. Từ lần thứ hai thì tệp đã được lưu khi tải.
+- `scripts/danh_gia_quyet_dinh.js` và `hoc_tu_tinh_huong.js`: kiểm định mới đọc mã, chưa chạy, để tránh ghi đè số liệu trong `tri_thuc/`. Phần học dùng chung hàm chơi tiếp và giải đấu, mà các hàm này đã được kiểm.
+
+---
+
 ## Giai đoạn 4, kiểm lại lần 2, kèm bản sửa giao diện (commit b26f0e9, ngày 02/12/2026)
 
 ### Kết luận: **ĐẠT**. Được sang giai đoạn 5.

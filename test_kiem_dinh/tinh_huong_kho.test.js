@@ -27,9 +27,9 @@ test('KĐ Tâm: địch đứng ở tâm của Đỏ chặn Đỏ lên chuồng;
 test('KĐ Tâm: ngựa mình ở tâm chặn ngựa mình phía sau lên chuồng', () => {
   const tt = the({ ngua: { [DO]: [50, TAM] } });
   assert.deepEqual(tomTat(nuoc(tt, [3, 4])), ['boLuot']);
-  // 2-2: ngựa ở tâm lên nấc 4 (cả tổng) hoặc nấc 2 (nửa); ngựa 50 đi 4 tới 54, không vượt được tâm.
+  // 2-2: ngựa ở tâm lên nấc 4 (cả tổng); luật 1.2.0 bỏ cách vào nấc 2 bằng một nửa; ngựa 50 đi 4 tới 54, không vượt được tâm.
   const ds = tomTat(nuoc(tt, [2, 2]));
-  assert.deepEqual(ds, ['di:0:50>54', 'di:1:55>57:nua', 'di:1:55>59', 'raQuan:2'].sort());
+  assert.deepEqual(ds, ['di:0:50>54', 'di:1:55>59', 'raQuan:2'].sort());
 });
 
 test('KĐ Tâm: địch không được đi vượt qua ngựa Đỏ đang đứng ở tâm Đỏ', () => {
@@ -211,4 +211,29 @@ test('KĐ Thầu 1 quân (1.1.0, anh Hiền xác nhận 30/11): đồng đội v
   tt.luot = DO;
   const { tt: s } = di(tt, [4, 5], 'di:0:52>61');
   assert.deepEqual(s.co, [335, 289, 288, 288]); // 299 + 36, Xanh 301 - 12
+});
+
+// ---------------------------------------------------------------- Luật 1.2.0 (chốt 03/12/2026)
+test('KĐ 1.2.0: cách tâm 2 ô gieo 4-4 thì chỉ lên thẳng nấc 6, không có cách vào nấc 2 bằng một nửa', () => {
+  const ds = tomTat(nuoc(the({ ngua: { [DO]: [53] } }), [4, 4]));
+  assert.ok(ds.includes('di:0:53>61'));
+  assert.ok(!ds.some((x) => x.endsWith(':nua')));
+});
+
+test('KĐ 1.2.0: ở tâm gieo 1-1 chỉ lên nấc 2, không còn nhích nấc 1 (sập 1)', () => {
+  const ds = tomTat(nuoc(the({ ngua: { [DO]: [TAM, 10, 20, 30] } }), [1, 1]));
+  assert.ok(ds.includes('di:0:55>57'));
+  assert.ok(!ds.includes('di:0:55>56:nua'));
+});
+
+test('KĐ 1.2.0: cả đôi quá nấc 6 thì vẫn được vào bằng một nửa (cách tâm 1 ô, 5-5 vào nấc 4)', () => {
+  const ds = tomTat(nuoc(the({ ngua: { [DO]: [54, 10, 20, 30] } }), [5, 5]));
+  assert.ok(ds.includes('di:0:54>59:nua'));
+});
+
+test('KĐ 1.2.0: cả đôi vướng ngựa mình trong chuồng thì vẫn được vào bằng một nửa', () => {
+  // Ngựa mình ở nấc 3; ngựa ở tâm gieo 2-2: cả đôi lên nấc 4 bị chặn (không vượt nấc 3), một nửa lên nấc 2 được.
+  const ds = tomTat(nuoc(the({ ngua: { [DO]: [TAM, nac(3), 10, 20] } }), [2, 2]));
+  assert.ok(!ds.includes('di:0:55>59'));
+  assert.ok(ds.includes('di:0:55>57:nua'));
 });
