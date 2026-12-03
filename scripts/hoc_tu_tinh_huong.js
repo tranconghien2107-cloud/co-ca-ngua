@@ -1,0 +1,166 @@
+// Dạy máy bằng đúng các tình huống yếu (anh Hiền nêu 02/12/2026, xem tri_thuc/nhan_xet_chu_du_an.md):
+//   1. Cho máy gốc tự chơi, gom các lần phải chọn KHÔNG bị buộc và có từ 2 nước, ưu tiên các loại: gieo đôi / 1-6,
+//      có thể nhích trong chuồng, có nước vào sát chuồng đối phương, có nguy cơ sập 1, có nguy cơ bị đá nối.
+//   2. Gán nhãn: chơi thử từng nước N ván (máy gốc chơi tiếp, số ngẫu nhiên chung) để biết cỏ kỳ vọng từng nước.
+//   3. Học trọng số (gốc + mở rộng) sao cho máy chọn đúng nước tốt nhất, ưu tiên những lần chọn sai thì thiệt nhiều.
+//   4. Đấu xác nhận với máy gốc.
+//
+//   node scripts/hoc_tu_tinh_huong.js --goc v005 --so-tinh-huong 1500 --van 300 --ten v006 [--seed 20261203]
+
+import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
+import os from 'node:os';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { nuocHopLe, apDung, saoChep, laDoi, la16, laNac, TAM, CHUONG, oTuyetDoi } from '../src/engine.js';
+import { choiTiep } from '../src/phan_tich.js';
+import { XucXacSeed } from '../src/rng.js';
+import { taoChonNuoc, dacTrung, YEU_TO } from '../src/may.js';
+import { taoChonNuocMoRong, dacTrungMoRong, YEU_TO_MO_RONG } from '../src/may_mo_rong.js';
+import { choiVan } from '../src/van.js';
+import { NhomLuong } from './nhom_luong.js';
+import { ketQuaMay, banThu } from '../src/giai_dau.js';
+
+const GOC = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const docMay = (t) => {
+  const j = JSON.parse(fs.readFileSync(path.join(GOC, 'tri_thuc', 'may_choi', t + '.json'), 'utf8'));
+  return { ten: j.ten, trongSo: j.trongSo, ...(j.moRong ? { moRong: j.moRong } : {}) };
+};
+const taoChon = (m) => (m.moRong ? taoChonNuocMoRong(m) : taoChonNuoc(m));
+
+if (!isMainThread && workerData?.loai === 'gan_nhan') {
+  const chon = taoChon(workerData.may);
+  parentPort.on('message', (m) => {
+    if (m === null) return process.exit(0);
+    const ds = nuocHopLe(m.tt, m.g);
+    const tong = ds.map((n) => {
+      const sau = apDung(m.tt, m.g, n).tt;
+      let t = 0;
+      for (let j = 0; j < m.soVan; j++) t += choiTiep(saoChep(sau), m.tt.luot, new XucXacSeed((m.seed + j * 7919) >>> 0), chon).tt.co[m.tt.luot];
+      return t / m.soVan;
+    });
+    parentPort.postMessage({ id: m.id, coKyVong: tong });
+  });
+} else if (isMainThread) {
+  const arg = (t, md) => { const i = process.argv.indexOf('--' + t); return i > 0 ? process.argv[i + 1] : md; };
+  const goc = docMay(arg('goc', 'v005'));
+  const soTinhHuong = +arg('so-tinh-huong', 1500);
+  const soVan = +arg('van', 300);
+  const ten = arg('ten', 'v006');
+  const seed = +arg('seed', 20261203) >>> 0;
+  const bd = Date.now();
+  const giay = () => ((Date.now() - bd) / 1000).toFixed(0) + ' giây';
+
+  // ---- 1. Gom tình huống từ máy gốc tự chơi
+  const chonGoc = taoChon(goc);
+  const loaiCua = (tt, g, ds) => {
+    const doi = tt.luot, r = [];
+    if (laDoi(g) || la16(g)) r.push('doi_16');
+    if (ds.some((n) => n.loai === 'nhich')) r.push('nhich');
+    const sat = (n) => {
+      if (n.loai !== 'di' || laNac(n.den)) return false;
+      const x = oTuyetDoi(doi, n.den);
+      for (let e = 0; e < 4; e++) if (e !== doi && tt.ngua[e].includes(CHUONG)) { const kc = (x - oTuyetDoi(e, 0) + 56) % 56; if (kc <= 2) return true; }
+      return false;
+    };
+    if (ds.some(sat)) r.push('vao_chuong_dich');
+    if (tt.ngua[doi].some((p) => p >= TAM - 6 && p <= TAM)) r.push('gan_chuong');
+    return r;
+  };
+  const tinhHuong = [];
+  for (let k = 0; tinhHuong.length < soTinhHuong && k < 100000; k++) {
+    choiVan({
+      xucXac: new XucXacSeed((seed + k) >>> 0),
+      chonNuoc: (tt, g, ds) => {
+        const i = chonGoc(tt, g, ds);
+        if (ds[0].uuTien !== 'da' && ds[0].uuTien !== 'raQuan') {
+          const l = loaiCua(tt, g, ds);
+          // Lấy hết các loại yếu, lấy 1/4 các lần chọn khác cho đủ đa dạng.
+          if ((l.length || (k * 31 + tinhHuong.length) % 4 === 0) && tinhHuong.length < soTinhHuong) tinhHuong.push({ tt: saoChep(tt), g: g.slice(), loai: l.length ? l : ['khac'] });
+        }
+        return i;
+      },
+    });
+  }
+  console.log(`1. Gom ${tinhHuong.length} tình huống (${giay()}).`);
+
+  // ---- 2. Gán nhãn bằng chơi thử
+  const workers = Array.from({ length: Math.max(1, os.cpus().length - 1) }, () => new Worker(fileURLToPath(import.meta.url), { workerData: { loai: 'gan_nhan', may: goc } }));
+  await new Promise((resolve) => {
+    let tiep = 0, xong = 0;
+    for (const w of workers) {
+      const giao = () => {
+        if (tiep >= tinhHuong.length) return;
+        const i = tiep++;
+        w.once('message', (m) => { tinhHuong[m.id].coKyVong = m.coKyVong; if (++xong === tinhHuong.length) resolve(); else giao(); });
+        w.postMessage({ id: i, tt: tinhHuong[i].tt, g: tinhHuong[i].g, seed: (seed ^ 0x5bd1e995) + i * 100003, soVan });
+      };
+      giao();
+    }
+  });
+  workers.forEach((w) => w.postMessage(null));
+  console.log(`2. Gán nhãn xong, mỗi nước ${soVan} ván (${giay()}).`);
+
+  // ---- 3. Học trọng số
+  const TEN = [...Object.keys(YEU_TO), ...Object.keys(YEU_TO_MO_RONG)];
+  const can = Object.fromEntries(Object.keys(YEU_TO).map((k) => [k, 1]));
+  const duKien = tinhHuong.map((t) => {
+    const ds = nuocHopLe(t.tt, t.g);
+    const f = ds.map((n) => {
+      const sau = apDung(t.tt, t.g, n).tt;
+      const a = dacTrung(t.tt, sau, t.tt.luot, can), b = dacTrungMoRong(t.tt, sau, t.tt.luot);
+      return TEN.map((k) => a[k] ?? b[k] ?? 0);
+    });
+    return { f, v: t.coKyVong, loai: t.loai };
+  });
+  const wGoc = TEN.map((k) => goc.trongSo[k] ?? goc.moRong?.[k] ?? 0);
+  const thietCua = (w) => {
+    const tk = {};
+    let tong = 0;
+    for (const d of duKien) {
+      const s = d.f.map((v) => v.reduce((a, x, k) => a + w[k] * x, 0));
+      const i = s.indexOf(Math.max(...s));
+      const th = Math.max(...d.v) - d.v[i];
+      tong += th;
+      for (const l of d.loai) { const o = (tk[l] = tk[l] || { n: 0, t: 0 }); o.n++; o.t += th; }
+    }
+    return { tb: tong / duKien.length, tk };
+  };
+  // Tối ưu trực tiếp số cỏ thiệt (không trơn) bằng dò từng trọng số, bắt đầu từ máy gốc; giữ phần học ra để kiểm tra.
+  const chia = Math.floor(duKien.length * 0.8);
+  const hoc = duKien.slice(0, chia), kiem = duKien.slice(chia);
+  const thietTren = (w, ds) => ds.reduce((a, d) => { const s = d.f.map((v) => v.reduce((x, y, k) => x + w[k] * y, 0)); return a + Math.max(...d.v) - d.v[s.indexOf(Math.max(...s))]; }, 0) / ds.length;
+  let w = wGoc.slice();
+  let tot = thietTren(w, hoc);
+  const thang = TEN.map((k, i) => Math.max(0.05, Math.abs(wGoc[i]) * 0.5, k === 'tien' || k === 'dauDan' || k === 'tienKhiChuaMoc6' ? 0.05 : 1));
+  for (let vong = 0; vong < 6; vong++) {
+    for (let k = 0; k < TEN.length; k++) {
+      for (const h of [-2, -1, -0.5, 0.5, 1, 2]) {
+        const thu = w.slice();
+        thu[k] = +(thu[k] + h * thang[k] / (vong + 1)).toFixed(4);
+        const t = thietTren(thu, hoc);
+        if (t < tot - 1e-9) { tot = t; w = thu; }
+      }
+    }
+  }
+  const truoc = thietCua(wGoc), sau = thietCua(w);
+  console.log(`3. Học xong (${giay()}). Thiệt tb mỗi lần chọn: máy gốc ${truoc.tb.toFixed(3)} → máy mới ${sau.tb.toFixed(3)} cỏ; trên phần giữ lại để kiểm tra: ${thietTren(wGoc, kiem).toFixed(3)} → ${thietTren(w, kiem).toFixed(3)}`);
+  for (const l of Object.keys(sau.tk)) console.log(`   ${l} (${sau.tk[l].n}): ${(truoc.tk[l].t / truoc.tk[l].n).toFixed(3)} → ${(sau.tk[l].t / sau.tk[l].n).toFixed(3)}`);
+
+  const trongSo = {}, moRong = {};
+  TEN.forEach((k, i) => { if (Math.abs(w[i]) > 1e-6) (k in YEU_TO ? trongSo : moRong)[k] = w[i]; });
+  if (!trongSo.co) trongSo.co = 0.1;
+  const moi = { ten, trongSo, ...(Object.keys(moRong).length ? { moRong } : {}) };
+
+  // ---- 4. Đấu xác nhận
+  const nhom = new NhomLuong();
+  const xn = ketQuaMay(await nhom.dau(banThu(moi, goc), { seed: (seed + 990000001) >>> 0, soVan: 100000 }), 0);
+  nhom.dong();
+  console.log(`4. Đấu xác nhận 1 ${ten} với 3 ${goc.ten}, 100.000 ván: ${xn.chenh >= 0 ? '+' : ''}${xn.chenh.toFixed(2)} ± ${xn.saiSo.toFixed(2)} cỏ mỗi ván (${giay()}).`);
+  const ketQua = { ngay: new Date().toISOString(), goc: goc.ten, soTinhHuong: tinhHuong.length, soVanMoiNuoc: soVan, seed, thietTruoc: truoc, thietSau: sau, xacNhan: xn, trongSo, moRong };
+  fs.writeFileSync(path.join(GOC, 'tri_thuc', 'may_choi', `hoc_tinh_huong_${ten}.json`), JSON.stringify(ketQua, null, 1) + '\n');
+  if (xn.chenh > 2 * xn.saiSo) {
+    fs.writeFileSync(path.join(GOC, 'tri_thuc', 'may_choi', ten + '.json'), JSON.stringify({ ten, ngay: new Date().toISOString().slice(0, 10), phienBanLuat: '1.1.0', moTa: `Máy học từ ${tinhHuong.length} tình huống yếu (anh Hiền nêu 02/12), gán nhãn bằng chơi thử, từ ${goc.ten}.`, trongSo, ...(Object.keys(moRong).length ? { moRong } : {}), nguon: { tu: goc.ten, script: 'scripts/hoc_tu_tinh_huong.js', seed }, thanhTich: [{ ngay: new Date().toISOString().slice(0, 10), doiThu: `${goc.ten} (3 máy)`, soVan: 100000, chenh: +xn.chenh.toFixed(3), saiSo: +xn.saiSo.toFixed(3), tiLeThang: +xn.tiLeThang.toFixed(4) }] }, null, 2) + '\n');
+    console.log(`Đã lưu ${ten}.`);
+  } else console.log('Chưa hơn rõ ràng, không lưu máy mới.');
+}

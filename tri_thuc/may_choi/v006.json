@@ -1,0 +1,47 @@
+{
+  "ten": "v006",
+  "ngay": "2026-12-03",
+  "phienBanLuat": "1.1.0",
+  "moTa": "Máy học từ 2500 tình huống yếu (anh Hiền nêu 02/12), gán nhãn bằng chơi thử, từ v005.",
+  "trongSo": {
+    "co": 1.7154,
+    "tien": -0.2585,
+    "nguy": 0.75,
+    "raQuan": 1.5334,
+    "vaoChuong": 2,
+    "chanChuong": 0.1231,
+    "moChuongDichChuaRa": -1.25,
+    "moChuongDichDaRa": -1.0606,
+    "moChuongSoNho": -0.1667,
+    "moChuongSoVua": -1,
+    "moChuongSoLon": -1.75,
+    "diBay": -0.0833,
+    "dauDan": 0.05,
+    "nacThap": -7.299,
+    "choThau": 1.5875,
+    "tranhSap1": 1.6548
+  },
+  "moRong": {
+    "nhichChuong": 5,
+    "nguyGiua": 0.5,
+    "canh6": 0.0417,
+    "vaoNacKhiChuaThau": -3,
+    "vaoNacKhiDichCo6": -0.5,
+    "chanDichGanChuong": 2.5
+  },
+  "nguon": {
+    "tu": "v005",
+    "script": "scripts/hoc_tu_tinh_huong.js",
+    "seed": 20261203
+  },
+  "thanhTich": [
+    {
+      "ngay": "2026-12-03",
+      "doiThu": "v005 (3 máy)",
+      "soVan": 100000,
+      "chenh": 3.371,
+      "saiSo": 0.207,
+      "tiLeThang": 0.2763
+    }
+  ]
+}
