@@ -13,7 +13,7 @@ const KHOI = 20; // số lần mô phỏng mỗi việc giao cho một worker
 
 // Khả năng bị đá đã tính, theo thế cờ ngay sau nước đi (tính lại tốn thời gian, nhất là khi còn gieo tiếp).
 const boNhoRuiRo = new Map();
-const khoaRuiRo = (tt, doi) => `${doi}|${tt.ngua.map((a) => a.join(',')).join('|')}|${tt.luot}|${tt.thau}|${MAY_V001.ten}`;
+const khoaRuiRo = (tt, doi, may) => `${doi}|${tt.ngua.map((a) => a.join(',')).join('|')}|${tt.luot}|${tt.thau}|${may.ten}`;
 
 /** Nhóm worker. chay(viec, moiKetQua) giao lần lượt các việc, gọi moiKetQua(viec, kq) khi từng việc xong. */
 export class NhomWorker {
@@ -75,7 +75,7 @@ export class NhomWorker {
 }
 
 /** Vân tay mã giống scripts/phan_tich.js, để bản ghi tri thức của điện thoại và máy tính trộn được với nhau. */
-const FILE_VAN_TAY = ['src/engine.js', 'src/luat.config.js', 'src/may.js', 'src/phan_tich.js', 'src/rng.js'];
+const FILE_VAN_TAY = ['src/engine.js', 'src/luat.config.js', 'src/may.js', 'src/phan_tich.js', 'src/rng.js', 'src/may_mo_rong.js'];
 let vanTayDaTinh = null;
 export async function vanTayMa() {
   if (vanTayDaTinh) return vanTayDaTinh;
@@ -121,13 +121,13 @@ export function daChac(bang, heSo = 1) {
  * @param {number} [o.dungKhiChacSau] nếu có: khi tổng số ván (kể cả đã cộng dồn) đạt mức này mà kết quả đã chắc
  *                                    (xem daChac) thì dừng sớm, không cần chạy hết soVanThem
  */
-export async function phanTichNen(tt, g, { nhom, kho = null, soVanThem = 1000, khiCoBang, khiCoRuiRo, canDung = () => false, dungKhiChacSau = null }) {
+export async function phanTichNen(tt, g, { nhom, kho = null, soVanThem = 1000, khiCoBang, khiCoRuiRo, canDung = () => false, dungKhiChacSau = null, may = MAY_V001 }) {
   const ds = nuocHopLe(tt, g);
   const doi = tt.luot;
   const sauNuoc = ds.map((n) => apDung(tt, g, n));
   const vanTay = await vanTayMa();
   const bg = (kho && (await kho.layTheCo(maBanGhi(tt, g)))) || banGhiMoi(tt, g);
-  const kq = phanKetQua(bg, ds, MAY_V001.ten, { vanTay });
+  const kq = phanKetQua(bg, ds, may.ten, { vanTay });
   const tu = kq.soLieu.n;
   if (typeof soVanThem === 'function') soVanThem = soVanThem(tu);
   const moi = soLieuRong(ds.length);
@@ -143,7 +143,7 @@ export async function phanTichNen(tt, g, { nhom, kho = null, soVanThem = 1000, k
   if (ds.length > 1 || tu === 0) {
     const den = tu + (ds.length > 1 ? soVanThem : Math.ceil(soVanThem / 4));
     const viec = [];
-    for (let a = tu; a < den; a += KHOI) viec.push({ loai: 'moPhong', tt, g, seed: kq.seed, tu: a, den: Math.min(den, a + KHOI) });
+    for (let a = tu; a < den; a += KHOI) viec.push({ loai: 'moPhong', tt, g, seed: kq.seed, tu: a, den: Math.min(den, a + KHOI), may });
     // Việc phải giao theo thứ tự và chỉ dừng giữa hai việc, để các lần mô phỏng đã chạy luôn liền nhau (cộng dồn đúng).
     let lanCuoi = 0;
     let chac = false;
@@ -174,7 +174,7 @@ export async function phanTichNen(tt, g, { nhom, kho = null, soVanThem = 1000, k
   for (const x of bangDau.bang.slice(0, 2)) {
     const s = sauNuoc[x.chiSo].tt;
     if (s.thang !== null) continue;
-    const khoa = khoaRuiRo(s, doi);
+    const khoa = khoaRuiRo(s, doi, may);
     if (boNhoRuiRo.has(khoa)) {
       ruiRo[x.chiSo] = boNhoRuiRo.get(khoa);
       continue;
@@ -184,7 +184,7 @@ export async function phanTichNen(tt, g, { nhom, kho = null, soVanThem = 1000, k
     for (const luot of cacLuotRuiRo(s, doi)) {
       const soPhan = Math.max(1, Math.min(nhom.soLuong * 3, Math.ceil(phanPhoi.length / 100)));
       const viec = [];
-      for (let k = 0; k < soPhan; k++) viec.push({ loai: 'ruiRo', doiMinh: doi, luot, phanSo: 1 / soPhan, phanPhoi: phanPhoi.filter((_, j) => j % soPhan === k) });
+      for (let k = 0; k < soPhan; k++) viec.push({ loai: 'ruiRo', doiMinh: doi, luot, phanSo: 1 / soPhan, phanPhoi: phanPhoi.filter((_, j) => j % soPhan === k), may });
       const ketQua = [];
       await nhom.chay(viec, (_, r) => ketQua.push(r.ruiRo));
       cacPhan.push(...ketQua);

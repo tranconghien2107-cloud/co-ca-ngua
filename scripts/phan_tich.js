@@ -20,6 +20,14 @@ import { LUAT, TEN_DOI } from '../src/luat.config.js';
 import { nuocHopLe, apDung, taoVanMoi, kiemTraBatBien } from '../src/engine.js';
 import { moPhongNuoc, soLieuRong, gopSoLieu, tongHop, chenhGiua, CAC_CU_GIEO } from '../src/phan_tich.js';
 import { MAY_V001 } from '../src/may.js';
+
+// Máy dùng để chơi tiếp khi phân tích: máy mạnh nhất (anh Hiền chốt 03/12/2026: phân tích bằng máy cùng trình độ cho khách quan).
+const MAY_PT = (() => {
+  const goc = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+  const pb = JSON.parse(fs.readFileSync(path.join(goc, 'tri_thuc', 'phien_ban.json'), 'utf8'));
+  const j = JSON.parse(fs.readFileSync(path.join(goc, 'tri_thuc', 'may_choi', pb.mayManhNhat + '.json'), 'utf8'));
+  return { ten: j.ten, trongSo: j.trongSo, ...(j.moRong ? { moRong: j.moRong } : {}) };
+})();
 import { cacLuotRuiRo, ruiRoMotLuot, gopPhanPhoi, ketQuaRuiRo } from '../src/rui_ro.js';
 import { giaiThich, soDep, moTaNuoc } from '../src/giai_thich.js';
 import { maTheCo, docMaTheCo } from '../src/the_co.js';
@@ -33,16 +41,16 @@ if (!isMainThread) {
   parentPort.on('message', (m) => {
     if (m === null) return process.exit(0);
     if (m.loai === 'ruiRo') {
-      parentPort.postMessage({ id: m.id, ruiRo: ruiRoMotLuot(m.phanPhoi, m.doiMinh, m.luot, { may: MAY_V001 }, m.phanSo) });
+      parentPort.postMessage({ id: m.id, ruiRo: ruiRoMotLuot(m.phanPhoi, m.doiMinh, m.luot, { may: MAY_PT }, m.phanSo) });
       return;
     }
     const ds = nuocHopLe(m.tt, m.g);
-    parentPort.postMessage({ id: m.id, sl: moPhongNuoc(m.tt, m.g, ds, { seed: m.seed, tu: m.tu, den: m.den, may: MAY_V001 }) });
+    parentPort.postMessage({ id: m.id, sl: moPhongNuoc(m.tt, m.g, ds, { seed: m.seed, tu: m.tu, den: m.den, may: MAY_PT }) });
   });
 }
 
 /** Vân tay sha256 của mã ảnh hưởng tới kết quả phân tích (KĐ2-03). Bỏ khác biệt xuống dòng CRLF/LF. */
-const FILE_VAN_TAY = ['src/engine.js', 'src/luat.config.js', 'src/may.js', 'src/phan_tich.js', 'src/rng.js'];
+const FILE_VAN_TAY = ['src/engine.js', 'src/luat.config.js', 'src/may.js', 'src/phan_tich.js', 'src/rng.js', 'src/may_mo_rong.js'];
 function vanTayMa() {
   const h = crypto.createHash('sha256');
   for (const f of FILE_VAN_TAY) {
@@ -172,7 +180,7 @@ function luuBanGhi(bg) {
 async function phanTichGieo(boChay, tt, g, soVan, luu) {
   const ds = nuocHopLe(tt, g);
   const bg = docBanGhi(tt, g);
-  const kq = phanKetQua(bg, ds, MAY_V001.ten, { vanTay: VAN_TAY });
+  const kq = phanKetQua(bg, ds, MAY_PT.ten, { vanTay: VAN_TAY });
   let slMoi = soLieuRong(ds.length);
   if (ds.length > 1 && soVan > 0) {
     const tu = kq.soLieu.n;
@@ -225,12 +233,12 @@ async function chinh() {
       const ruiRo = await tinhRuiRo(boChay, bang.slice(0, 3).map((x) => x.chiSo), sauNuoc, doi, soLuong);
       const gt = giaiThich({ bang, chenh: (i, k) => chenhGiua(soLieu, i, k), sauNuoc, ruiRo, doi });
       if (xuatJson) {
-        console.log(JSON.stringify({ maTheCo: maTheCo(tt), gieo: g, phienBanLuat: LUAT.phienBan, may: MAY_V001.ten, soVan: soLieu.n, ...gt, bangKyThuat: bang.map(boNuoc) }, null, 2));
+        console.log(JSON.stringify({ maTheCo: maTheCo(tt), gieo: g, phienBanLuat: LUAT.phienBan, may: MAY_PT.ten, soVan: soLieu.n, ...gt, bangKyThuat: bang.map(boNuoc) }, null, 2));
       } else {
         console.log(`Thế cờ ${maTheCo(tt)}, đội ${TEN_DOI[doi]} gieo ${g[0]}-${g[1]}\n`);
         console.log(gt.tomTat + '\n');
         for (const d of gt.chiTiet) console.log(d);
-        console.log(`\n(${soLieu.n} ván mô phỏng mỗi nước, máy ${MAY_V001.ten}, luật ${LUAT.phienBan}, ${((Date.now() - batDau) / 1000).toFixed(1)} giây)`);
+        console.log(`\n(${soLieu.n} ván mô phỏng mỗi nước, máy ${MAY_PT.ten}, luật ${LUAT.phienBan}, ${((Date.now() - batDau) / 1000).toFixed(1)} giây)`);
       }
     } else {
       // Chưa gieo: trung bình qua 36 khả năng gieo, mỗi khả năng lấy nước có cỏ kỳ vọng cao nhất.
@@ -242,13 +250,13 @@ async function chinh() {
         dong.push({ g, trongSo, tot: moTaNuoc(bang[0].nuoc), co: bang[0].coKyVong, soNuoc: bang.length, soVan: soLieu.n });
       }
       if (xuatJson) {
-        console.log(JSON.stringify({ maTheCo: maTheCo(tt), phienBanLuat: LUAT.phienBan, may: MAY_V001.ten, coKyVong: tong, theoCuGieo: dong }, null, 2));
+        console.log(JSON.stringify({ maTheCo: maTheCo(tt), phienBanLuat: LUAT.phienBan, may: MAY_PT.ten, coKyVong: tong, theoCuGieo: dong }, null, 2));
       } else {
         console.log(`Thế cờ ${maTheCo(tt)}, đến lượt đội ${TEN_DOI[doi]}, chưa gieo\n`);
         console.log(`Tính trung bình 36 khả năng gieo, đội ${TEN_DOI[doi]} dự kiến còn khoảng ${soDep(tong, 1)} cỏ cuối ván (đầu ván là 300).\n`);
         console.log('Nước nên đi với từng cú gieo:');
         for (const d of dong) console.log(`  ${d.g[0]}-${d.g[1]}: ${d.tot}${d.soNuoc > 1 ? '' : ' (chỉ có nước này)'}, cỏ cuối ván khoảng ${soDep(d.co, 0)}`);
-        console.log(`\n(máy ${MAY_V001.ten}, luật ${LUAT.phienBan}, ${((Date.now() - batDau) / 1000).toFixed(1)} giây)`);
+        console.log(`\n(máy ${MAY_PT.ten}, luật ${LUAT.phienBan}, ${((Date.now() - batDau) / 1000).toFixed(1)} giây)`);
       }
     }
   } finally {

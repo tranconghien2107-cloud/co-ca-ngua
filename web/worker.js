@@ -15,7 +15,7 @@ self.onmessage = (ev) => {
   try {
     if (m.loai === 'moPhong') {
       const ds = nuocHopLe(m.tt, m.g);
-      const sl = moPhongNuoc(m.tt, m.g, ds, { seed: m.seed, tu: m.tu, den: m.den, may: MAY_V001 });
+      const sl = moPhongNuoc(m.tt, m.g, ds, { seed: m.seed, tu: m.tu, den: m.den, may: m.may || MAY_V001 });
       self.postMessage({ maViec: m.maViec, sl });
     } else if (m.loai === 'suyNghi') {
       // Máy mạnh: chơi thử nước m.i từ lần j = tu..den-1, máy nền chơi tiếp; trả tổng cỏ cuối ván của đội đang đi.
@@ -25,7 +25,7 @@ self.onmessage = (ev) => {
       for (let j = m.tu; j < m.den; j++) tong += choiTiep(saoChep(sau), m.tt.luot, new XucXacSeed((m.seed + j * 7919) >>> 0), chon).tt.co[m.tt.luot];
       self.postMessage({ maViec: m.maViec, tong });
     } else if (m.loai === 'ruiRo') {
-      self.postMessage({ maViec: m.maViec, ruiRo: ruiRoMotLuot(m.phanPhoi, m.doiMinh, m.luot, { may: MAY_V001 }, m.phanSo) });
+      self.postMessage({ maViec: m.maViec, ruiRo: ruiRoMotLuot(m.phanPhoi, m.doiMinh, m.luot, { may: m.may || MAY_V001 }, m.phanSo) });
     }
   } catch (e) {
     self.postMessage({ maViec: m.maViec, loi: String((e && e.stack) || e) });

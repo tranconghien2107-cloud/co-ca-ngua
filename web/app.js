@@ -559,6 +559,7 @@ async function chayPhanTich(tt, g, soVanThem, khiXong, dungKhiChacSau = SO_VAN_T
   try {
     await phanTichNen(tt, g, {
       nhom: ung.nhom,
+      may: mayNen || undefined,
       kho: ung.kho,
       soVanThem,
       dungKhiChacSau,
@@ -751,6 +752,7 @@ async function danhGiaChuaGieo(tt) {
       let tot = null;
       await phanTichNen(tt, g, {
         nhom: ung.nhom,
+      may: mayNen || undefined,
         kho: ung.kho,
         soVanThem: 200,
         canDung: () => phien.dung,
@@ -857,7 +859,8 @@ async function danhGiaVan() {
     if (phien.huy) return;
     const b = cacQuyetDinh[j];
     k.textContent = `Đang xem nước ${j + 1}/${cacQuyetDinh.length}…`;
-    const r = await phanTichNen(b.tt, b.g, { nhom: ung.nhom, kho: ung.kho, soVanThem: 300, canDung: () => phien.dung, khiCoBang: () => {}, khiCoRuiRo: () => {} }).catch(() => null);
+    const r = await phanTichNen(b.tt, b.g, { nhom: ung.nhom,
+      may: mayNen || undefined, kho: ung.kho, soVanThem: 300, canDung: () => phien.dung, khiCoBang: () => {}, khiCoRuiRo: () => {} }).catch(() => null);
     if (!r) return;
     const daDi = moTaNuoc(b.ds[b.i]);
     const dongDaDi = r.gt.bangNuoc.find((y) => y.moTa === daDi);

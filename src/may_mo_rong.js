@@ -4,7 +4,7 @@
 
 import { LUAT } from './luat.config.js';
 import { apDung, oTuyetDoi, TAM, CHUONG, laNac } from './engine.js';
-import { diemNuoc, KHA_NANG_DA_MOT_LAN } from './may.js';
+import { diemNuoc, KHA_NANG_DA_MOT_LAN, taoChonNuoc } from './may.js';
 
 export const YEU_TO_MO_RONG = Object.freeze({
   nhichChuong: 'Nhích ngựa trong chuồng đích lên một nấc (thay vì ra quân hay đi con khác)',
@@ -92,4 +92,9 @@ export function taoChonNuocMoRong(may, L = LUAT) {
     }
     return tot;
   };
+}
+
+/** Hàm chọn nước của một máy bất kỳ: có yếu tố mở rộng (moRong) thì dùng, không thì như máy thường. */
+export function taoChonNuocMay(may, L = LUAT) {
+  return may && may.moRong ? taoChonNuocMoRong(may, L) : taoChonNuoc(may, L);
 }

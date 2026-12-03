@@ -8,7 +8,8 @@
 import { LUAT } from './luat.config.js';
 import { nuocHopLe, apDung, saoChep } from './engine.js';
 import { XucXacSeed } from './rng.js';
-import { MAY_V001, taoChonNuoc } from './may.js';
+import { MAY_V001 } from './may.js';
+import { taoChonNuocMay } from './may_mo_rong.js';
 
 /** Chênh dưới mức này (cỏ) thì luôn coi là ngang nhau (chủ dự án chốt 30/11/2026, YEU_CAU.md mục 3.C.1). */
 export const NGUONG_NGANG = 0.5;
@@ -104,7 +105,7 @@ export function gopSoLieu(a, b) {
  */
 export function moPhongNuoc(tt, g, ds, { seed, tu, den, may = MAY_V001, L = LUAT }) {
   const doi = tt.luot;
-  const chon = taoChonNuoc(may, L);
+  const chon = taoChonNuocMay(may, L);
   const sl = soLieuRong(ds.length);
   const sauNuoc = ds.map((n) => apDung(tt, g, n, L));
   const gt = new Float64Array(ds.length);

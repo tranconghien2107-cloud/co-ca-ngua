@@ -22,7 +22,8 @@
 
 import { LUAT } from './luat.config.js';
 import { nuocHopLe, apDung, doiBuoc, TAM, CHUONG } from './engine.js';
-import { MAY_V001, taoChonNuoc } from './may.js';
+import { MAY_V001 } from './may.js';
+import { taoChonNuocMay } from './may_mo_rong.js';
 import { CAC_CU_GIEO } from './phan_tich.js';
 
 const khoa = (t) => t.ngua.map((a) => a.join(',')).join('|') + '#' + t.thau + '#' + t.thang;
@@ -130,7 +131,7 @@ function taoNguCanh(doiMinh, { may = MAY_V001, L = LUAT, gioiHanGieoTiep = 4, ng
     // các lớp gieo tiếp (tối đa 4 lượt × gioiHan lớp).
     nganSachDauLuot: (0.5 * nganSach) / L.soDoi,
     nganSachMoiLop: (0.5 * nganSach) / (L.soDoi * gioiHanGieoTiep),
-    chon: taoChonNuoc(may, L),
+    chon: taoChonNuocMay(may, L),
     L,
     gioiHan: gioiHanGieoTiep,
     doiMinh,
