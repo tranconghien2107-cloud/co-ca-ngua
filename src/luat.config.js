@@ -2,7 +2,7 @@
 // Đổi bất kỳ tham số nào ở đây là đổi phiên bản luật: tăng LUAT.phienBan.
 
 export const LUAT = Object.freeze({
-  phienBan: '1.1.0',
+  phienBan: '1.2.0',
 
   soDoi: 4,
   soNguaMoiDoi: 4,
@@ -38,6 +38,12 @@ export const LUAT = Object.freeze({
   gieoTiepKhiKhongCoNuoc: true,
   // Gieo số thường cũng đá hết, đá dây chuyền, đá nhiều ngựa; mỗi bước đúng bằng tổng.
   daHetKhiKhongPhaiDoi: true,
+
+  // ---- Chủ dự án chốt ngày 03/12/2026 (luật 1.2.0) ----
+  // Gieo đôi mà ngựa vào chuồng được bằng cả đôi thì không được vào bằng một nửa (chỉ dùng một nửa để vào chuồng khi
+  // cả đôi không vào được: quá nấc 6 hoặc vướng ngựa mình trong chuồng). Ví dụ cách tâm 2 ô gieo 4-4 thì lên thẳng nấc 6;
+  // ở tâm gieo 1-1 thì lên nấc 2, không còn chọn nấc 1.
+  nuaVaoChuongChiKhiKhongVaoHet: true,
 });
 
 export const TEN_DOI = Object.freeze(['Đỏ', 'Xanh', 'Vàng', 'Lục']);

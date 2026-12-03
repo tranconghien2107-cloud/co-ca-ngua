@@ -1,5 +1,5 @@
 {
-  "phienBanLuat": "1.1.0",
+  "phienBanLuat": "1.2.0",
   "phienBanEngine": "0.1.0",
   "mayManhNhat": "v006",
   "ghiChu": "Máy mạnh nhất (mayManhNhat) là máy đối thủ trong game web. Bộ phân tích vẫn mô phỏng bằng v001 cho tới khi cài máy mạnh nhất vào phân tích (giai đoạn 5).",
@@ -28,6 +28,12 @@
       "giaTri": 12,
       "ngay": "2026-11-30",
       "noiDung": "Thầu 1 quân: lúc lên Thầu, đội không còn ngựa nào khác trên đường vòng thì mỗi đội kia trả 12, đội Thầu thu 36. Chủ dự án xác nhận: ngựa chưa ra quân hoặc bị đá về chuồng không tính là trên sân; chính con Thầu là con duy nhất trên sân; ván chỉ có một Thầu, đã có Thầu thì đội 1 ngựa lên thẳng 6 tính như bình thường."
+    },
+    {
+      "thamSo": "nuaVaoChuongChiKhiKhongVaoHet",
+      "giaTri": true,
+      "ngay": "2026-12-03",
+      "noiDung": "Gieo đôi mà ngựa vào chuồng được bằng cả đôi thì không được vào bằng một nửa; ở tâm gieo 1-1 chỉ lên nấc 2."
     }
   ],
   "capNhat": "2026-12-03",

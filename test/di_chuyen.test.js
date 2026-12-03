@@ -70,11 +70,26 @@ test('III.4 Lên chuồng: cách tâm d ô, gieo tổng S thì lên nấc S - d'
   assert.deepEqual(tomTat(nuoc(the({ ngua: { [DO]: [55] } }), [1, 3])), [`di:0:55>${nac(4)}`]);
 });
 
-test('III.4 Ở tâm gieo 1-1 thì chọn nấc 2 (theo tổng) hoặc nấc 1 (sập 1)', () => {
+test('Luật 1.2.0 (anh Hiền chốt 03/12): ở tâm gieo 1-1 chỉ còn lên nấc 2 (cả đôi vào được thì không vào bằng một nửa)', () => {
   const tt = the({ ngua: { [DO]: [55] } });
-  assert.deepEqual(tomTat(nuoc(tt, [1, 1])), [`di:0:55>${nac(1)}:nua`, `di:0:55>${nac(2)}`, 'raQuan:1']);
-  const { tt: sau } = di(tt, [1, 1], `di:0:55>${nac(1)}:nua`);
-  assert.deepEqual(sau.co, [294, 302, 302, 302]);
+  assert.deepEqual(tomTat(nuoc(tt, [1, 1])), [`di:0:55>${nac(2)}`, 'raQuan:1']);
+});
+
+test('Luật 1.2.0: cách tâm 2 ô gieo 4-4 thì lên thẳng nấc 6, gieo 3-3 lên thẳng nấc 4; không có cách vào nấc 2 hay nấc 1', () => {
+  const tt = the({ ngua: { [DO]: [53, 20] } });
+  const d44 = tomTat(nuoc(tt, [4, 4]));
+  assert.ok(d44.includes(`di:0:53>${nac(6)}`));
+  assert.ok(!d44.some((x) => x.startsWith('di:0:') && x.endsWith(':nua')));
+  const d33 = tomTat(nuoc(tt, [3, 3]));
+  assert.ok(d33.includes(`di:0:53>${nac(4)}`));
+  assert.ok(!d33.some((x) => x.startsWith('di:0:') && x.endsWith(':nua')));
+});
+
+test('Luật 1.2.0: cả đôi không vào được (quá nấc 6 hoặc vướng ngựa mình) thì vẫn được vào bằng một nửa', () => {
+  // Quá nấc 6: cách tâm 1 ô gieo 5-5 (cả đôi tới nấc 9) thì dùng 5 vào nấc 4.
+  assert.ok(tomTat(nuoc(the({ ngua: { [DO]: [54] } }), [5, 5])).includes(`di:0:54>${nac(4)}:nua`));
+  // Ngựa mình ở nấc 3: cách tâm 2 ô gieo 3-3 (cả đôi tới nấc 4) bị chặn, nửa 3 vào nấc 1 thì được.
+  assert.ok(tomTat(nuoc(the({ ngua: { [DO]: [53, nac(3)] } }), [3, 3])).includes(`di:0:53>${nac(1)}:nua`));
 });
 
 test('III.4 Gieo vượt quá nấc 6 thì không được đi nước đó', () => {

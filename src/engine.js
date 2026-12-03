@@ -175,10 +175,13 @@ export function nuocHopLe(tt, g, L = LUAT) {
     coNhich = true;
   }
   if (doiGieo) {
-    // Được dùng một nửa để lên chuồng.
+    // Được dùng một nửa để lên chuồng. Luật 1.2.0 (anh Hiền chốt 03/12/2026): nếu ngựa đó vào chuồng được bằng
+    // cả đôi thì không đưa ra cách vào bằng một nửa (vào nấc thấp hơn là nước bất lợi, không ai chọn).
     for (let h = 0; h < nguaMinh.length; h++) {
       const q = thuDi(tt, o, doi, h, nua, L);
-      if (q !== null && laNac(q)) ds.push({ loai: 'di', ngua: h, tu: nguaMinh[h], den: q, motNua: true });
+      if (q === null || !laNac(q)) continue;
+      if (L.nuaVaoChuongChiKhiKhongVaoHet && thuDi(tt, o, doi, h, tong, L) !== null) continue;
+      ds.push({ loai: 'di', ngua: h, tu: nguaMinh[h], den: q, motNua: true });
     }
     // Mục 1.3(c): một nửa ngoài đường chỉ khi không đi đủ tổng, không ra quân, không nhích được.
     if (!coNuocDuTong && !raQuan && !coNhich) {

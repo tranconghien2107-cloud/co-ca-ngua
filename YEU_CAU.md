@@ -45,8 +45,8 @@
   - Vượt quá nấc 6 thì không được đi nước đó.
   - Không được vượt ngựa mình trong chuồng: có ngựa mình ở nấc 2 thì ngựa sau vào tối đa nấc 1.
   - Được vào nấc thấp trước rồi nhích dần lên.
-  - Gieo đôi được dùng một nửa để lên chuồng, không bắt buộc đi đủ tổng hay ra quân (trừ khi đang bị buộc đá hoặc buộc ra quân).
-  - Ở tâm mà gieo 1-1 thì được chọn lên nấc 2 (theo tổng) hoặc nhích lên nấc 1.
+  - Gieo đôi được dùng một nửa để lên chuồng, không bắt buộc đi đủ tổng hay ra quân (trừ khi đang bị buộc đá hoặc buộc ra quân). **Luật 1.2.0 (chốt 03/12/2026):** nếu ngựa đó vào chuồng được bằng cả đôi thì phải vào bằng cả đôi, không được vào bằng một nửa; chỉ khi cả đôi không vào được (quá nấc 6 hoặc vướng ngựa mình trong chuồng) mới được vào bằng một nửa. Ví dụ cách tâm 2 ô gieo 4-4 thì lên thẳng nấc 6, gieo 3-3 thì lên thẳng nấc 4.
+  - Ở tâm mà gieo 1-1 thì lên nấc 2 (luật 1.2.0 bỏ lựa chọn nhích lên nấc 1).
 - **Trong chuồng** thì lên từng nấc một, không vượt nấc.
   - Lên nấc k+1 khi tổng xúc xắc đúng bằng k+1.
   - Gieo đôi bất kỳ thì được nhích lên 1 nấc. Gieo 1-6 thì không dùng để nhích.

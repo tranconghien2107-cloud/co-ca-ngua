@@ -121,3 +121,10 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 **Máy mô phỏng người**: khung học trọng số từ ván người chơi (`scripts/may_nguoi.js`), thử với "người giả" là máy v003 thì học lại trùng trên 75% lựa chọn. Chờ anh Hiền chơi khoảng 20 ván và xuất dữ liệu vào `tri_thuc/van_nguoi_choi/`.
 
 **Test**: `npm test` 108/108 đạt.
+
+## 03/12/2026: Luật 1.2.0 (vào chuồng bằng đôi)
+
+- Anh Hiền chốt: gieo đôi mà ngựa vào chuồng được bằng cả đôi thì không được vào bằng một nửa (ví dụ cách tâm 2 ô gieo 4-4 lên thẳng nấc 6, gieo 3-3 lên thẳng nấc 4). Chỉ khi cả đôi không vào được (quá nấc 6 hoặc vướng ngựa mình trong chuồng) mới vào bằng một nửa. Ở tâm gieo 1-1 chỉ còn lên nấc 2 (bỏ lựa chọn nhích nấc 1 đã chốt ngày 30/11).
+- Tham số `nuaVaoChuongChiKhiKhongVaoHet`, luật 1.1.0 → 1.2.0. File Word cập nhật, bản 1.1.0 giữ ở `luat_cu/`. `npm test` 112/112.
+- Chạy lại 100.000 ván (seed 20261130): 0 lỗi, 0 treo, trung bình 416,4 lần gieo mỗi ván, tỉ lệ ván có Thầu 49,1%. Kết quả luật 1.1.0 đổi tên thành `_loi_thoi`.
+- Các kết quả phân tích và giải đấu cũ thuộc luật 1.1.0: vân tay đổi nên kết quả phân tích lưu sẽ tự tính lại. Máy v006 vẫn dùng được (luật chỉ bớt một số nước kém).

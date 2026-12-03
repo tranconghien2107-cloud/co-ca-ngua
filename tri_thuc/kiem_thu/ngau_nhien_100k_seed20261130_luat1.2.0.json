@@ -1,0 +1,23 @@
+{
+  "ngay": "2026-12-03T08:47:39.422Z",
+  "phienBanLuat": "1.2.0",
+  "vanTayMa": "0179c967d413f5c6",
+  "seed": 20261130,
+  "soVanXong": 100000,
+  "soLoi": 0,
+  "gieoTrungBinhMoiVan": 416.4,
+  "gieoNhieuNhat": 1028,
+  "thangTheoDoi": [
+    24915,
+    25087,
+    24989,
+    25009
+  ],
+  "coTrungBinhCuoiVan": [
+    299.84,
+    300.14,
+    299.9,
+    300.12
+  ],
+  "tiLeVanCoThau": 0.4911
+}
