@@ -5,7 +5,10 @@
 //   3. Học trọng số (gốc + mở rộng) sao cho máy chọn đúng nước tốt nhất, ưu tiên những lần chọn sai thì thiệt nhiều.
 //   4. Đấu xác nhận với máy gốc.
 //
-//   node scripts/hoc_tu_tinh_huong.js --goc v005 --so-tinh-huong 1500 --van 300 --ten v006 [--seed 20261203]
+//   node scripts/hoc_tu_tinh_huong.js --goc v005 --so-tinh-huong 1500 --van 300 --ten v006 [--seed 20261203] [--bai-hoc]
+//
+// --bai-hoc: nạp thêm các bài học của Máy mạnh trong game (mỗi lần suy nghĩ 6 giây), lấy từ các file dữ liệu anh Hiền
+// xuất ra và chép vào tri_thuc/van_nguoi_choi/ (trường bai_hoc). Đây là cách kết quả suy nghĩ được tận dụng lâu dài.
 
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import os from 'node:os';
@@ -17,6 +20,7 @@ import { choiTiep } from '../src/phan_tich.js';
 import { XucXacSeed } from '../src/rng.js';
 import { taoChonNuoc, dacTrung, YEU_TO } from '../src/may.js';
 import { taoChonNuocMoRong, dacTrungMoRong, YEU_TO_MO_RONG } from '../src/may_mo_rong.js';
+import { moTaNuoc } from '../src/giai_thich.js';
 import { choiVan } from '../src/van.js';
 import { NhomLuong } from './nhom_luong.js';
 import { ketQuaMay, banThu } from '../src/giai_dau.js';
@@ -102,6 +106,25 @@ if (!isMainThread && workerData?.loai === 'gan_nhan') {
   });
   workers.forEach((w) => w.postMessage(null));
   console.log(`2. Gán nhãn xong, mỗi nước ${soVan} ván (${giay()}).`);
+  if (process.argv.includes('--bai-hoc')) {
+    // Bài học của Máy mạnh trong game: dùng thẳng cỏ kỳ vọng máy mạnh đã tính (bỏ những bài không khớp luật hiện tại).
+    const thuMuc = path.join(GOC, 'tri_thuc', 'van_nguoi_choi');
+    const daCo = new Set();
+    let them = 0;
+    for (const f of fs.readdirSync(thuMuc).filter((x) => x.endsWith('.json'))) {
+      const j = JSON.parse(fs.readFileSync(path.join(thuMuc, f), 'utf8'));
+      for (const b of j.bai_hoc || []) {
+        if (daCo.has(b.id)) continue;
+        daCo.add(b.id);
+        const tt = { ...b.tt, thang: null };
+        const ds = nuocHopLe(tt, b.gieo);
+        if (ds.length !== b.nuoc.length || ds.some((n, i) => moTaNuoc(n) !== b.nuoc[i])) continue;
+        tinhHuong.push({ tt, g: b.gieo, loai: ['bai_hoc_may_manh'], coKyVong: b.coKyVong });
+        them++;
+      }
+    }
+    console.log(`   Nạp thêm ${them} bài học của Máy mạnh từ dữ liệu game.`);
+  }
 
   // ---- 3. Học trọng số
   const TEN = [...Object.keys(YEU_TO), ...Object.keys(YEU_TO_MO_RONG)];

@@ -1,7 +1,7 @@
 // Service worker: cho ứng dụng chạy khi không có mạng. Mạng có thì luôn lấy bản mới (và cập nhật bộ nhớ đệm);
 // mất mạng thì dùng bản đã lưu.
 
-const BO_NHO = 'co-ca-ngua-v9';
+const BO_NHO = 'co-ca-ngua-v10';
 const TEP = [
   './', './index.html', './app.css', './app.js', './ban_co.js', './dieu_khien.js', './kho.js', './phan_tich_nen.js', './worker.js', './ve.js', './tu_dong.js',
   './manifest.webmanifest', './bieu_tuong/bieu_tuong_180.png', './bieu_tuong/bieu_tuong_192.png', './bieu_tuong/bieu_tuong_512.png',

@@ -7,7 +7,7 @@ import { taoChonNuoc } from '../src/may.js';
 import { moTaNuoc, soDep } from '../src/giai_thich.js';
 import { maTheCo, docMaTheCo } from '../src/the_co.js';
 import { CAC_CU_GIEO } from '../src/phan_tich.js';
-import { toaDo, viTriTuO, MAU_DOI, MAU_NHAT, KICH_THUOC } from './ban_co.js';
+import { toaDo, viTriTuO, gocChuong, MAU_DOI, MAU_NHAT, KICH_THUOC } from './ban_co.js';
 import { VanChoi, nguaCuaNuoc, dichCuaNgua, phatLaiBanGhi } from './dieu_khien.js';
 import { NhomWorker, phanTichNen, bangChoNguoiXem, suyNghiNuoc } from './phan_tich_nen.js';
 import { taoChonNuocMoRong } from '../src/may_mo_rong.js';
@@ -24,13 +24,65 @@ const SO_VAN_LAN_SAU = 50000;
 const SO_VAN_TOI_THIEU = 10000;
 const SO_VAN_GOI_Y = 30000;
 // Máy đối thủ trong ván: máy mạnh nhất đã rèn luyện (tên ghi ở tri_thuc/phien_ban.json), tải xong thì thay v001.
-// "Máy nhanh" chấm điểm từng nước ngay; "Máy mạnh" chơi thử mỗi nước SO_VAN_SUY_NGHI ván rồi mới chọn (chậm hơn).
-const SO_VAN_SUY_NGHI = 80;
+// "Máy nhanh" chấm điểm từng nước ngay; "Máy mạnh" chơi thử các nước tối đa 6 giây rồi mới chọn.
 let mayNen = null;
 let chonNhanh = taoChonNuoc();
 function chonMay(tt, g, ds, vaiTro) {
-  if (vaiTro === 'may_manh' && mayNen) return suyNghiNuoc(ung.nhomMay, tt, g, ds, mayNen, SO_VAN_SUY_NGHI);
+  if (vaiTro === 'may_manh' && mayNen) return mayManhSuyNghi(tt, g, ds);
   return chonNhanh(tt, g, ds);
+}
+
+// Máy mạnh suy nghĩ tối đa 6 giây (anh Hiền chốt 03/12/2026): chờ 1 giây, rồi đếm 5 › 4 › 3 › 2 › 1 trong chuồng, rồi đi.
+const THOI_GIAN_SUY_NGHI = 6000;
+async function mayManhSuyNghi(tt, g, ds) {
+  const doi = tt.luot;
+  const bd = Date.now();
+  const dongHo = setInterval(() => {
+    const conLai = Math.ceil((THOI_GIAN_SUY_NGHI - (Date.now() - bd)) / 1000);
+    hienDemNguoc(doi, conLai >= 1 && conLai <= 5 ? conLai : null);
+  }, 200);
+  try {
+    const kq = await suyNghiNuoc(ung.nhomMay, tt, g, ds, mayNen, { thoiGianMs: THOI_GIAN_SUY_NGHI - 400 });
+    // Chờ cho đủ 6 giây để số đếm chạy hết rồi mới đi.
+    const conCho = THOI_GIAN_SUY_NGHI - (Date.now() - bd);
+    if (conCho > 0) await new Promise((r) => setTimeout(r, conCho));
+    luuBaiHoc(tt, g, ds, kq);
+    return kq.i;
+  } finally {
+    clearInterval(dongHo);
+    hienDemNguoc(doi, null);
+  }
+}
+
+/** Số đếm ngược trong chuồng của đội đang nghĩ (cạnh dãy ngựa chưa ra). so = null thì ẩn. */
+function hienDemNguoc(doi, so) {
+  const svg = $('ban');
+  svg.querySelector('#demNguoc')?.remove();
+  if (so === null) return;
+  const [h, c] = gocChuong(doi);
+  // Đặt ở chỗ trống cuối dãy ngựa chưa ra (đáy chuồng); nếu chuồng còn đủ 4 con thì đặt ở góc trên bên phải.
+  const soTrongChuong = ung.van ? ung.van.tt.ngua[doi].filter((p) => p < 0).length : 4;
+  const [x, y] = soTrongChuong < 4 ? [c + 5.1, h + 4.95] : [c + 5.25, h + 0.8];
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('id', 'demNguoc');
+  g.innerHTML = `<circle cx="${x}" cy="${y}" r="0.55" fill="#1f2a37"/><text x="${x}" y="${y + 0.22}" text-anchor="middle" font-size="0.66" font-weight="800" fill="#fff">${so}</text>`;
+  svg.append(g);
+}
+
+/** Lưu kết quả suy nghĩ của máy mạnh thành bài học (rèn máy về sau, xem scripts/hoc_tu_tinh_huong.js --bai-hoc). */
+function luuBaiHoc(tt, g, ds, kq) {
+  if (!ung.kho || !kq || kq.soVan < 20) return;
+  ung.kho.luuBaiHoc({
+    id: 'bh-' + Date.now() + '-' + Math.floor(Math.random() * 1e6),
+    ngay: new Date().toISOString(),
+    may: mayNen?.ten,
+    tt: { ngua: tt.ngua, co: tt.co, thau: tt.thau, luot: tt.luot },
+    gieo: g,
+    nuoc: ds.map((n) => moTaNuoc(n)),
+    coKyVong: kq.coKyVong.map((x) => +x.toFixed(3)),
+    soVan: kq.soVan,
+    chon: kq.i,
+  }).catch(() => {});
 }
 const xucXac = new XucXacThat();
 
