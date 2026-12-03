@@ -33,7 +33,7 @@ if (!isMainThread) {
   const soVan = +arg('van', 2000);
   const nen = docMay(arg('nen', 'v004'));
   const j = JSON.parse(fs.readFileSync(path.join(GOC, file), 'utf8'));
-  const may = ['v003', 'v004', 'v005'].map((t) => { const m = docMay(t); return { ten: t, chon: m.moRong ? taoChonNuocMoRong(m) : taoChonNuoc(m) }; });
+  const may = (arg('may', 'v004,v005,v006')).split(',').map((t) => { const m = docMay(t); return { ten: t, chon: m.moRong ? taoChonNuocMoRong(m) : taoChonNuoc(m) }; });
 
   // Phân loại tình huống theo các điểm anh Hiền nêu (02/12/2026).
   const loai = (tt, g, ds) => {
