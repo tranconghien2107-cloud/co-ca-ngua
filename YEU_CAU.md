@@ -92,7 +92,7 @@
 - Đội đã có ngựa ở nấc 5 mà chưa có ngựa ở nấc 6 thì chỉ còn cách nhích, không thể có Thầu hay lên thẳng 6.
 
 **Sập 1.**
-- Ngựa nào rơi vào nấc 1 thì đội đó mất 6 cỏ, trả cho mỗi đội còn lại 2 cỏ. Áp dụng cho mọi ngựa, kể cả khi chọn nhích từ tâm lên nấc 1.
+- Ngựa nào rơi vào nấc 1 thì đội đó mất 6 cỏ, trả cho mỗi đội còn lại 2 cỏ. Áp dụng cho mọi ngựa, kể cả ngựa từ tâm vào nấc 1 (từ luật 1.2.0, ở tâm gieo 1-1 chỉ vào nấc 1 bằng một nửa khi nấc 2 đã có ngựa mình).
 - Khoản này độc lập với các khoản khác.
 - Người chơi đôi khi vẫn chủ động chấp nhận sập 1 để ngựa vào chuồng an toàn. **Phân tích phải xét cả lựa chọn này.**
 

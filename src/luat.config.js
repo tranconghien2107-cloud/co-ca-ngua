@@ -47,3 +47,13 @@ export const LUAT = Object.freeze({
 });
 
 export const TEN_DOI = Object.freeze(['Đỏ', 'Xanh', 'Vàng', 'Lục']);
+
+/**
+ * Bộ tham số luật theo phiên bản, để xem lại ván đã lưu đúng luật lúc chơi (KĐ5-01).
+ * Không ghi phiên bản thì coi là luật hiện tại. Luật 1.0.0 khác hướng buộc ra quân ngay trong engine nên không dựng lại được.
+ */
+export function luatTheoPhienBan(phienBan) {
+  if (!phienBan || phienBan === LUAT.phienBan) return LUAT;
+  if (phienBan === '1.1.0') return Object.freeze({ ...LUAT, phienBan: '1.1.0', nuaVaoChuongChiKhiKhongVaoHet: false });
+  throw new Error(`Ván chơi theo luật ${phienBan}, phần mềm không còn giữ luật này`);
+}

@@ -1,7 +1,7 @@
 // Service worker: cho ứng dụng chạy khi không có mạng. Mạng có thì luôn lấy bản mới (và cập nhật bộ nhớ đệm);
 // mất mạng thì dùng bản đã lưu.
 
-const BO_NHO = 'co-ca-ngua-v11';
+const BO_NHO = 'co-ca-ngua-v12';
 const TEP = [
   './', './index.html', './app.css', './app.js', './ban_co.js', './dieu_khien.js', './kho.js', './phan_tich_nen.js', './worker.js', './ve.js', './tu_dong.js',
   './manifest.webmanifest', './bieu_tuong/bieu_tuong_180.png', './bieu_tuong/bieu_tuong_192.png', './bieu_tuong/bieu_tuong_512.png',
@@ -10,7 +10,13 @@ const TEP = [
 ];
 
 self.addEventListener('install', (e) => {
-  e.waitUntil(caches.open(BO_NHO).then((c) => c.addAll(TEP)).then(() => self.skipWaiting()));
+  // Tải sẵn cả tệp máy mạnh nhất (tên đọc từ phien_ban.json), để lần đầu mở mà mất mạng vẫn có đúng máy (KĐ5-06).
+  const taiMay = (c) =>
+    fetch('../tri_thuc/phien_ban.json')
+      .then((r) => r.json())
+      .then((pb) => c.add(`../tri_thuc/may_choi/${pb.mayManhNhat}.json`))
+      .catch(() => {});
+  e.waitUntil(caches.open(BO_NHO).then((c) => c.addAll(TEP).then(() => taiMay(c))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', (e) => {

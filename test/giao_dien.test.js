@@ -225,3 +225,24 @@ test('Máy mạnh (02/12): máy chọn nước trả Promise vẫn đi đúng l�
   assert.ok(van.ghi.buoc.length > 0);
   assert.ok(van.ghi.buoc.every(([doi]) => doi !== 2));
 });
+
+test('KĐ5-01: xem lại ván luật 1.1.0 dùng đúng luật lúc chơi (ở tâm gieo 2-2, dùng một nửa lên nấc 2)', async () => {
+  const { luatTheoPhienBan, LUAT: luatNay } = await import('../src/luat.config.js');
+  const { nuocHopLe: hopLe, apDung: ad, TAM: tam, taoVanMoi: vanMoi } = await import('../src/engine.js');
+  const { maTheCo: ma } = await import('../src/the_co.js');
+  const L11 = luatTheoPhienBan('1.1.0');
+  assert.equal(L11.phienBan, '1.1.0');
+  assert.equal(L11.nuaVaoChuongChiKhiKhongVaoHet, false);
+  assert.equal(luatTheoPhienBan(undefined), luatNay);
+  assert.throws(() => luatTheoPhienBan('1.0.0'));
+  const tt = vanMoi(0);
+  tt.ngua[0] = [tam, 30, -1, -1];
+  const ds11 = hopLe(tt, [2, 2], L11);
+  const i = ds11.findIndex((n) => n.loai !== 'da' && n.tu === tam && n.den === tam + 2 && n.motNua);
+  assert.ok(i >= 0, 'luật 1.1.0 có nước dùng một nửa từ tâm lên nấc 2');
+  assert.ok(!hopLe(tt, [2, 2]).some((n) => n.tu === tam && n.den === tam + 2 && n.motNua), 'luật 1.2.0 bỏ nước này');
+  const ghi = { phienBanLuat: '1.1.0', theCoDau: ma(tt), gieoDiTruoc: [], diTruoc: 0, buoc: [[0, 2, 2, i]], sapXep: false };
+  const { cacBuoc, cuoi } = phatLaiBanGhi(ghi);
+  assert.equal(cacBuoc.length, 1);
+  assert.deepEqual(cuoi.ngua, ad(tt, [2, 2], ds11[i], L11).tt.ngua);
+});

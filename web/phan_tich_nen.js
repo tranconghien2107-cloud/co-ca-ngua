@@ -216,11 +216,12 @@ export async function suyNghiNuoc(nhom, tt, g, ds, mayNen, { thoiGianMs = 6000, 
   const het = Date.now() + thoiGianMs - 250; // chừa chút thời gian cho các việc đang chạy dở
   const viec = [];
   for (let tu = 0; tu < toiDa; tu += DOT) ds.forEach((nuoc, i) => viec.push({ loai: 'suyNghi', i, tt, g, nuoc, may: mayNen, seed, tu, den: tu + DOT }));
-  const tong = ds.map(() => 0), dem = ds.map(() => 0);
-  await nhom.chay(viec, (v, r) => { tong[v.i] += r.tong; dem[v.i] += v.den - v.tu; }, () => Date.now() >= het);
-  // Chỉ so trên số ván chung (các nước có thể lệch nhau một đợt khi hết giờ).
-  const n = Math.min(...dem);
-  const coKyVong = tong.map((t, i) => (dem[i] ? t / dem[i] : -Infinity));
+  // Lưu kết quả theo từng đợt (tu) để chỉ so trên các đợt mà mọi nước đều đã chơi xong: cùng dãy xúc xắc (KĐ5-04).
+  const theoDot = ds.map(() => new Map());
+  await nhom.chay(viec, (v, r) => { theoDot[v.i].set(v.tu, r.tong); }, () => Date.now() >= het);
+  const dotChung = [...theoDot[0].keys()].filter((tu) => theoDot.every((m) => m.has(tu)));
+  const n = dotChung.length * DOT;
+  const coKyVong = theoDot.map((m) => (n ? dotChung.reduce((a, tu) => a + m.get(tu), 0) / n : -Infinity));
   let tot = 0;
   coKyVong.forEach((x, i) => { if (x > coKyVong[tot]) tot = i; });
   return { i: tot, coKyVong, soVan: n };

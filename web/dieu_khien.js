@@ -1,7 +1,7 @@
 // Điều khiển một ván trong giao diện: gieo, liệt kê nước hợp lệ, đi, hoàn tác, ghi nhật ký và bản ghi ván.
 // Không phụ thuộc DOM để kiểm thử được bằng Node.
 
-import { LUAT, TEN_DOI } from '../src/luat.config.js';
+import { LUAT, TEN_DOI, luatTheoPhienBan } from '../src/luat.config.js';
 import { taoVanMoi, nuocHopLe, apDung, saoChep, chonNguoiDiTruoc, CHUONG } from '../src/engine.js';
 import { moTaNuoc } from '../src/giai_thich.js';
 import { maTheCo, docMaTheCo } from '../src/the_co.js';
@@ -138,8 +138,9 @@ export class VanChoi {
   }
 }
 
-/** Phát lại bản ghi ván: trả về danh sách thế cờ trước mỗi nước (để xem lại từng bước) và thế cờ cuối. */
-export function phatLaiBanGhi(ghi, L = LUAT) {
+/** Phát lại bản ghi ván: trả về danh sách thế cờ trước mỗi nước (để xem lại từng bước) và thế cờ cuối.
+ *  Mặc định dùng đúng luật lúc chơi (ghi.phienBanLuat), không dùng luật hiện tại (KĐ5-01). */
+export function phatLaiBanGhi(ghi, L = luatTheoPhienBan(ghi.phienBanLuat)) {
   let tt = ghi.theCoDau ? docMaTheCo(ghi.theCoDau, L) : taoVanMoi(ghi.diTruoc, L);
   const cacBuoc = [];
   for (const [doi, a, b, i] of ghi.buoc) {

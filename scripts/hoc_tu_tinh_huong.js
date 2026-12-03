@@ -24,6 +24,7 @@ import { moTaNuoc } from '../src/giai_thich.js';
 import { choiVan } from '../src/van.js';
 import { NhomLuong } from './nhom_luong.js';
 import { ketQuaMay, banThu } from '../src/giai_dau.js';
+import { LUAT } from '../src/luat.config.js';
 
 const GOC = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const docMay = (t) => {
@@ -185,7 +186,7 @@ if (!isMainThread && workerData?.loai === 'gan_nhan') {
   const ketQua = { ngay: new Date().toISOString(), goc: goc.ten, soTinhHuong: tinhHuong.length, soVanMoiNuoc: soVan, seed, thietTruoc: truoc, thietSau: sau, xacNhan: xn, trongSo, moRong };
   fs.writeFileSync(path.join(GOC, 'tri_thuc', 'may_choi', `hoc_tinh_huong_${ten}.json`), JSON.stringify(ketQua, null, 1) + '\n');
   if (xn.chenh > 2 * xn.saiSo) {
-    fs.writeFileSync(path.join(GOC, 'tri_thuc', 'may_choi', ten + '.json'), JSON.stringify({ ten, ngay: new Date().toISOString().slice(0, 10), phienBanLuat: '1.1.0', moTa: `Máy học từ ${tinhHuong.length} tình huống yếu (anh Hiền nêu 02/12), gán nhãn bằng chơi thử, từ ${goc.ten}.`, trongSo, ...(Object.keys(moRong).length ? { moRong } : {}), nguon: { tu: goc.ten, script: 'scripts/hoc_tu_tinh_huong.js', seed }, thanhTich: [{ ngay: new Date().toISOString().slice(0, 10), doiThu: `${goc.ten} (3 máy)`, soVan: 100000, chenh: +xn.chenh.toFixed(3), saiSo: +xn.saiSo.toFixed(3), tiLeThang: +xn.tiLeThang.toFixed(4) }] }, null, 2) + '\n');
+    fs.writeFileSync(path.join(GOC, 'tri_thuc', 'may_choi', ten + '.json'), JSON.stringify({ ten, ngay: new Date().toISOString().slice(0, 10), phienBanLuat: LUAT.phienBan, moTa: `Máy học từ ${tinhHuong.length} tình huống yếu (anh Hiền nêu 02/12), gán nhãn bằng chơi thử, từ ${goc.ten}.`, trongSo, ...(Object.keys(moRong).length ? { moRong } : {}), nguon: { tu: goc.ten, script: 'scripts/hoc_tu_tinh_huong.js', seed }, thanhTich: [{ ngay: new Date().toISOString().slice(0, 10), doiThu: `${goc.ten} (3 máy)`, soVan: 100000, seed: (seed + 990000001) >>> 0, chenh: +xn.chenh.toFixed(3), saiSo: +xn.saiSo.toFixed(3), tiLeThang: +xn.tiLeThang.toFixed(4) }] }, null, 2) + '\n');
     console.log(`Đã lưu ${ten}.`);
   } else console.log('Chưa hơn rõ ràng, không lưu máy mới.');
 }

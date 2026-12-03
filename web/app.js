@@ -42,10 +42,12 @@ async function mayManhSuyNghi(tt, g, ds) {
     hienDemNguoc(doi, conLai >= 1 && conLai <= 5 ? conLai : null);
   }, 200);
   try {
-    const kq = await suyNghiNuoc(ung.nhomMay, tt, g, ds, mayNen, { thoiGianMs: THOI_GIAN_SUY_NGHI - 400 });
+    // Nghĩ lỗi (worker hỏng) hoặc chưa chơi thử xong đợt nào thì đi theo Máy nhanh, không đứng yên (KĐ5-04).
+    const kq = await suyNghiNuoc(ung.nhomMay, tt, g, ds, mayNen, { thoiGianMs: THOI_GIAN_SUY_NGHI - 400 }).catch(() => null);
     // Chờ cho đủ 6 giây để số đếm chạy hết rồi mới đi.
     const conCho = THOI_GIAN_SUY_NGHI - (Date.now() - bd);
     if (conCho > 0) await new Promise((r) => setTimeout(r, conCho));
+    if (!kq || !kq.soVan) return chonNhanh(tt, g, ds);
     luuBaiHoc(tt, g, ds, kq);
     return kq.i;
   } finally {
@@ -459,6 +461,7 @@ function tocDo() {
 // Lịch tự động (máy đi, tự gieo, tự đi một nước). Mọi hẹn giờ cũ tự bỏ khi có thay đổi (KĐ3-01).
 const lich = new LichTuDong({
   chonMay,
+  chonMayDuPhong: (tt, g, ds) => chonNhanh(tt, g, ds),
   caiDat: () => ({ tocDo: tocDo(), tuGieo: $('tuGieo').checked, tuDiMotNuoc: $('tuDiMotNuoc').checked, dangChoi: ung.che === 'choi' && !!ung.van }),
   // Ngựa đi qua từng ô tới ô đích; ngựa bị đá bay về chuồng.
   hoatHinh: (van, i) => {

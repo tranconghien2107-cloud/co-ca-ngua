@@ -13,6 +13,8 @@ import { moPhongNuoc, tongHop } from '../src/phan_tich.js';
 import { taoChonNuoc } from '../src/may.js';
 import { taoChonNuocMoRong } from '../src/may_mo_rong.js';
 import { phatLaiBanGhi } from '../web/dieu_khien.js';
+import { moTaNuoc } from '../src/giai_thich.js';
+import { LUAT } from '../src/luat.config.js';
 
 const GOC = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const docMay = (t) => {
@@ -55,14 +57,21 @@ if (!isMainThread) {
   };
 
   const viec = [];
+  let boQua = 0;
   for (const v of j.van.filter((x) => x.ketQua && !x.tap)) {
     const { cacBuoc } = phatLaiBanGhi(v);
     cacBuoc.forEach((b, k) => {
       if (v.vaiTro[b.tt.luot] !== 'nguoi' || b.ds.length < 2) return;
       if (b.ds[0].uuTien === 'da' || b.ds[0].uuTien === 'raQuan') return; // bị buộc
+      // Ván chơi theo luật cũ: phát lại bằng luật lúc chơi; chỉ đánh giá lần chọn mà danh sách nước giống luật hiện tại (KĐ5-01).
+      if (v.phienBanLuat && v.phienBanLuat !== LUAT.phienBan) {
+        const moi = nuocHopLe(b.tt, b.g);
+        if (moi.length !== b.ds.length || moi.some((n, t) => moTaNuoc(n) !== moTaNuoc(b.ds[t]))) { boQua++; return; }
+      }
       viec.push({ id: viec.length, tt: b.tt, g: b.g, nguoi: b.i, loai: loai(b.tt, b.g, b.ds), seed: 424242 + viec.length * 100003, soVan, van: v.id, buoc: k });
     });
   }
+  if (boQua) console.log(`Bỏ ${boQua} lần chọn của ván luật cũ mà luật hiện tại không còn cùng danh sách nước.`);
   console.log(`${viec.length} lần phải chọn, mỗi nước chơi thử ${soVan} ván bằng máy ${nen.ten}`);
   const kq = new Array(viec.length);
   const workers = Array.from({ length: Math.max(1, os.cpus().length - 1) }, () => new Worker(fileURLToPath(import.meta.url), { workerData: { may: nen } }));

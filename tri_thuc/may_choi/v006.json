@@ -1,7 +1,7 @@
 {
   "ten": "v006",
   "ngay": "2026-12-03",
-  "phienBanLuat": "1.1.0",
+  "phienBanLuat": "1.2.0",
   "moTa": "Máy học từ 2500 tình huống yếu (anh Hiền nêu 02/12), gán nhãn bằng chơi thử, từ v005.",
   "trongSo": {
     "co": 1.7154,
@@ -41,7 +41,20 @@
       "soVan": 100000,
       "chenh": 3.371,
       "saiSo": 0.207,
-      "tiLeThang": 0.2763
+      "tiLeThang": 0.2763,
+      "seed": 1010261204,
+      "phienBanLuat": "1.1.0"
+    },
+    {
+      "ngay": "2026-12-03",
+      "doiThu": "v005 (3 máy)",
+      "soVan": 100000,
+      "seed": 941000001,
+      "chenh": 3.49,
+      "saiSo": 0.21,
+      "phienBanLuat": "1.2.0",
+      "nguon": "Kiểm định (KIEM_DINH.md, luật 1.2.0)"
     }
-  ]
+  ],
+  "ghiChuLuat": "Rèn dưới luật 1.1.0. Kiểm định đo lại dưới luật 1.2.0 (03/12): vẫn mạnh như cũ, dùng tiếp cho luật 1.2.0."
 }

@@ -5,7 +5,8 @@
 import { LUAT } from './luat.config.js';
 import { apDung, saoChep } from './engine.js';
 import { XucXacSeed } from './rng.js';
-import { taoChonNuoc, diemNuoc } from './may.js';
+import { diemNuoc } from './may.js';
+import { taoChonNuocMay } from './may_mo_rong.js';
 import { choiTiep } from './phan_tich.js';
 
 /**
@@ -15,7 +16,7 @@ import { choiTiep } from './phan_tich.js';
  * @param {number} catBot   chỉ suy nghĩ kỹ các nước có điểm nhanh không kém nước tốt nhất quá mức này (bỏ nước quá kém)
  */
 export function taoChonNuocSuyNghi(mayNen, K = 100, seed = 1, catBot = Infinity, L = LUAT) {
-  const nhanh = taoChonNuoc(mayNen, L);
+  const nhanh = taoChonNuocMay(mayNen, L); // có yếu tố mở rộng (moRong) thì dùng luôn (KĐ5-05)
   let dem = 0;
   return (tt, g, ds) => {
     if (ds.length === 1) return 0;

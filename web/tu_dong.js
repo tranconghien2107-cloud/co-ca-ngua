@@ -17,7 +17,8 @@ export class LichTuDong {
    * @param {Function} [o.hen] setTimeout          (thay được bằng đồng hồ giả khi kiểm thử)
    * @param {Function} [o.huy] clearTimeout
    */
-  constructor({ chonMay, caiDat, sauKhiDoi = () => {}, hen = (f, ms) => setTimeout(f, ms), huy = (id) => clearTimeout(id), hoatHinh = null, choSauGieo = null }) {
+  constructor({ chonMay, chonMayDuPhong = null, caiDat, sauKhiDoi = () => {}, hen = (f, ms) => setTimeout(f, ms), huy = (id) => clearTimeout(id), hoatHinh = null, choSauGieo = null }) {
+    this.chonMayDuPhong = chonMayDuPhong; // (tt, g, ds) => i, dùng khi máy mạnh nghĩ bị lỗi
     this.chonMay = chonMay;
     this.hoatHinh = hoatHinh; // (van, i) => Promise: hiệu ứng ngựa đi trước khi áp dụng nước (giao diện)
     this.choSauGieo = choSauGieo; // (van) => ms máy chờ sau khi gieo, cho người xem kịp thấy mũi tên
@@ -128,7 +129,8 @@ export class LichTuDong {
         // Máy mạnh suy nghĩ trong nền: chỉ đi nếu trong lúc nghĩ không có gì thay đổi.
         const so = this.soLuot, ds = van.ds;
         const bd = Date.now();
-        Promise.resolve(kq).then((i) => {
+        // Lỗi khi nghĩ thì đi theo Máy nhanh (chonMayDuPhong), không để máy đứng yên.
+        Promise.resolve(kq).catch(() => (this.chonMayDuPhong ? this.chonMayDuPhong(van.tt, van.g, ds) : 0)).then((i) => {
           if (so !== this.soLuot || van !== this.van || van.ds !== ds) return;
           this._dat((van2) => {
             if (!van2.laMay() || van2.ds !== ds) return;

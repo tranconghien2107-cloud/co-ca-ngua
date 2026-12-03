@@ -128,3 +128,19 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 - Tham số `nuaVaoChuongChiKhiKhongVaoHet`, luật 1.1.0 → 1.2.0. File Word cập nhật, bản 1.1.0 giữ ở `luat_cu/`. `npm test` 112/112.
 - Chạy lại 100.000 ván (seed 20261130): 0 lỗi, 0 treo, trung bình 416,4 lần gieo mỗi ván, tỉ lệ ván có Thầu 49,1%. Kết quả luật 1.1.0 đổi tên thành `_loi_thoi`.
 - Các kết quả phân tích và giải đấu cũ thuộc luật 1.1.0: vân tay đổi nên kết quả phân tích lưu sẽ tự tính lại. Máy v006 vẫn dùng được (luật chỉ bớt một số nước kém).
+
+## 03/12/2026: Sửa theo kiểm định luật 1.2.0 (KĐ5-01 đến KĐ5-06)
+
+- KĐ5-01: `luatTheoPhienBan()` trong `src/luat.config.js` dựng lại bộ luật 1.1.0 (luật 1.0.0 khác hướng buộc ra quân trong engine nên báo không còn giữ). `phatLaiBanGhi` mặc định dùng luật ghi trong bản ghi. `scripts/danh_gia_quyet_dinh.js` phát lại ván luật cũ bằng luật lúc chơi và bỏ những lần chọn mà luật hiện tại cho danh sách nước khác. `hoc_tu_tinh_huong.js --bai-hoc` vốn đã bỏ bài học không khớp luật. Test mới trong `test/giao_dien.test.js`.
+- KĐ5-02: máy rèn bằng `hoc_tu_tinh_huong.js` ghi `LUAT.phienBan` và seed xác nhận. `v006.json`: thêm seed cho thành tích cũ (luật 1.1.0) và dòng thành tích luật 1.2.0 do kiểm định đo (+3,49 ± 0,21 với v005, seed 941000001).
+- KĐ5-03: sửa câu "nhích từ tâm lên nấc 1" trong YEU_CAU.md và file Word mục V.5; sửa ghi chú `phien_ban.json`.
+- KĐ5-04: máy mạnh suy nghĩ chỉ so trên các đợt mà mọi nước đều chơi xong (cùng xúc xắc). Nghĩ lỗi hoặc chưa xong đợt nào thì đi theo Máy nhanh (`chonMayDuPhong`).
+- KĐ5-05: `src/may_suy_nghi.js` chơi thử bằng `taoChonNuocMay` (có yếu tố mở rộng).
+- KĐ5-06: service worker tải sẵn tệp máy mạnh nhất (bộ nhớ đệm v12).
+- `npm test` 113/113, test kiểm định 40/40.
+
+## 03/12/2026: Giai đoạn 5 bắt đầu, bộ não (mạng nơ-ron)
+
+- `src/nao.js`: mã hoá thế cờ nhìn từ đội vừa đi (xoay màu và bàn cờ), mạng 1 lớp ẩn đoán cỏ cuối ván. Máy bộ não thử từng nước và chọn nước bộ não đoán tốt nhất (chưa nghĩ trước nhiều nước).
+- `scripts/ren_nao.js`: mỗi vòng sinh 30.000 ván tự chơi (vòng đầu bằng v006), học, rồi đấu 1 bộ não với 3 v006 (20.000 ván).
+- Đợt 1 (`nao_001`, 96 nơ-ron ẩn): -2,98 → -1,88 → -1,02 cỏ mỗi ván so với v006 sau 3 vòng (± 0,45). Tiến dần, chưa vượt v006.
