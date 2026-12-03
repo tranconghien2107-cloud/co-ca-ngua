@@ -8,6 +8,24 @@ node --test "test_kiem_dinh/*.test.js"
 
 ---
 
+## Luật 1.2.0, kiểm lại lần 2 (commit 4161f03, ngày 03/12/2026)
+
+### Kết luận: **ĐẠT**
+
+| Mục | Trạng thái | Đã kiểm |
+|---|---|---|
+| KĐ5-01 Xem lại ván theo luật lúc chơi | **Đã sửa, đạt** | Hàm `luatTheoPhienBan` dựng lại luật 1.1.0. `phatLaiBanGhi` mặc định dùng luật ghi trong ván. Làm lại đúng tình huống tái hiện cũ (ở tâm và ô 30, gieo 2-2, ván chọn "lên nấc 2 bằng một nửa"): giờ phát lại đúng nước đó. Bản ghi không có số phiên bản thì vẫn báo lỗi rõ ràng, không phát lại sai. 20 ván anh Hiền chơi vẫn phát lại giống hệt. `danh_gia_quyet_dinh.js` bỏ qua những lần chọn mà luật mới không còn cùng danh sách nước, nên không trộn hai luật |
+| KĐ5-02 Ghi đúng phiên bản luật | **Đã sửa, đạt** | `hoc_tu_tinh_huong.js` dùng `LUAT.phienBan` và ghi thêm seed xác nhận. `v006.json` có thêm dòng thành tích dưới luật 1.2.0 (seed 941000001, +3,49 ± 0,21), dòng cũ được ghi rõ là luật 1.1.0 |
+| KĐ5-03 Câu luật cũ | Đã sửa | `YEU_CAU.md` và file Word mục Sập 1 nay ghi: từ luật 1.2.0, ở tâm gieo 1-1 chỉ vào nấc 1 bằng một nửa khi nấc 2 đã có ngựa mình. Câu này khớp với engine. Ghi chú trong `phien_ban.json` đã cập nhật |
+| KĐ5-04 Máy mạnh suy nghĩ | Đã sửa | Chỉ so các nước trên những đợt mà nước nào cũng đã chơi xong, nên mọi nước dùng chung xúc xắc. Máy mạnh nghĩ bị lỗi thì đi theo Máy nhanh. Chạy lại thử bằng Chrome headless trong 90 giây, 4 đội Máy mạnh: đếm ngược 5 đến 1, mỗi lần nghĩ khoảng 4.900 ván, lưu 5 bài học, không có lỗi JavaScript |
+| KĐ5-05 Máy suy nghĩ trong phòng thí nghiệm | Đã sửa | Dùng `taoChonNuocMay`, có yếu tố mở rộng |
+| KĐ5-06 Tải sẵn máy mạnh nhất cho lúc không có mạng | Đã sửa | Khi cài service worker, tải sẵn luôn tệp máy ghi trong `phien_ban.json` |
+| Test | Đạt | `npm test` 113/113, test kiểm định 40/40 |
+
+Commit này cũng mở đầu giai đoạn 5: bộ não mạng nơ-ron (`src/nao.js`) và script rèn (`scripts/ren_nao.js`). Phần này chưa thuộc lần kiểm định này, sẽ kiểm khi giai đoạn 5 báo "chờ kiểm định".
+
+---
+
 ## Luật 1.2.0 và các thay đổi sau giai đoạn 4 (kiểm trên commit c253d79, ngày 03/12/2026)
 
 ### Kết luận: **CẦN SỬA** (2 việc nhỏ, không đụng engine)
