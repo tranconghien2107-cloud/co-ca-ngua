@@ -11,7 +11,7 @@ import { fileURLToPath } from 'node:url';
 import { nuocHopLe, apDung, laDoi, la16, laNac, TAM, oTuyetDoi, CHUONG } from '../src/engine.js';
 import { moPhongNuoc, tongHop } from '../src/phan_tich.js';
 import { taoChonNuoc } from '../src/may.js';
-import { taoChonNuocMoRong } from '../src/may_mo_rong.js';
+import { taoChonNuocMoRong, taoChonNuocMay } from '../src/may_mo_rong.js';
 import { phatLaiBanGhi } from '../web/dieu_khien.js';
 import { moTaNuoc } from '../src/giai_thich.js';
 import { LUAT } from '../src/luat.config.js';
@@ -19,7 +19,7 @@ import { LUAT } from '../src/luat.config.js';
 const GOC = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const docMay = (t) => {
   const j = JSON.parse(fs.readFileSync(path.join(GOC, 'tri_thuc', 'may_choi', t + '.json'), 'utf8'));
-  return { ten: j.ten, trongSo: j.trongSo, ...(j.moRong ? { moRong: j.moRong } : {}) };
+  return { ten: j.ten, trongSo: j.trongSo, ...(j.moRong ? { moRong: j.moRong } : {}), ...(j.nao ? { nao: j.nao, heSoNao: j.heSoNao } : {}) };
 };
 
 if (!isMainThread) {
@@ -35,7 +35,7 @@ if (!isMainThread) {
   const soVan = +arg('van', 2000);
   const nen = docMay(arg('nen', 'v004'));
   const j = JSON.parse(fs.readFileSync(path.join(GOC, file), 'utf8'));
-  const may = (arg('may', 'v004,v005,v006')).split(',').map((t) => { const m = docMay(t); return { ten: t, chon: m.moRong ? taoChonNuocMoRong(m) : taoChonNuoc(m) }; });
+  const may = (arg('may', 'v004,v005,v006')).split(',').map((t) => { const m = docMay(t); return { ten: t, chon: taoChonNuocMay(m) }; });
 
   // Phân loại tình huống theo các điểm anh Hiền nêu (02/12/2026).
   const loai = (tt, g, ds) => {

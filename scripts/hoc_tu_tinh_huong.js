@@ -19,7 +19,7 @@ import { nuocHopLe, apDung, saoChep, laDoi, la16, laNac, TAM, CHUONG, oTuyetDoi 
 import { choiTiep } from '../src/phan_tich.js';
 import { XucXacSeed } from '../src/rng.js';
 import { taoChonNuoc, dacTrung, YEU_TO } from '../src/may.js';
-import { taoChonNuocMoRong, dacTrungMoRong, YEU_TO_MO_RONG } from '../src/may_mo_rong.js';
+import { taoChonNuocMoRong, taoChonNuocMay, dacTrungMoRong, YEU_TO_MO_RONG } from '../src/may_mo_rong.js';
 import { moTaNuoc } from '../src/giai_thich.js';
 import { choiVan } from '../src/van.js';
 import { NhomLuong } from './nhom_luong.js';
@@ -31,9 +31,9 @@ import { docMaTheCo } from '../src/the_co.js';
 const GOC = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const docMay = (t) => {
   const j = JSON.parse(fs.readFileSync(path.join(GOC, 'tri_thuc', 'may_choi', t + '.json'), 'utf8'));
-  return { ten: j.ten, trongSo: j.trongSo, ...(j.moRong ? { moRong: j.moRong } : {}) };
+  return { ten: j.ten, trongSo: j.trongSo, ...(j.moRong ? { moRong: j.moRong } : {}), ...(j.nao ? { nao: j.nao, heSoNao: j.heSoNao } : {}) };
 };
-const taoChon = (m) => (m.moRong ? taoChonNuocMoRong(m) : taoChonNuoc(m));
+const taoChon = (m) => taoChonNuocMay(m);
 
 if (!isMainThread && workerData?.loai === 'gan_nhan') {
   const chon = taoChon(workerData.may);

@@ -19,7 +19,7 @@ export function docMay(ten) {
   const f = path.join(THU_MUC_MAY, ten + '.json');
   if (fs.existsSync(f)) {
     const j = JSON.parse(fs.readFileSync(f, 'utf8'));
-    return { ten: j.ten, trongSo: j.trongSo, ...(j.moRong ? { moRong: j.moRong } : {}) };
+    return { ten: j.ten, trongSo: j.trongSo, ...(j.moRong ? { moRong: j.moRong } : {}), ...(j.nao ? { nao: j.nao, heSoNao: j.heSoNao } : {}) };
   }
   if (ten === 'v001') return MAY_V001;
   throw new Error('Không có máy ' + ten);

@@ -26,7 +26,7 @@ const MAY_PT = (() => {
   const goc = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
   const pb = JSON.parse(fs.readFileSync(path.join(goc, 'tri_thuc', 'phien_ban.json'), 'utf8'));
   const j = JSON.parse(fs.readFileSync(path.join(goc, 'tri_thuc', 'may_choi', pb.mayManhNhat + '.json'), 'utf8'));
-  return { ten: j.ten, trongSo: j.trongSo, ...(j.moRong ? { moRong: j.moRong } : {}) };
+  return { ten: j.ten, trongSo: j.trongSo, ...(j.moRong ? { moRong: j.moRong } : {}), ...(j.nao ? { nao: j.nao, heSoNao: j.heSoNao } : {}) };
 })();
 import { cacLuotRuiRo, ruiRoMotLuot, gopPhanPhoi, ketQuaRuiRo } from '../src/rui_ro.js';
 import { giaiThich, soDep, moTaNuoc } from '../src/giai_thich.js';

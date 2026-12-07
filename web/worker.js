@@ -5,13 +5,27 @@ import { nuocHopLe } from '../src/engine.js';
 import { moPhongNuoc } from '../src/phan_tich.js';
 import { ruiRoMotLuot } from '../src/rui_ro.js';
 import { MAY_V001, taoChonNuoc } from '../src/may.js';
-import { taoChonNuocMoRong } from '../src/may_mo_rong.js';
+import { taoChonNuocMay } from '../src/may_mo_rong.js';
 import { choiTiep } from '../src/phan_tich.js';
 import { apDung, saoChep } from '../src/engine.js';
 import { XucXacSeed } from '../src/rng.js';
 
+// Máy có bộ não chỉ gửi đầy đủ một lần; các lần sau gửi { ten, naoTheoTen } và lấy lại bản đã lưu (cùng đối tượng,
+// để bộ não đã đọc được dùng lại).
+const mayDaNhan = new Map();
+const layMay = (may) => {
+  if (!may) return may;
+  if (may.naoTheoTen) return mayDaNhan.get(may.ten);
+  if (may.nao) {
+    if (!mayDaNhan.has(may.ten)) mayDaNhan.set(may.ten, may);
+    return mayDaNhan.get(may.ten);
+  }
+  return may;
+};
+
 self.onmessage = (ev) => {
   const m = ev.data;
+  m.may = layMay(m.may);
   try {
     if (m.loai === 'moPhong') {
       const ds = nuocHopLe(m.tt, m.g);
@@ -19,7 +33,7 @@ self.onmessage = (ev) => {
       self.postMessage({ maViec: m.maViec, sl });
     } else if (m.loai === 'suyNghi') {
       // Máy mạnh: chơi thử nước m.i từ lần j = tu..den-1, máy nền chơi tiếp; trả tổng cỏ cuối ván của đội đang đi.
-      const chon = m.may.moRong ? taoChonNuocMoRong(m.may) : taoChonNuoc(m.may);
+      const chon = taoChonNuocMay(m.may);
       const sau = apDung(m.tt, m.g, m.nuoc).tt;
       let tong = 0;
       for (let j = m.tu; j < m.den; j++) tong += choiTiep(saoChep(sau), m.tt.luot, new XucXacSeed((m.seed + j * 7919) >>> 0), chon).tt.co[m.tt.luot];

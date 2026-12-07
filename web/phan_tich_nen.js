@@ -67,7 +67,14 @@ export class NhomWorker {
           moiKetQua(v, ev.data);
           giao(w);
         };
-        w.postMessage({ ...v, maViec });
+        // Bộ não của máy ghép khá nặng (khoảng 240 KB): mỗi worker chỉ nhận một lần, các việc sau gửi tên máy.
+        let may = v.may;
+        if (may && may.nao) {
+          w._daGui = w._daGui || new Set();
+          if (w._daGui.has(may.ten)) may = { ten: may.ten, naoTheoTen: true };
+          else w._daGui.add(may.ten);
+        }
+        w.postMessage({ ...v, ...(v.may ? { may } : {}), maViec });
       };
       for (const w of this.workers) giao(w);
     });
@@ -75,7 +82,7 @@ export class NhomWorker {
 }
 
 /** Vân tay mã giống scripts/phan_tich.js, để bản ghi tri thức của điện thoại và máy tính trộn được với nhau. */
-const FILE_VAN_TAY = ['src/engine.js', 'src/luat.config.js', 'src/may.js', 'src/phan_tich.js', 'src/rng.js', 'src/may_mo_rong.js'];
+const FILE_VAN_TAY = ['src/engine.js', 'src/luat.config.js', 'src/may.js', 'src/phan_tich.js', 'src/rng.js', 'src/may_mo_rong.js', 'src/nao.js'];
 let vanTayDaTinh = null;
 export async function vanTayMa() {
   if (vanTayDaTinh) return vanTayDaTinh;

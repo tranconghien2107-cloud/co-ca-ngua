@@ -5,6 +5,7 @@
 import { LUAT } from './luat.config.js';
 import { apDung, oTuyetDoi, TAM, CHUONG, laNac } from './engine.js';
 import { diemNuoc, KHA_NANG_DA_MOT_LAN, taoChonNuoc } from './may.js';
+import { Nao, taoChonNuocNao, taoChonNuocGhep } from './nao.js';
 
 export const YEU_TO_MO_RONG = Object.freeze({
   nhichChuong: 'Nhích ngựa trong chuồng đích lên một nấc (thay vì ra quân hay đi con khác)',
@@ -101,7 +102,18 @@ export function taoChonNuocMoRong(may, L = LUAT) {
   };
 }
 
-/** Hàm chọn nước của một máy bất kỳ: có yếu tố mở rộng (moRong) thì dùng, không thì như máy thường. */
+const naoDaDoc = new WeakMap();
+const docNao = (may) => {
+  let n = naoDaDoc.get(may);
+  if (!n) naoDaDoc.set(may, (n = Nao.tuJson(may.nao)));
+  return n;
+};
+
+/**
+ * Hàm chọn nước của một máy bất kỳ: máy ghép (trọng số + bộ não, giai đoạn 5), bộ não đơn, máy có yếu tố mở rộng
+ * (moRong), hoặc máy thường.
+ */
 export function taoChonNuocMay(may, L = LUAT) {
+  if (may && may.nao) return may.trongSo ? taoChonNuocGhep(docNao(may), may, may.heSoNao ?? 1, L) : taoChonNuocNao(docNao(may), L);
   return may && may.moRong ? taoChonNuocMoRong(may, L) : taoChonNuoc(may, L);
 }

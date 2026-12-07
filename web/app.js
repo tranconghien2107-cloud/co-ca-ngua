@@ -10,7 +10,7 @@ import { CAC_CU_GIEO } from '../src/phan_tich.js';
 import { toaDo, viTriTuO, gocChuong, MAU_DOI, MAU_NHAT, KICH_THUOC } from './ban_co.js';
 import { VanChoi, nguaCuaNuoc, dichCuaNgua, phatLaiBanGhi, sapXepNgua } from './dieu_khien.js';
 import { NhomWorker, phanTichNen, bangChoNguoiXem, suyNghiNuoc } from './phan_tich_nen.js';
-import { taoChonNuocMoRong } from '../src/may_mo_rong.js';
+import { taoChonNuocMay } from '../src/may_mo_rong.js';
 import { taoKho } from './kho.js';
 import { LichTuDong } from './tu_dong.js';
 import { veBan as veBanSvg, muiTenCuaNuoc, nuocAnCo, hoatHinhNuoc } from './ve.js';
@@ -109,8 +109,8 @@ async function taiMayManh() {
   try {
     const pb = await fetch('../tri_thuc/phien_ban.json').then((r) => r.json());
     const j = await fetch(`../tri_thuc/may_choi/${pb.mayManhNhat}.json`).then((r) => r.json());
-    mayNen = { ten: j.ten, trongSo: j.trongSo, ...(j.moRong ? { moRong: j.moRong } : {}) };
-    chonNhanh = j.moRong ? taoChonNuocMoRong(mayNen) : taoChonNuoc(mayNen);
+    mayNen = { ten: j.ten, trongSo: j.trongSo, ...(j.moRong ? { moRong: j.moRong } : {}), ...(j.nao ? { nao: j.nao, heSoNao: j.heSoNao } : {}) };
+    chonNhanh = taoChonNuocMay(mayNen);
     ung.tenMay = j.ten;
   } catch {
     ung.tenMay = 'v001';

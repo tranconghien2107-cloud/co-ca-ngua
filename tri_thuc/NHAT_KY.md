@@ -151,3 +151,11 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 - Cháy: ván 04/12 lúc 7h37 (van-1796343795924) tính đúng. `scripts/kiem_chay.js` tính lại khoản trả cuối ván bằng cách viết độc lập từ YEU_CAU.md và so với engine: 39 ván người chơi (10 ván 1 đội cháy, 1 ván 2 đội cháy) và 30.000 ván v006 tự chơi (6.135 ván cháy 1 đội, 1.117 ván cháy 2, 128 ván cháy cả 3): 0 lệch, tổng cỏ luôn 1.200.
 - Lỗi đánh số ngựa: màn Sắp thế cờ giữ thứ tự ngựa theo lúc đặt, nên Phân tích gọi sai "ngựa 1, 2...". 30/83 thế cờ đã phân tích bị lệch. Sửa: `capNhatSap` sắp lại ngựa theo độ xa. Kết quả cũ lệch tự bị gạt sang "lỗi thời" (danh sách nước khác). Ván chơi: 22 ván, mọi nước đều đúng thứ tự.
 - Đánh giá 616 lần anh phải chọn (v006 chơi thử 1.000 ván mỗi nước): anh thiệt trung bình 0,25 cỏ/lần, v006 0,44, v005 0,63. Anh vẫn chọn tốt hơn máy ở mọi loại tình huống, trừ nhích trong chuồng (ngang nhau).
+
+## 07/12/2026: Giai đoạn 5, máy v007 (máy ghép) vào game
+
+- Bộ não đơn (nao_003, 96 nơ-ron ẩn, khoảng 1,3 triệu ván tự chơi) ngang v006 (+0,01 đến +0,08 ± 0,46), không vượt được: sai số đoán cỏ cuối ván dừng ở khoảng 22,9 cỏ.
+- Máy ghép (`taoChonNuocGhep` trong `src/nao.js`): điểm v006 + h × cỏ bộ não đoán. Thử h = 0,3 đến 25 (20.000 ván mỗi mức), tốt nhất h từ 3 đến 6. Xác nhận 100.000 ván với 3 v006: h = 5 được +0,78 ± 0,21 (seed 20261231, chọn trong 3 ứng viên), lần xác nhận độc lập +0,71 ± 0,21 (seed 941000001). Lưu thành `tri_thuc/may_choi/v007.json`, `phien_ban.json` mayManhNhat = v007 (anh Hiền đồng ý thay máy mạnh hơn trong ngày 07/12).
+- Rèn bộ não bằng máy ghép tự chơi (nao_004) không tốt hơn nao_003.
+- v007 kiểu cũ (máy trọng số rèn từ 2.500 tình huống, 927 bài học Máy mạnh, 544 thế cờ trong ván anh, 46 thế cờ anh đã phân tích; đáp án luôn do chơi thử): +0,35 ± 0,21, chưa đủ rõ nên không dùng (báo cáo `hoc_tinh_huong_v007.json`).
+- Giao diện: `taoChonNuocMay` nhận máy có bộ não; worker nhận bộ não một lần rồi gọi theo tên; vân tay gồm `src/nao.js`; bộ nhớ đệm v14. Máy mạnh v007 suy nghĩ 6 giây chơi thử khoảng 3.300 ván (v006 khoảng 4.800). Máy ghép chậm hơn v006 khoảng 28%.

@@ -125,8 +125,7 @@ if (!isMainThread && workerData?.loai === 'sinh') {
     nhatKy.push({ vong, mayChoi: mayChoi.ten, soMau: tong, saiTruoc: +truoc.toFixed(2), saiSau: +sau.toFixed(2), chenhVoiV006: +xn.chenh.toFixed(3), saiSo: +xn.saiSo.toFixed(3) });
     fs.writeFileSync(path.join(THU_MUC, ten + '.json'), JSON.stringify({ ten, ngay: new Date().toISOString(), phienBanLuat: LUAT.phienBan, moTa: 'Bộ não (mạng nơ-ron 1 lớp ẩn) đoán cỏ cuối ván, rèn bằng tự chơi.', nao: nao.sangJson(), nhatKy }) + '\n');
     // Giữ thêm bản có kết quả đấu thử tốt nhất (đấu thử 20.000 ván còn nhiễu, vòng sau có thể kém vòng trước).
-    if (xn.chenh > totNhat) { totNhat = xn.chenh; fs.writeFileSync(path.join(THU_MUC, ten + '_tot.json'), JSON.stringify({ ten: ten + '_tot', ngay: new Date().toISOString(), phienBanLuat: LUAT.phienBan, moTa: `Bản tốt nhất của ${ten} (vòng ${vong})`, nao: nao.sangJson(), ...(heSoGhep === null ? {} : { heSoNao: heSoGhep }), nhatKy }) + '
-'); }
+    if (xn.chenh > totNhat) { totNhat = xn.chenh; fs.writeFileSync(path.join(THU_MUC, ten + '_tot.json'), JSON.stringify({ ten: ten + '_tot', ngay: new Date().toISOString(), phienBanLuat: LUAT.phienBan, moTa: `Bản tốt nhất của ${ten} (vòng ${vong})`, nao: nao.sangJson(), ...(heSoGhep === null ? {} : { heSoNao: heSoGhep }), nhatKy }) + '\n'); }
   }
   console.log(`Xong (${giay()}). Đã lưu tri_thuc/may_choi/${ten}.json`);
 }
