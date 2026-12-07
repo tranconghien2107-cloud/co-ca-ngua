@@ -144,3 +144,10 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 - `src/nao.js`: mã hoá thế cờ nhìn từ đội vừa đi (xoay màu và bàn cờ), mạng 1 lớp ẩn đoán cỏ cuối ván. Máy bộ não thử từng nước và chọn nước bộ não đoán tốt nhất (chưa nghĩ trước nhiều nước).
 - `scripts/ren_nao.js`: mỗi vòng sinh 30.000 ván tự chơi (vòng đầu bằng v006), học, rồi đấu 1 bộ não với 3 v006 (20.000 ván).
 - Đợt 1 (`nao_001`, 96 nơ-ron ẩn): -2,98 → -1,88 → -1,02 cỏ mỗi ván so với v006 sau 3 vòng (± 0,45). Tiến dần, chưa vượt v006.
+
+## 07/12/2026: Dữ liệu anh Hiền xuất 07/12, rà cháy và đánh số ngựa
+
+- Dữ liệu: `tri_thuc/van_nguoi_choi/xuat_2026-12-07.json` (22 ván, 2 ván chưa xong, 2 ván anh tự chơi cả 4 đội, 930 bài học của Máy mạnh).
+- Cháy: ván 04/12 lúc 7h37 (van-1796343795924) tính đúng. `scripts/kiem_chay.js` tính lại khoản trả cuối ván bằng cách viết độc lập từ YEU_CAU.md và so với engine: 39 ván người chơi (10 ván 1 đội cháy, 1 ván 2 đội cháy) và 30.000 ván v006 tự chơi (6.135 ván cháy 1 đội, 1.117 ván cháy 2, 128 ván cháy cả 3): 0 lệch, tổng cỏ luôn 1.200.
+- Lỗi đánh số ngựa: màn Sắp thế cờ giữ thứ tự ngựa theo lúc đặt, nên Phân tích gọi sai "ngựa 1, 2...". 30/83 thế cờ đã phân tích bị lệch. Sửa: `capNhatSap` sắp lại ngựa theo độ xa. Kết quả cũ lệch tự bị gạt sang "lỗi thời" (danh sách nước khác). Ván chơi: 22 ván, mọi nước đều đúng thứ tự.
+- Đánh giá 616 lần anh phải chọn (v006 chơi thử 1.000 ván mỗi nước): anh thiệt trung bình 0,25 cỏ/lần, v006 0,44, v005 0,63. Anh vẫn chọn tốt hơn máy ở mọi loại tình huống, trừ nhích trong chuồng (ngang nhau).

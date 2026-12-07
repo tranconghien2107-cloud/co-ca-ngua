@@ -6,7 +6,7 @@
 //   2. Học: bộ não đoán cỏ cuối ván từ thế cờ, sửa dần cho đoán đúng (nhiều lượt trên dữ liệu).
 //   3. Đấu thử: 1 máy bộ não với 3 máy v006, chênh cỏ mỗi ván.
 //
-//   node scripts/ren_nao.js --vong 3 --van 20000 [--tu nao_001] [--an 64] [--seed 20261205] [--ten nao_002]
+//   node scripts/ren_nao.js --vong 3 --van 20000 [--tu nao_001] [--an 64] [--seed 20261205] [--ten nao_002] [--ti-le 0.3] [--luot 3] [--toc-do 0.01]
 
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import os from 'node:os';
@@ -72,6 +72,7 @@ if (!isMainThread && workerData?.loai === 'sinh') {
   const tuNao = arg('tu', null);
   const tiLe = +arg('ti-le', 0.3);
   const soLuot = +arg('luot', 3);
+  const tocDoGoc = +arg('toc-do', 0.01);
   const soLuong = Math.max(1, os.cpus().length - 1);
   const goc = docMay('v006');
   const bd = Date.now();
@@ -106,7 +107,7 @@ if (!isMainThread && workerData?.loai === 'sinh') {
     const saiKiem = () => { let s = 0; for (let t = 0; t < soKiem; t++) { const [a, b, n, d] = lay(tatCa[t]); const e = nao.doanThua(a, b, n) - d; s += e * e; } return Math.sqrt(s / soKiem) * 40; };
     const truoc = saiKiem();
     for (let luot = 0; luot < soLuot; luot++) {
-      const tocDo = 0.01 / (1 + luot);
+      const tocDo = tocDoGoc / (1 + luot);
       for (let t = soKiem; t < tatCa.length; t++) { const [a, b, n, d] = lay(tatCa[t]); nao.hocThua(a, b, n, d, tocDo); }
     }
     const sau = saiKiem();
