@@ -8,6 +8,7 @@
 
 import { LUAT } from './luat.config.js';
 import { apDung, TAM, CHUONG, soMocDaChot } from './engine.js';
+import { diemNuocMay } from './may_mo_rong.js';
 
 const N = 56;
 // Đầu vào: 4 đội × 56 ô (ô có ngựa của đội đó) + 4 đội × 6 nấc + 4 × số ngựa trong chuồng (one-hot 0..4)
@@ -158,6 +159,25 @@ export function taoChonNuocNao(nao, L = LUAT) {
     let tot = 0, max = -Infinity;
     for (let i = 0; i < ds.length; i++) {
       const v = giaTri(nao, apDung(tt, g, ds[i], L).tt, minh, L, dem);
+      if (v > max) { max = v; tot = i; }
+    }
+    return tot;
+  };
+}
+
+/**
+ * Máy ghép: điểm của máy trọng số (ví dụ v006) cộng heSo × cỏ bộ não đoán. Hai cách đánh giá sai ở những chỗ khác nhau
+ * nên ghép lại có thể bù cho nhau.
+ */
+export function taoChonNuocGhep(nao, may, heSo = 1, L = LUAT) {
+  const dem = new Float32Array(SO_DAU_VAO);
+  return (tt, g, ds) => {
+    if (ds.length === 1) return 0;
+    const minh = tt.luot;
+    let tot = 0, max = -Infinity;
+    for (let i = 0; i < ds.length; i++) {
+      const sau = apDung(tt, g, ds[i], L).tt;
+      const v = diemNuocMay(tt, sau, minh, may, L) + heSo * giaTri(nao, sau, minh, L, dem);
       if (v > max) { max = v; tot = i; }
     }
     return tot;

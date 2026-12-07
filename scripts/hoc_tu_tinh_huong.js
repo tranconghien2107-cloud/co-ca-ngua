@@ -5,7 +5,7 @@
 //   3. Học trọng số (gốc + mở rộng) sao cho máy chọn đúng nước tốt nhất, ưu tiên những lần chọn sai thì thiệt nhiều.
 //   4. Đấu xác nhận với máy gốc.
 //
-//   node scripts/hoc_tu_tinh_huong.js --goc v005 --so-tinh-huong 1500 --van 300 --ten v006 [--seed 20261203] [--bai-hoc]
+//   node scripts/hoc_tu_tinh_huong.js --goc v005 --so-tinh-huong 1500 --van 300 --ten v006 [--seed 20261203] [--bai-hoc] [--van-nguoi] [--the-co]
 //
 // --bai-hoc: nạp thêm các bài học của Máy mạnh trong game (mỗi lần suy nghĩ 6 giây), lấy từ các file dữ liệu anh Hiền
 // xuất ra và chép vào tri_thuc/van_nguoi_choi/ (trường bai_hoc). Đây là cách kết quả suy nghĩ được tận dụng lâu dài.
@@ -25,6 +25,8 @@ import { choiVan } from '../src/van.js';
 import { NhomLuong } from './nhom_luong.js';
 import { ketQuaMay, banThu } from '../src/giai_dau.js';
 import { LUAT } from '../src/luat.config.js';
+import { phatLaiBanGhi } from '../web/dieu_khien.js';
+import { docMaTheCo } from '../src/the_co.js';
 
 const GOC = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const docMay = (t) => {
@@ -90,6 +92,29 @@ if (!isMainThread && workerData?.loai === 'gan_nhan') {
     });
   }
   console.log(`1. Gom ${tinhHuong.length} tình huống (${giay()}).`);
+  if (process.argv.includes('--van-nguoi')) {
+    // Thế cờ trong ván anh Hiền chơi (mọi lần phải chọn, không bị buộc). Chỉ lấy thế cờ làm đề bài: đáp án vẫn do chơi thử
+    // quyết định, không lấy nước người đã đi (anh Hiền dặn 07/12: nước anh chọn chưa chắc tối ưu).
+    const thuMuc = path.join(GOC, 'tri_thuc', 'van_nguoi_choi');
+    let them = 0;
+    const vanDaCo = new Set(); // cùng một ván có thể nằm trong nhiều file xuất: chỉ tính một lần
+    for (const f of fs.readdirSync(thuMuc).filter((x) => x.startsWith('xuat_') && x.endsWith('.json'))) {
+      const j = JSON.parse(fs.readFileSync(path.join(thuMuc, f), 'utf8'));
+      for (const v of j.van || []) {
+        if (v.phienBanLuat !== LUAT.phienBan || vanDaCo.has(v.id)) continue;
+        vanDaCo.add(v.id);
+        let cacBuoc;
+        try { cacBuoc = phatLaiBanGhi(v).cacBuoc; } catch { continue; }
+        for (const b of cacBuoc) {
+          if (v.vaiTro[b.tt.luot] !== 'nguoi' || b.ds.length < 2 || b.ds[0].uuTien === 'da' || b.ds[0].uuTien === 'raQuan') continue;
+          const l = loaiCua(b.tt, b.g, b.ds);
+          tinhHuong.push({ tt: saoChep(b.tt), g: b.g.slice(), loai: [...(l.length ? l : ['khac']), 'van_nguoi'] });
+          them++;
+        }
+      }
+    }
+    console.log(`   Thêm ${them} thế cờ từ ván người chơi (luật ${LUAT.phienBan}).`);
+  }
 
   // ---- 2. Gán nhãn bằng chơi thử
   const workers = Array.from({ length: Math.max(1, os.cpus().length - 1) }, () => new Worker(fileURLToPath(import.meta.url), { workerData: { loai: 'gan_nhan', may: goc } }));
@@ -125,6 +150,40 @@ if (!isMainThread && workerData?.loai === 'gan_nhan') {
       }
     }
     console.log(`   Nạp thêm ${them} bài học của Máy mạnh từ dữ liệu game.`);
+  }
+
+  if (process.argv.includes('--the-co')) {
+    // Kết quả Phân tích thế cờ anh Hiền đã chạy trong game (xuất kèm dữ liệu): mỗi nước chơi thử rất nhiều ván, dùng thẳng
+    // cỏ kỳ vọng làm nhãn. Khớp nước theo nội dung, bỏ số ngựa (các thế phân tích trước bản sửa 07/12 có thể lệch tên ngựa).
+    const thuMuc = path.join(GOC, 'tri_thuc', 'van_nguoi_choi');
+    const boSo = (m) => m.replace(/ngựa \d+/g, 'ngựa');
+    // Cùng một thế cờ có thể có trong nhiều file xuất (anh Hiền chưa xoá rồi phân tích tiếp): kết quả trong game là cộng dồn,
+    // nên chỉ lấy một bản, bản có nhiều ván nhất, không cộng hai lần.
+    const totNhat = new Map();
+    for (const f of fs.readdirSync(thuMuc).filter((x) => x.startsWith('xuat_') && x.endsWith('.json'))) {
+      const j = JSON.parse(fs.readFileSync(path.join(thuMuc, f), 'utf8'));
+      for (const r of j.the_co || []) {
+        if (!r.gieo || !r.maTheCo) continue;
+        const kq = Object.values(r.ketQua || {}).filter((x) => x.phienBanLuat === LUAT.phienBan && x.soLieu?.n >= 1000).sort((a, b) => b.soLieu.n - a.soLieu.n)[0];
+        if (!kq) continue;
+        const cu = totNhat.get(r.ma);
+        if (!cu || kq.soLieu.n > cu.kq.soLieu.n) totNhat.set(r.ma, { r, kq });
+      }
+    }
+    let them = 0;
+    {
+      for (const { r, kq } of totNhat.values()) {
+        const tt = docMaTheCo(r.maTheCo);
+        const ds = nuocHopLe(tt, r.gieo);
+        if (ds.length < 2 || ds.length !== kq.nuoc.length || ds[0].uuTien === 'da' || ds[0].uuTien === 'raQuan') continue;
+        const cu = kq.nuoc.map(boSo);
+        const viTri = ds.map((n) => cu.indexOf(boSo(moTaNuoc(n))));
+        if (viTri.some((x) => x < 0) || new Set(viTri).size !== ds.length || new Set(cu).size !== cu.length) continue;
+        tinhHuong.push({ tt, g: r.gieo.slice(), loai: [...loaiCua(tt, r.gieo, ds), 'the_co_phan_tich'], coKyVong: viTri.map((x) => kq.soLieu.tong[x] / kq.soLieu.n) });
+        them++;
+      }
+    }
+    console.log(`   Nạp thêm ${them} thế cờ anh Hiền đã phân tích trong game.`);
   }
 
   // ---- 3. Học trọng số

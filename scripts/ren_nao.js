@@ -6,7 +6,7 @@
 //   2. Học: bộ não đoán cỏ cuối ván từ thế cờ, sửa dần cho đoán đúng (nhiều lượt trên dữ liệu).
 //   3. Đấu thử: 1 máy bộ não với 3 máy v006, chênh cỏ mỗi ván.
 //
-//   node scripts/ren_nao.js --vong 3 --van 20000 [--tu nao_001] [--an 64] [--seed 20261205] [--ten nao_002] [--ti-le 0.3] [--luot 3] [--toc-do 0.01]
+//   node scripts/ren_nao.js --vong 3 --van 20000 [--tu nao_001] [--an 64] [--seed 20261205] [--ten nao_002] [--ti-le 0.3] [--luot 3] [--toc-do 0.01] [--ghep 4]
 
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
 import os from 'node:os';
@@ -15,7 +15,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { nuocHopLe, apDung } from '../src/engine.js';
 import { XucXacSeed } from '../src/rng.js';
-import { Nao, maHoa, SO_DAU_VAO, taoChonNuocNao } from '../src/nao.js';
+import { Nao, maHoa, SO_DAU_VAO, taoChonNuocNao, taoChonNuocGhep } from '../src/nao.js';
 import { taoChonNuocMay } from '../src/may_mo_rong.js';
 import { NhomLuong } from './nhom_luong.js';
 import { ketQuaMay, banThu } from '../src/giai_dau.js';
@@ -27,7 +27,7 @@ const docMay = (t) => {
   const j = JSON.parse(fs.readFileSync(path.join(THU_MUC, t + '.json'), 'utf8'));
   return { ten: j.ten, trongSo: j.trongSo, ...(j.moRong ? { moRong: j.moRong } : {}), ...(j.nao ? { nao: j.nao } : {}) };
 };
-const taoChon = (m) => (m.nao ? taoChonNuocNao(Nao.tuJson(m.nao)) : taoChonNuocMay(m));
+const taoChon = (m) => (m.nao && m.trongSo ? taoChonNuocGhep(Nao.tuJson(m.nao), m, m.heSoNao) : m.nao ? taoChonNuocNao(Nao.tuJson(m.nao)) : taoChonNuocMay(m));
 const MAX_KHAC0 = 48; // số đầu vào khác 0 tối đa của một thế cờ
 
 // ------------------------------------------------------------------ luồng phụ: sinh dữ liệu
@@ -73,6 +73,8 @@ if (!isMainThread && workerData?.loai === 'sinh') {
   const tiLe = +arg('ti-le', 0.3);
   const soLuot = +arg('luot', 3);
   const tocDoGoc = +arg('toc-do', 0.01);
+  // --ghep h: tự chơi và đấu thử bằng máy ghép (v006 + h × bộ não) thay cho bộ não đơn.
+  const heSoGhep = arg('ghep', null) === null ? null : +arg('ghep', null);
   const soLuong = Math.max(1, os.cpus().length - 1);
   const goc = docMay('v006');
   const bd = Date.now();
@@ -85,9 +87,11 @@ if (!isMainThread && workerData?.loai === 'sinh') {
     nao = new Nao(soAn, () => r.u32() / 2 ** 32);
   }
   const nhatKy = [];
+  let totNhat = -Infinity;
   for (let vong = 1; vong <= soVong; vong++) {
     // 1. Sinh dữ liệu: vòng đầu (khi chưa có bộ não cũ) dùng v006, sau đó dùng bộ não hiện tại.
-    const mayChoi = vong === 1 && !tuNao ? goc : { ten: 'nao', nao: nao.sangJson() };
+    const banNao = () => (heSoGhep === null ? { ten: 'nao', nao: nao.sangJson() } : { ...goc, ten: `ghep${heSoGhep}`, nao: nao.sangJson(), heSoNao: heSoGhep });
+    const mayChoi = vong === 1 && !tuNao ? goc : banNao();
     const phan = Math.ceil(soVan / soLuong);
     const kq = await Promise.all(Array.from({ length: soLuong }, (_, w) => new Promise((resolve, reject) => {
       const wk = new Worker(fileURLToPath(import.meta.url), { workerData: { loai: 'sinh', may: mayChoi, tu: w * phan, den: Math.min(soVan, (w + 1) * phan), seed: seed + vong * 10_000_019, tiLe } });
@@ -115,11 +119,14 @@ if (!isMainThread && workerData?.loai === 'sinh') {
 
     // 3. Đấu thử với v006.
     const nhom = new NhomLuong(soLuong);
-    const xn = ketQuaMay(await nhom.dau(banThu({ ten: 'nao', nao: nao.sangJson() }, goc), { seed: (seed + vong * 77_777) >>> 0, soVan: 20000 }), 0);
+    const xn = ketQuaMay(await nhom.dau(banThu(banNao(), goc), { seed: (seed + vong * 77_777) >>> 0, soVan: 20000 }), 0);
     nhom.dong();
-    console.log(`   Đấu 1 bộ não với 3 v006, 20.000 ván: ${xn.chenh >= 0 ? '+' : ''}${xn.chenh.toFixed(2)} ± ${xn.saiSo.toFixed(2)} cỏ mỗi ván (${giay()}).`);
+    console.log(`   Đấu 1 ${heSoGhep === null ? 'bộ não' : 'máy ghép'} với 3 v006, 20.000 ván: ${xn.chenh >= 0 ? '+' : ''}${xn.chenh.toFixed(2)} ± ${xn.saiSo.toFixed(2)} cỏ mỗi ván (${giay()}).`);
     nhatKy.push({ vong, mayChoi: mayChoi.ten, soMau: tong, saiTruoc: +truoc.toFixed(2), saiSau: +sau.toFixed(2), chenhVoiV006: +xn.chenh.toFixed(3), saiSo: +xn.saiSo.toFixed(3) });
     fs.writeFileSync(path.join(THU_MUC, ten + '.json'), JSON.stringify({ ten, ngay: new Date().toISOString(), phienBanLuat: LUAT.phienBan, moTa: 'Bộ não (mạng nơ-ron 1 lớp ẩn) đoán cỏ cuối ván, rèn bằng tự chơi.', nao: nao.sangJson(), nhatKy }) + '\n');
+    // Giữ thêm bản có kết quả đấu thử tốt nhất (đấu thử 20.000 ván còn nhiễu, vòng sau có thể kém vòng trước).
+    if (xn.chenh > totNhat) { totNhat = xn.chenh; fs.writeFileSync(path.join(THU_MUC, ten + '_tot.json'), JSON.stringify({ ten: ten + '_tot', ngay: new Date().toISOString(), phienBanLuat: LUAT.phienBan, moTa: `Bản tốt nhất của ${ten} (vòng ${vong})`, nao: nao.sangJson(), ...(heSoGhep === null ? {} : { heSoNao: heSoGhep }), nhatKy }) + '
+'); }
   }
   console.log(`Xong (${giay()}). Đã lưu tri_thuc/may_choi/${ten}.json`);
 }

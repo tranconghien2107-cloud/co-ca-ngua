@@ -77,17 +77,24 @@ export function dacTrungMoRong(ttTruoc, ttSau, doi, L = LUAT) {
   return f;
 }
 
+/** Điểm một nước của máy (gồm cả yếu tố mở rộng nếu máy có moRong). */
+export function diemNuocMay(tt, sau, doi, may, L = LUAT) {
+  let d = diemNuoc(tt, sau, doi, may, L);
+  const w = may.moRong;
+  if (w) {
+    const f = dacTrungMoRong(tt, sau, doi, L);
+    for (const k in w) d += w[k] * (f[k] || 0);
+  }
+  return d;
+}
+
 /** Điểm = điểm máy gốc + các yếu tố mở rộng có trọng số trong may.moRong. */
 export function taoChonNuocMoRong(may, L = LUAT) {
-  const w = may.moRong || {};
   return (tt, g, ds) => {
     if (ds.length === 1) return 0;
     let tot = 0, max = -Infinity;
     for (let i = 0; i < ds.length; i++) {
-      const sau = apDung(tt, g, ds[i], L).tt;
-      let d = diemNuoc(tt, sau, tt.luot, may, L);
-      const f = dacTrungMoRong(tt, sau, tt.luot, L);
-      for (const k in w) d += w[k] * (f[k] || 0);
+      const d = diemNuocMay(tt, apDung(tt, g, ds[i], L).tt, tt.luot, may, L);
       if (d > max) { max = d; tot = i; }
     }
     return tot;
