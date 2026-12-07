@@ -8,7 +8,7 @@ import { moTaNuoc, soDep } from '../src/giai_thich.js';
 import { maTheCo, docMaTheCo } from '../src/the_co.js';
 import { CAC_CU_GIEO } from '../src/phan_tich.js';
 import { toaDo, viTriTuO, gocChuong, MAU_DOI, MAU_NHAT, KICH_THUOC } from './ban_co.js';
-import { VanChoi, nguaCuaNuoc, dichCuaNgua, phatLaiBanGhi } from './dieu_khien.js';
+import { VanChoi, nguaCuaNuoc, dichCuaNgua, phatLaiBanGhi, sapXepNgua } from './dieu_khien.js';
 import { NhomWorker, phanTichNen, bangChoNguoiXem, suyNghiNuoc } from './phan_tich_nen.js';
 import { taoChonNuocMoRong } from '../src/may_mo_rong.js';
 import { taoKho } from './kho.js';
@@ -610,6 +610,8 @@ function goiY() {
 // ------------------------------------------------------------------ Sắp thế cờ
 
 function capNhatSap() {
+  // Đánh số lại ngựa mỗi đội theo độ xa (ngựa 1 đi xa nhất) như trong ván chơi, để Phân tích gọi đúng tên ngựa.
+  ung.sap = sapXepNgua(ung.sap);
   const tt = ung.sap;
   const gs = cuGieoSap();
   hienXucXac(gs, tt.luot);
