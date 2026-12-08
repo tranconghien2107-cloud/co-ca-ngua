@@ -166,3 +166,10 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 - Máy mạnh "loại dần nước kém" (`scripts/thu_suy_nghi.js`, 150 thế cờ từ 3 nước trở lên, 3.300 ván mỗi lần nghĩ, "thật" 8.000 ván riêng): chia đều thiệt 0,161 cỏ mỗi lần chọn; loại dần thiệt 0,187 đến 0,312. Giữ cách chia đều.
 - Mẹo: thử kiểm bằng v007 thì mọi biến thể gần như không khác (bộ não hệ số 5 lấn át phần trọng số), nên kết quả bỏ (`thi_nghiem/gia_thuyet_v007_khong_dung.json`). Kiểm bằng v006, luật 1.2.0: 40.000 ván mỗi biến thể (seed 20261251), đo lại 60.000 ván (seed 20261252). `kiem_gia_thuyet.js` giờ giữ phần mở rộng và bộ não của máy gốc khi tạo biến thể. Bản Mẹo mới: `tri_thuc/MEO_UU_TIEN_luat1.2.0_cho_duyet.md`, chờ anh Hiền duyệt; bản đang chạy trên web giữ nguyên.
 - Đánh giá lại 616 lần anh Hiền chọn, chơi thử bằng v007 (`danh_gia_xuat_2026-12-07_nen_v007.json`): anh thiệt 0,26 cỏ mỗi lần, v006 0,38, v007 0,41. v007 thắng v006 khi đấu cả ván, nhưng ở đúng các thế cờ anh gặp thì chọn không tốt hơn v006.
+
+## 08/12/2026 (chiều): Phân tích sâu để dạy bộ não (`scripts/ren_nao_sau.js`)
+
+- Thế cờ lấy từ ván v007 tự chơi, mỗi nước chơi thử 200 ván bằng v007 (cùng xúc xắc), dạy tiếp bộ não của v007.
+- Lần 1 (15.000 thế cờ, học giá trị tuyệt đối): 1 máy mới với 3 v007: −1,22 ± 0,26 cỏ mỗi ván. Bộ não lệch khỏi phần đã học từ tự chơi.
+- Lần 2 (12.000 thế cờ, seed 20261261, học chênh lệch giữa các nước cùng thế cờ): −0,30 ± 0,26. Trên 10% thế cờ giữ lại để kiểm tra, bộ não chọn đúng nước tốt nhất 65–66%, không tiến bộ.
+- Bài học: 200 ván mỗi nước còn quá nhiễu (sai số khoảng 1,6 cỏ mỗi nước, trong khi chênh giữa các nước thường chỉ 1–2 cỏ), và 12.000 thế cờ là quá ít so với khoảng 28.000 trọng số của bộ não. Muốn cách này có tác dụng thì cần vài nghìn ván mỗi nước và hàng trăm nghìn thế cờ, tức nhiều ngày máy chạy. v007 giữ nguyên trong game. Dữ liệu đã phân tích lưu ở `checkpoints/` để dùng lại.
