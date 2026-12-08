@@ -1,0 +1,10702 @@
+{
+ "ngay": "2026-12-08T08:55:55.175Z",
+ "nen": "v007",
+ "soVanMoiNuoc": 1000,
+ "tongHop": {
+  "nhich": {
+   "nguoi": {
+    "n": 83,
+    "tong": 9.302999999999997,
+    "sai": 6
+   },
+   "v006": {
+    "n": 83,
+    "tong": 12.779000000000167,
+    "sai": 7
+   },
+   "v007": {
+    "n": 83,
+    "tong": 7.881000000000142,
+    "sai": 4
+   }
+  },
+  "tat_ca": {
+   "nguoi": {
+    "n": 616,
+    "tong": 162.7310000000004,
+    "sai": 106
+   },
+   "v006": {
+    "n": 616,
+    "tong": 236.7440000000003,
+    "sai": 144
+   },
+   "v007": {
+    "n": 616,
+    "tong": 253.83300000000008,
+    "sai": 149
+   }
+  },
+  "doi_16": {
+   "nguoi": {
+    "n": 176,
+    "tong": 40.19600000000014,
+    "sai": 29
+   },
+   "v006": {
+    "n": 176,
+    "tong": 61.07200000000017,
+    "sai": 42
+   },
+   "v007": {
+    "n": 176,
+    "tong": 56.13300000000004,
+    "sai": 38
+   }
+  },
+  "khac": {
+   "nguoi": {
+    "n": 272,
+    "tong": 82.30500000000012,
+    "sai": 53
+   },
+   "v006": {
+    "n": 272,
+    "tong": 115.04199999999997,
+    "sai": 66
+   },
+   "v007": {
+    "n": 272,
+    "tong": 141.2449999999999,
+    "sai": 80
+   }
+  },
+  "vao_chuong_dich": {
+   "nguoi": {
+    "n": 140,
+    "tong": 47.433000000000334,
+    "sai": 28
+   },
+   "v006": {
+    "n": 140,
+    "tong": 62.942000000000405,
+    "sai": 37
+   },
+   "v007": {
+    "n": 140,
+    "tong": 53.08600000000041,
+    "sai": 34
+   }
+  },
+  "ngua_o_cua_dich": {
+   "nguoi": {
+    "n": 64,
+    "tong": 15.311999999999955,
+    "sai": 10
+   },
+   "v006": {
+    "n": 64,
+    "tong": 22.70199999999994,
+    "sai": 15
+   },
+   "v007": {
+    "n": 64,
+    "tong": 29.482999999999834,
+    "sai": 14
+   }
+  }
+ },
+ "chiTiet": [
+  {
+   "van": "van-1796265574802",
+   "buoc": 52,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796265574802",
+   "buoc": 82,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 4,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796265574802",
+   "buoc": 83,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 2.23,
+    "v006": 2.23,
+    "v007": 2.23
+   }
+  },
+  {
+   "van": "van-1796265574802",
+   "buoc": 91,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796265574802",
+   "buoc": 95,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.23
+   }
+  },
+  {
+   "van": "van-1796265574802",
+   "buoc": 101,
+   "gieo": [
+    2,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796265574802",
+   "buoc": 107,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.24,
+    "v006": 0.24,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796265574802",
+   "buoc": 112,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.46,
+    "v006": 1.46,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796265574802",
+   "buoc": 121,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796265574802",
+   "buoc": 125,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.79,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796265574802",
+   "buoc": 131,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.29,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796265574802",
+   "buoc": 136,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.22,
+    "v006": 0.22,
+    "v007": 0.22
+   }
+  },
+  {
+   "van": "van-1796265574802",
+   "buoc": 153,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 3.2
+   }
+  },
+  {
+   "van": "van-1796265574802",
+   "buoc": 223,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.94,
+    "v007": 1.94
+   }
+  },
+  {
+   "van": "van-1796265574802",
+   "buoc": 239,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796265574802",
+   "buoc": 240,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796265574802",
+   "buoc": 286,
+   "gieo": [
+    4,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 32,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 33,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.48,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 43,
+   "gieo": [
+    4,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 47,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.58,
+    "v006": 0.58,
+    "v007": 0.58
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 116,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.55,
+    "v007": 0.55
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 144,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.51,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 170,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 174,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.79
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 179,
+   "gieo": [
+    4,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 185,
+   "gieo": [
+    6,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 201,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.49,
+    "v006": 0.49,
+    "v007": 0.49
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 206,
+   "gieo": [
+    3,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 210,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.34
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 214,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.74,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 236,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.61,
+    "v006": 0.61,
+    "v007": 0.61
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 275,
+   "gieo": [
+    6,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.68,
+    "v006": 0.68,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796274777160",
+   "buoc": 276,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796275383780",
+   "buoc": 66,
+   "gieo": [
+    5,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.04,
+    "v007": 1.04
+   }
+  },
+  {
+   "van": "van-1796275383780",
+   "buoc": 155,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.59,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796275383780",
+   "buoc": 217,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 4,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.48,
+    "v007": 0.48
+   }
+  },
+  {
+   "van": "van-1796275383780",
+   "buoc": 218,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 4,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796275383780",
+   "buoc": 219,
+   "gieo": [
+    2,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796275383780",
+   "buoc": 223,
+   "gieo": [
+    6,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.24,
+    "v006": 0,
+    "v007": 0.24
+   }
+  },
+  {
+   "van": "van-1796275383780",
+   "buoc": 233,
+   "gieo": [
+    3,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796275383780",
+   "buoc": 242,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.31,
+    "v007": 0.31
+   }
+  },
+  {
+   "van": "van-1796275383780",
+   "buoc": 246,
+   "gieo": [
+    4,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.27,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796275383780",
+   "buoc": 250,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796275383780",
+   "buoc": 251,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.43,
+    "v007": 0.43
+   }
+  },
+  {
+   "van": "van-1796275383780",
+   "buoc": 255,
+   "gieo": [
+    6,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796275383780",
+   "buoc": 260,
+   "gieo": [
+    5,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.68,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796275383780",
+   "buoc": 268,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796275383780",
+   "buoc": 282,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "nhich",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 53,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 54,
+   "gieo": [
+    5,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 2.56,
+    "v006": 2.56,
+    "v007": 2.56
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 58,
+   "gieo": [
+    3,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 2.78,
+    "v006": 2.78,
+    "v007": 2.78
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 62,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 2.11,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 71,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.73,
+    "v007": 1.73
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 90,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 94,
+   "gieo": [
+    5,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 106,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.67,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 143,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 162,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 178,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.13,
+    "v006": 0.13,
+    "v007": 0.13
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 183,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.87,
+    "v006": 0.87,
+    "v007": 0.87
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 334,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 335,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 340,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.27,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 344,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.23,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 373,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 374,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.07,
+    "v006": 0.07,
+    "v007": 0.07
+   }
+  },
+  {
+   "van": "van-1796276433524",
+   "buoc": 380,
+   "gieo": [
+    5,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796278759604",
+   "buoc": 95,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.34,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796278759604",
+   "buoc": 105,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796278759604",
+   "buoc": 115,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796278759604",
+   "buoc": 116,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.68,
+    "v006": 1.68,
+    "v007": 1.68
+   }
+  },
+  {
+   "van": "van-1796278759604",
+   "buoc": 121,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.25,
+    "v006": 1.25,
+    "v007": 1.25
+   }
+  },
+  {
+   "van": "van-1796278759604",
+   "buoc": 125,
+   "gieo": [
+    2,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 3.17,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796278759604",
+   "buoc": 130,
+   "gieo": [
+    6,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 4.28,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796278759604",
+   "buoc": 137,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.3,
+    "v007": 1.3
+   }
+  },
+  {
+   "van": "van-1796278759604",
+   "buoc": 142,
+   "gieo": [
+    6,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796278759604",
+   "buoc": 148,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.13,
+    "v006": 0.36,
+    "v007": 0.36
+   }
+  },
+  {
+   "van": "van-1796278759604",
+   "buoc": 153,
+   "gieo": [
+    3,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796278759604",
+   "buoc": 157,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 2.39
+   }
+  },
+  {
+   "van": "van-1796278759604",
+   "buoc": 161,
+   "gieo": [
+    5,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796278759604",
+   "buoc": 165,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796289089077",
+   "buoc": 14,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796289089077",
+   "buoc": 27,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796289089077",
+   "buoc": 49,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796289089077",
+   "buoc": 86,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.01,
+    "v006": 0.01,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796289089077",
+   "buoc": 91,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 4,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796289089077",
+   "buoc": 92,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 1.46
+   }
+  },
+  {
+   "van": "van-1796289089077",
+   "buoc": 93,
+   "gieo": [
+    4,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.67,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796289089077",
+   "buoc": 97,
+   "gieo": [
+    5,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796289089077",
+   "buoc": 101,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.46,
+    "v006": 0.46,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796289089077",
+   "buoc": 102,
+   "gieo": [
+    3,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.09,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796289089077",
+   "buoc": 107,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796289089077",
+   "buoc": 117,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796289089077",
+   "buoc": 145,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 2.07,
+    "v007": 2.07
+   }
+  },
+  {
+   "van": "van-1796289089077",
+   "buoc": 154,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796343795924",
+   "buoc": 31,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796343795924",
+   "buoc": 39,
+   "gieo": [
+    6,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 1.25,
+    "v006": 1.25,
+    "v007": 1.25
+   }
+  },
+  {
+   "van": "van-1796343795924",
+   "buoc": 43,
+   "gieo": [
+    6,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796343795924",
+   "buoc": 48,
+   "gieo": [
+    6,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 2.07,
+    "v006": 2.07,
+    "v007": 2.07
+   }
+  },
+  {
+   "van": "van-1796343795924",
+   "buoc": 57,
+   "gieo": [
+    1,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.6,
+    "v007": 1.6
+   }
+  },
+  {
+   "van": "van-1796343795924",
+   "buoc": 58,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.24,
+    "v007": 0.24
+   }
+  },
+  {
+   "van": "van-1796343795924",
+   "buoc": 95,
+   "gieo": [
+    3,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796343795924",
+   "buoc": 100,
+   "gieo": [
+    1,
+    6
+   ],
+   "loai": [
+    "doi_16",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796343795924",
+   "buoc": 101,
+   "gieo": [
+    4,
+    2
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796343795924",
+   "buoc": 265,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 63,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 4.66,
+    "v007": 4.66
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 77,
+   "gieo": [
+    6,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 78,
+   "gieo": [
+    2,
+    6
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 86,
+   "gieo": [
+    5,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 116,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.59,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 120,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 130,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 131,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.13,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 135,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.41,
+    "v006": 0.41,
+    "v007": 0.41
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 150,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.64,
+    "v006": 0,
+    "v007": 0.64
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 151,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.06,
+    "v006": 0.06,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 198,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.21,
+    "v006": 0,
+    "v007": 0.21
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 213,
+   "gieo": [
+    5,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 217,
+   "gieo": [
+    6,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.08,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 269,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 342,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796360952752",
+   "buoc": 346,
+   "gieo": [
+    4,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.86,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 27,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.36,
+    "v007": 0.36
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 28,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 29,
+   "gieo": [
+    4,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.87,
+    "v007": 1.87
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 34,
+   "gieo": [
+    4,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.97,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 52,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 63,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 4,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 78,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 79,
+   "gieo": [
+    4,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.28,
+    "v006": 0,
+    "v007": 1.28
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 83,
+   "gieo": [
+    6,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.53,
+    "v006": 0.53,
+    "v007": 0.53
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 84,
+   "gieo": [
+    6,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 2.43,
+    "v006": 2.43,
+    "v007": 2.43
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 85,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 4,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 1.09
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 89,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 4,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 94,
+   "gieo": [
+    1,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.2,
+    "v006": 0.2,
+    "v007": 0.2
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 95,
+   "gieo": [
+    3,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 99,
+   "gieo": [
+    4,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.13,
+    "v006": 0.13,
+    "v007": 0.13
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 103,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 104,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.46,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 108,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.21,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 112,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 2.12,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 116,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 117,
+   "gieo": [
+    3,
+    6
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.41,
+    "v006": 1.41,
+    "v007": 1.41
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 122,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.29,
+    "v006": 0.29,
+    "v007": 0.29
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 123,
+   "gieo": [
+    6,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 127,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "nhich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.42,
+    "v007": 0.42
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 132,
+   "gieo": [
+    6,
+    4
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.74,
+    "v006": 0.74,
+    "v007": 0.74
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 136,
+   "gieo": [
+    3,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.21,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 141,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 146,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.21,
+    "v006": 1.21,
+    "v007": 1.21
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 150,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 156,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.73,
+    "v007": 0.73
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 177,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796362301369",
+   "buoc": 182,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 29,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 35,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.1,
+    "v007": 1.1
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 36,
+   "gieo": [
+    6,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.17,
+    "v006": 0.17,
+    "v007": 0.17
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 46,
+   "gieo": [
+    5,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.5,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 52,
+   "gieo": [
+    6,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 2.31,
+    "v006": 2.31,
+    "v007": 2.31
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 56,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 1.57,
+    "v006": 0.9,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 57,
+   "gieo": [
+    6,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 61,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 1.29,
+    "v006": 1.29,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 62,
+   "gieo": [
+    6,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.82,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 63,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 67,
+   "gieo": [
+    4,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 71,
+   "gieo": [
+    4,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.46,
+    "v006": 0,
+    "v007": 0.46
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 76,
+   "gieo": [
+    6,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 81,
+   "gieo": [
+    4,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 2.11,
+    "v006": 2.11,
+    "v007": 2.11
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 85,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.8,
+    "v006": 0.8,
+    "v007": 0.8
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 90,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.37,
+    "v007": 1.37
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 91,
+   "gieo": [
+    3,
+    6
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 98,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.91,
+    "v006": 0.91,
+    "v007": 0.91
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 102,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 107,
+   "gieo": [
+    4,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.97,
+    "v007": 0.97
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 114,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.5,
+    "v007": 1.5
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 139,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.93
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 144,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.48,
+    "v007": 1.44
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 166,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.11,
+    "v006": 0.11,
+    "v007": 1.05
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 172,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.36,
+    "v006": 0.36,
+    "v007": 0.36
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 176,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.24,
+    "v007": 0.24
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 191,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 196,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 207,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 4,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.98,
+    "v007": 0.84
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 208,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 209,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 262,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 263,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 269,
+   "gieo": [
+    6,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.02,
+    "v006": 0.02,
+    "v007": 0.02
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 277,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 283,
+   "gieo": [
+    6,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.18,
+    "v006": 0.18,
+    "v007": 0.18
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 287,
+   "gieo": [
+    3,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.1,
+    "v007": 1.1
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 291,
+   "gieo": [
+    4,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 297,
+   "gieo": [
+    6,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 310,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 315,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 4,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.08,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 319,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 320,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 2.19
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 325,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.91,
+    "v006": 0.91,
+    "v007": 0.91
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 329,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 2.04
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 333,
+   "gieo": [
+    5,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 343,
+   "gieo": [
+    6,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 344,
+   "gieo": [
+    6,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 352,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 1.66
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 356,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.21,
+    "v006": 0.21,
+    "v007": 0.21
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 361,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 365,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 371,
+   "gieo": [
+    1,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.37,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 372,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.4
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 373,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 374,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 384,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 2.84,
+    "v007": 2.84
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 392,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 2.36,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796385138815",
+   "buoc": 393,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796390015362",
+   "buoc": 141,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796390015362",
+   "buoc": 158,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.87,
+    "v006": 0,
+    "v007": 0.87
+   }
+  },
+  {
+   "van": "van-1796390015362",
+   "buoc": 195,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.22,
+    "v006": 0.22,
+    "v007": 0.22
+   }
+  },
+  {
+   "van": "van-1796390015362",
+   "buoc": 204,
+   "gieo": [
+    2,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796390015362",
+   "buoc": 227,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796390015362",
+   "buoc": 235,
+   "gieo": [
+    6,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.1,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796390015362",
+   "buoc": 239,
+   "gieo": [
+    2,
+    6
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796390015362",
+   "buoc": 243,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 5.13,
+    "v006": 0,
+    "v007": 5.96
+   }
+  },
+  {
+   "van": "van-1796390015362",
+   "buoc": 248,
+   "gieo": [
+    6,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.64,
+    "v006": 0,
+    "v007": 0.64
+   }
+  },
+  {
+   "van": "van-1796390015362",
+   "buoc": 252,
+   "gieo": [
+    5,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.5
+   }
+  },
+  {
+   "van": "van-1796390015362",
+   "buoc": 289,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.4,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796390015362",
+   "buoc": 358,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.33,
+    "v007": 0.33
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 41,
+   "gieo": [
+    2,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 54,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 55,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.58
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 76,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.16,
+    "v007": 1.16
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 90,
+   "gieo": [
+    4,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 94,
+   "gieo": [
+    4,
+    6
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 100,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 2.15,
+    "v007": 2.15
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 112,
+   "gieo": [
+    4,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 116,
+   "gieo": [
+    4,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 120,
+   "gieo": [
+    4,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 139,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.32,
+    "v007": 0.32
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 154,
+   "gieo": [
+    1,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.57,
+    "v007": 1.57
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 160,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 191,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.64,
+    "v006": 0,
+    "v007": 1.64
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 226,
+   "gieo": [
+    2,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 3.98,
+    "v007": 3.98
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 243,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 4.22,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796393060857",
+   "buoc": 260,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 15,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.44,
+    "v006": 0.44,
+    "v007": 0.44
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 19,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 21,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 4.17,
+    "v007": 4.17
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 25,
+   "gieo": [
+    4,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 30,
+   "gieo": [
+    2,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 33,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 34,
+   "gieo": [
+    3,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 41,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 42,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.73,
+    "v006": 1.26,
+    "v007": 1.26
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 43,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 48,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.27
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 51,
+   "gieo": [
+    6,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 52,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 57,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 58,
+   "gieo": [
+    3,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 62,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 3.22,
+    "v007": 3.22
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 64,
+   "gieo": [
+    2,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 3.18,
+    "v006": 3.18,
+    "v007": 3.18
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 67,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 2.89
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 68,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.61,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 78,
+   "gieo": [
+    6,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 82,
+   "gieo": [
+    5,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.52,
+    "v007": 0.52
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 85,
+   "gieo": [
+    6,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 2,
+    "v006": 2,
+    "v007": 2
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 86,
+   "gieo": [
+    4,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.27,
+    "v006": 1.27,
+    "v007": 1.27
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 90,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.56,
+    "v006": 0.56,
+    "v007": 0.56
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 94,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 1.63,
+    "v006": 1.63,
+    "v007": 1.63
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 99,
+   "gieo": [
+    3,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 103,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.81,
+    "v007": 0.81
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 104,
+   "gieo": [
+    4,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 2.62,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 108,
+   "gieo": [
+    5,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 109,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.5,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 114,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 117,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 121,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 1.78,
+    "v006": 1.78,
+    "v007": 1.78
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 125,
+   "gieo": [
+    4,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.94,
+    "v007": 0.94
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 133,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.24
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 134,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 137,
+   "gieo": [
+    2,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.86
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 147,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16",
+    "nhich",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 4,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 148,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 152,
+   "gieo": [
+    2,
+    6
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 157,
+   "gieo": [
+    6,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 158,
+   "gieo": [
+    2,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 159,
+   "gieo": [
+    3,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.59,
+    "v006": 0.59,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 163,
+   "gieo": [
+    3,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.29,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 164,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.56
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 168,
+   "gieo": [
+    3,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.27,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 170,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 171,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 172,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 178,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "nhich",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 181,
+   "gieo": [
+    4,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 1.16
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 187,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 3.09,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 188,
+   "gieo": [
+    2,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 192,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.29,
+    "v006": 0.29,
+    "v007": 0.29
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 196,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 200,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.12,
+    "v006": 0.12,
+    "v007": 1.68
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 209,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.49,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 214,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.15,
+    "v006": 0.31,
+    "v007": 0.15
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 215,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 224,
+   "gieo": [
+    3,
+    4
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 7.28
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 228,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.86,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 233,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 234,
+   "gieo": [
+    3,
+    6
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 238,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 239,
+   "gieo": [
+    1,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 240,
+   "gieo": [
+    2,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.15,
+    "v006": 0.15,
+    "v007": 0.15
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 249,
+   "gieo": [
+    4,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 256,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.59,
+    "v006": 0.59,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 259,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 260,
+   "gieo": [
+    5,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 263,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 264,
+   "gieo": [
+    5,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.15,
+    "v006": 0,
+    "v007": 0.15
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 272,
+   "gieo": [
+    6,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.42,
+    "v006": 0.42,
+    "v007": 0.42
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 274,
+   "gieo": [
+    4,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 278,
+   "gieo": [
+    2,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.62,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 280,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 282,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.25,
+    "v006": 0,
+    "v007": 0.25
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 283,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 288,
+   "gieo": [
+    4,
+    6
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.44,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 295,
+   "gieo": [
+    6,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 2.5,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 329,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 340,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 341,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796474741907",
+   "buoc": 342,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.22,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 16,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 24,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.13,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 30,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 2.66,
+    "v006": 2.66,
+    "v007": 2.66
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 33,
+   "gieo": [
+    4,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 37,
+   "gieo": [
+    2,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.82
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 40,
+   "gieo": [
+    3,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.43,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 41,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 42,
+   "gieo": [
+    5,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 46,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.83
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 51,
+   "gieo": [
+    5,
+    4
+   ],
+   "loai": [
+    "vao_chuong_dich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 56,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 61,
+   "gieo": [
+    5,
+    2
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 62,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 77,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.67,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 78,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.09,
+    "v007": 1.09
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 80,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 3.66,
+    "v007": 3.66
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 86,
+   "gieo": [
+    4,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 95,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 96,
+   "gieo": [
+    5,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 101,
+   "gieo": [
+    5,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.19,
+    "v006": 0.19,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 106,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 122,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 4,
+   "thiet": {
+    "nguoi": 2.04,
+    "v006": 0,
+    "v007": 0.11
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 129,
+   "gieo": [
+    5,
+    2
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 4.23,
+    "v007": 4.23
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 139,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 143,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.2,
+    "v006": 0,
+    "v007": 0.2
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 154,
+   "gieo": [
+    5,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 157,
+   "gieo": [
+    6,
+    2
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 168,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.06,
+    "v007": 1.06
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 191,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.04
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 194,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.37,
+    "v007": 0.37
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 196,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 197,
+   "gieo": [
+    3,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 203,
+   "gieo": [
+    5,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.07,
+    "v006": 0.07,
+    "v007": 0.07
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 218,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.5,
+    "v006": 0.5,
+    "v007": 0.5
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 219,
+   "gieo": [
+    2,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 223,
+   "gieo": [
+    3,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.26,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 235,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 245,
+   "gieo": [
+    5,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 249,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 254,
+   "gieo": [
+    1,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 255,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 260,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 265,
+   "gieo": [
+    3,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.08,
+    "v006": 1.08,
+    "v007": 1.08
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 269,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.74,
+    "v006": 1.74,
+    "v007": 1.74
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 274,
+   "gieo": [
+    4,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 2.02,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 287,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 289,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 4.45,
+    "v007": 4.45
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 294,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 298,
+   "gieo": [
+    6,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 299,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 302,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.55,
+    "v006": 0.55,
+    "v007": 0.55
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 303,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.1
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 307,
+   "gieo": [
+    1,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.58,
+    "v006": 0.58,
+    "v007": 0.58
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 311,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 313,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 314,
+   "gieo": [
+    4,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 332,
+   "gieo": [
+    6,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 338,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 339,
+   "gieo": [
+    5,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 343,
+   "gieo": [
+    6,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796476023421",
+   "buoc": 346,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.32,
+    "v006": 0.32,
+    "v007": 0.32
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 11,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.85,
+    "v006": 0.85,
+    "v007": 0.85
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 12,
+   "gieo": [
+    6,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.14,
+    "v006": 0.14,
+    "v007": 0.14
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 17,
+   "gieo": [
+    4,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.89,
+    "v006": 0.89,
+    "v007": 0.89
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 19,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 25,
+   "gieo": [
+    5,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.82,
+    "v006": 1.82,
+    "v007": 1.82
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 29,
+   "gieo": [
+    3,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 34,
+   "gieo": [
+    3,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 38,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.94,
+    "v007": 0.94
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 44,
+   "gieo": [
+    3,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.93,
+    "v006": 1.93,
+    "v007": 1.93
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 48,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.1,
+    "v006": 0.1,
+    "v007": 0.1
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 51,
+   "gieo": [
+    1,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.76,
+    "v007": 1.76
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 52,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 58,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 1.1,
+    "v006": 0,
+    "v007": 1.1
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 59,
+   "gieo": [
+    5,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 63,
+   "gieo": [
+    5,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 68,
+   "gieo": [
+    6,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 73,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.73
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 114,
+   "gieo": [
+    5,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.09,
+    "v006": 0.09,
+    "v007": 0.09
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 116,
+   "gieo": [
+    5,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 120,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.24,
+    "v006": 0.24,
+    "v007": 0.24
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 124,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 128,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.47,
+    "v006": 0.47,
+    "v007": 0.47
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 132,
+   "gieo": [
+    4,
+    6
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 2.36,
+    "v006": 2.36,
+    "v007": 2.36
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 148,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 153,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 158,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 163,
+   "gieo": [
+    1,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 164,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 168,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.43,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 169,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 170,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 4,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 171,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 175,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 183,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16",
+    "nhich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 2.91,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 186,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "vao_chuong_dich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 2.14,
+    "v006": 2.14,
+    "v007": 2.14
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 197,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.45,
+    "v006": 0.45,
+    "v007": 0.45
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 204,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "nhich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 206,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 213,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "nhich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.72,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 218,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 229,
+   "gieo": [
+    5,
+    2
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.83,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 249,
+   "gieo": [
+    5,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 253,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 1.15
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 258,
+   "gieo": [
+    2,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 282,
+   "gieo": [
+    1,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 283,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 287,
+   "gieo": [
+    6,
+    4
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.75,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 291,
+   "gieo": [
+    5,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.35,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 296,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 297,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 308,
+   "gieo": [
+    6,
+    2
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.22,
+    "v006": 0,
+    "v007": 0.22
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 325,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796479224317",
+   "buoc": 422,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.57,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 76,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 78,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.07,
+    "v006": 0.07,
+    "v007": 0.07
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 119,
+   "gieo": [
+    3,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 124,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 128,
+   "gieo": [
+    6,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 133,
+   "gieo": [
+    1,
+    6
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 134,
+   "gieo": [
+    6,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.18,
+    "v007": 0.18
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 140,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.84,
+    "v006": 0.84,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 149,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.74,
+    "v007": 0.74
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 154,
+   "gieo": [
+    2,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.73,
+    "v006": 0,
+    "v007": 0.73
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 159,
+   "gieo": [
+    5,
+    6
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 165,
+   "gieo": [
+    1,
+    6
+   ],
+   "loai": [
+    "doi_16",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 171,
+   "gieo": [
+    6,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.25,
+    "v006": 1.25,
+    "v007": 1.25
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 173,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.98,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 177,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.21,
+    "v007": 0.21
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 182,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 1.47,
+    "v006": 1.47,
+    "v007": 1.47
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 184,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.07,
+    "v006": 0,
+    "v007": 0.07
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 185,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 1.03
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 189,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 191,
+   "gieo": [
+    2,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 193,
+   "gieo": [
+    3,
+    6
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.76,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 195,
+   "gieo": [
+    5,
+    6
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 197,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.4,
+    "v006": 0.4,
+    "v007": 0.4
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 198,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 2.3,
+    "v007": 0.13
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 200,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.36,
+    "v006": 0,
+    "v007": 0.07
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 204,
+   "gieo": [
+    3,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 206,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.05,
+    "v006": 0.05,
+    "v007": 0.05
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 208,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.49,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 211,
+   "gieo": [
+    2,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.88,
+    "v006": 0,
+    "v007": 0.88
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 213,
+   "gieo": [
+    4,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 2.72
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 216,
+   "gieo": [
+    4,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 3.06,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 218,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 2.56,
+    "v007": 2.56
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 221,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.16,
+    "v006": 0,
+    "v007": 1.16
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 223,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.82,
+    "v006": 0.82,
+    "v007": 0.82
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 225,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 1.1,
+    "v006": 0,
+    "v007": 1.38
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 229,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 231,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 2.46
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 234,
+   "gieo": [
+    6,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 237,
+   "gieo": [
+    4,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.93,
+    "v006": 0,
+    "v007": 0.93
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 240,
+   "gieo": [
+    6,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.52,
+    "v007": 0.52
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 247,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 250,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.98,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 266,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 1.33,
+    "v006": 1.33,
+    "v007": 3.05
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 274,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 276,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 278,
+   "gieo": [
+    2,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 287,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.57,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 290,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.21
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 295,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.66,
+    "v006": 0.66,
+    "v007": 0.66
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 299,
+   "gieo": [
+    2,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 2.3,
+    "v007": 2.3
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 304,
+   "gieo": [
+    5,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.13
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 316,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 3.77,
+    "v007": 3.77
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 323,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.59,
+    "v006": 0,
+    "v007": 0.59
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 326,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16",
+    "nhich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 327,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16",
+    "nhich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796480513007",
+   "buoc": 397,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 42,
+   "gieo": [
+    6,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 53,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.25,
+    "v007": 0.25
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 88,
+   "gieo": [
+    2,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.32,
+    "v007": 0.32
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 98,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 99,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.21,
+    "v006": 0.21,
+    "v007": 0.21
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 101,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 104,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.14,
+    "v006": 1.14,
+    "v007": 1.14
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 118,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "nhich",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 126,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.67,
+    "v006": 0.67,
+    "v007": 0.67
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 127,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 131,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 135,
+   "gieo": [
+    4,
+    6
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 139,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 146,
+   "gieo": [
+    5,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 150,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 157,
+   "gieo": [
+    6,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 161,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 195,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 198,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.47,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 204,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.74,
+    "v006": 0.74,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 205,
+   "gieo": [
+    6,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.69,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 209,
+   "gieo": [
+    3,
+    6
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.67,
+    "v006": 0.67,
+    "v007": 0.67
+   }
+  },
+  {
+   "van": "van-1796490835826",
+   "buoc": 308,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 22,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.88,
+    "v006": 0.88,
+    "v007": 0.88
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 23,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.54,
+    "v007": 0.54
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 31,
+   "gieo": [
+    1,
+    6
+   ],
+   "loai": [
+    "doi_16",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 1.82
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 32,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 37,
+   "gieo": [
+    6,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 42,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.31,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 43,
+   "gieo": [
+    6,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 2.64,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 48,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.07,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 53,
+   "gieo": [
+    5,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 57,
+   "gieo": [
+    6,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 4,
+   "thiet": {
+    "nguoi": 0.61,
+    "v006": 0.61,
+    "v007": 0.61
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 58,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 4,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 2.91
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 68,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 2.34,
+    "v006": 3.85,
+    "v007": 3.85
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 69,
+   "gieo": [
+    6,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.57,
+    "v007": 1.57
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 71,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.58,
+    "v007": 1.58
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 79,
+   "gieo": [
+    5,
+    4
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.89,
+    "v006": 0,
+    "v007": 1.89
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 84,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 86,
+   "gieo": [
+    6,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 94,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 106,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 110,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 111,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.08,
+    "v007": 1.08
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 116,
+   "gieo": [
+    3,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 118,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 120,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 124,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.85
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 128,
+   "gieo": [
+    3,
+    5
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 145,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 155,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "nhich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.62,
+    "v007": 0.62
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 156,
+   "gieo": [
+    3,
+    1
+   ],
+   "loai": [
+    "nhich",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 169,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 170,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 174,
+   "gieo": [
+    2,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 180,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 185,
+   "gieo": [
+    4,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.67,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 191,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.97,
+    "v006": 0,
+    "v007": 0.97
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 195,
+   "gieo": [
+    2,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 200,
+   "gieo": [
+    3,
+    4
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.89,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 210,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 211,
+   "gieo": [
+    3,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 216,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "nhich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 218,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 1.05
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 223,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 2.64
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 278,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.08,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 282,
+   "gieo": [
+    4,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 1.24
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 286,
+   "gieo": [
+    3,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 290,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.13,
+    "v006": 0.13,
+    "v007": 0.13
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 295,
+   "gieo": [
+    4,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 301,
+   "gieo": [
+    4,
+    6
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 319,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 333,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.07,
+    "v006": 0.07,
+    "v007": 0.07
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 334,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.48,
+    "v007": 1.48
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 339,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796491745776",
+   "buoc": 343,
+   "gieo": [
+    5,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 12,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 13,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 3.32,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 24,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.29,
+    "v006": 0.29,
+    "v007": 0.29
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 25,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.64,
+    "v006": 0.64,
+    "v007": 0.64
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 31,
+   "gieo": [
+    2,
+    2
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 32,
+   "gieo": [
+    4,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.49,
+    "v006": 0.49,
+    "v007": 0.49
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 142,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 1.66,
+    "v007": 1.66
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 152,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 157,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.22
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 176,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.1,
+    "v006": 0.1,
+    "v007": 0.1
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 181,
+   "gieo": [
+    1,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.41,
+    "v006": 0.41,
+    "v007": 0.41
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 182,
+   "gieo": [
+    4,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 186,
+   "gieo": [
+    6,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 192,
+   "gieo": [
+    6,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.42,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 193,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16",
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.72,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 197,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.43,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 202,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.2,
+    "v007": 0.2
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 205,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 206,
+   "gieo": [
+    3,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.59,
+    "v006": 0.59,
+    "v007": 0.59
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 212,
+   "gieo": [
+    1,
+    4
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.18,
+    "v007": 0.18
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 215,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.45,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 217,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.7,
+    "v006": 1.93,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 221,
+   "gieo": [
+    1,
+    3
+   ],
+   "loai": [
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0.3,
+    "v006": 0.3,
+    "v007": 0.3
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 226,
+   "gieo": [
+    5,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 235,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "ngua_o_cua_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.91,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 244,
+   "gieo": [
+    2,
+    3
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 252,
+   "gieo": [
+    5,
+    5
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0.98,
+    "v006": 0.98,
+    "v007": 0.98
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 258,
+   "gieo": [
+    6,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 2.19,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 263,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 264,
+   "gieo": [
+    4,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 268,
+   "gieo": [
+    1,
+    2
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.73,
+    "v007": 0.73
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 270,
+   "gieo": [
+    3,
+    3
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 271,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0.05,
+    "v007": 0.05
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 272,
+   "gieo": [
+    1,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 1.29
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 275,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16",
+    "nhich",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 276,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16",
+    "nhich",
+    "vao_chuong_dich"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 281,
+   "gieo": [
+    3,
+    5
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0.51
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 292,
+   "gieo": [
+    3,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 1.48,
+    "v006": 1.48,
+    "v007": 1.48
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 294,
+   "gieo": [
+    6,
+    6
+   ],
+   "loai": [
+    "doi_16"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 301,
+   "gieo": [
+    1,
+    1
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 302,
+   "gieo": [
+    4,
+    4
+   ],
+   "loai": [
+    "doi_16",
+    "nhich"
+   ],
+   "soNuoc": 3,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 307,
+   "gieo": [
+    2,
+    1
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  },
+  {
+   "van": "van-1796492776846",
+   "buoc": 318,
+   "gieo": [
+    2,
+    4
+   ],
+   "loai": [
+    "khac"
+   ],
+   "soNuoc": 2,
+   "thiet": {
+    "nguoi": 0,
+    "v006": 0,
+    "v007": 0
+   }
+  }
+ ]
+}

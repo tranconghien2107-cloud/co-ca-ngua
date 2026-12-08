@@ -159,3 +159,10 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 - Rèn bộ não bằng máy ghép tự chơi (nao_004) không tốt hơn nao_003.
 - v007 kiểu cũ (máy trọng số rèn từ 2.500 tình huống, 927 bài học Máy mạnh, 544 thế cờ trong ván anh, 46 thế cờ anh đã phân tích; đáp án luôn do chơi thử): +0,35 ± 0,21, chưa đủ rõ nên không dùng (báo cáo `hoc_tinh_huong_v007.json`).
 - Giao diện: `taoChonNuocMay` nhận máy có bộ não; worker nhận bộ não một lần rồi gọi theo tên; vân tay gồm `src/nao.js`; bộ nhớ đệm v14. Máy mạnh v007 suy nghĩ 6 giây chơi thử khoảng 3.300 ván (v006 khoảng 4.800). Máy ghép chậm hơn v006 khoảng 28%.
+
+## 08/12/2026: Thử nâng cấp sau v007, kiểm lại mẹo theo luật 1.2.0
+
+- Bộ não lớn (nao_005, 192 nơ-ron ẩn, 10 vòng × 100.000 ván): tốt nhất ngang v006 (vòng 4). Ghép với v006 (hệ số 5): +0,19 ± 0,20 so với v006 (100.000 ván, seed 20261240), kém v007. Không dùng.
+- Máy mạnh "loại dần nước kém" (`scripts/thu_suy_nghi.js`, 150 thế cờ từ 3 nước trở lên, 3.300 ván mỗi lần nghĩ, "thật" 8.000 ván riêng): chia đều thiệt 0,161 cỏ mỗi lần chọn; loại dần thiệt 0,187 đến 0,312. Giữ cách chia đều.
+- Mẹo: thử kiểm bằng v007 thì mọi biến thể gần như không khác (bộ não hệ số 5 lấn át phần trọng số), nên kết quả bỏ (`thi_nghiem/gia_thuyet_v007_khong_dung.json`). Kiểm bằng v006, luật 1.2.0: 40.000 ván mỗi biến thể (seed 20261251), đo lại 60.000 ván (seed 20261252). `kiem_gia_thuyet.js` giờ giữ phần mở rộng và bộ não của máy gốc khi tạo biến thể. Bản Mẹo mới: `tri_thuc/MEO_UU_TIEN_luat1.2.0_cho_duyet.md`, chờ anh Hiền duyệt; bản đang chạy trên web giữ nguyên.
+- Đánh giá lại 616 lần anh Hiền chọn, chơi thử bằng v007 (`danh_gia_xuat_2026-12-07_nen_v007.json`): anh thiệt 0,26 cỏ mỗi lần, v006 0,38, v007 0,41. v007 thắng v006 khi đấu cả ván, nhưng ở đúng các thế cờ anh gặp thì chọn không tốt hơn v006.

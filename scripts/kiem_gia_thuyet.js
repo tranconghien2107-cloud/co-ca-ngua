@@ -53,9 +53,15 @@ export const THI_NGHIEM = [
 
 /** Máy biến thể: đổi trọng số gốc (nhieu/it là hàm), hoặc thêm yếu tố mở rộng (moRong: { nhieu, it }). */
 const ma0 = (w) => w;
+// Giữ nguyên phần còn lại của máy gốc (yếu tố mở rộng, bộ não của máy ghép). Yếu tố mở rộng của thí nghiệm được CỘNG
+// vào trọng số mở rộng sẵn có của máy gốc (máy gốc v003, v004 chưa có nên như đặt thẳng).
 function bienThe(t, huong, may) {
-  const m = { ten: `${t.ma}_${huong}`, trongSo: (t[huong] || ma0)(may.trongSo) };
-  if (t.moRong) m.moRong = t.moRong[huong];
+  const m = { ...may, ten: `${t.ma}_${huong}`, trongSo: (t[huong] || ma0)(may.trongSo) };
+  if (t.moRong) {
+    const moRong = { ...(may.moRong || {}) };
+    for (const [k, v] of Object.entries(t.moRong[huong])) moRong[k] = +((moRong[k] || 0) + v).toFixed(4);
+    m.moRong = moRong;
+  }
   return m;
 }
 
