@@ -274,6 +274,7 @@ dong.push(`Cập nhật ${ngay}. Luật ${LUAT.phienBan}. Máy dùng để kiể
 dong.push('**Cách đọc.** Mỗi mẹo được kiểm bằng cách cho máy mạnh nhất chơi theo mẹo nhiều hơn, hoặc ít hơn, rồi đấu với 3 máy chơi bình thường hàng vạn ván. Con số là số cỏ trung bình mỗi ván mà cách chơi đó được thêm (+) hay mất (−) so với chơi bình thường. Chênh dưới 0,5 cỏ thì coi như không khác. Kết luận nào cũng được đo lại bằng xúc xắc mới rồi mới ghi.', '');
 dong.push('**Phạm vi.** Mỗi thí nghiệm đo trên cả ván, gộp mọi tình huống có liên quan. Câu hỏi gắn với một tình huống rất cụ thể (ví dụ địch cách đúng 6 ô) thì nên kiểm thêm bằng phân tích thế cờ cụ thể ("Sắp thế cờ" rồi "Phân tích").', '');
 dong.push('**Độ tin cậy** tính từ chính cách chơi làm nên kết luận: chắc chắn, khá chắc, hoặc chưa đủ để kết luận. Kết luận phụ thuộc máy đang dùng; khi có máy mạnh hơn sẽ kiểm lại và ghi thay đổi vào nhật ký.', '');
+dong.push('**Mẹo tạm thời.** Đây là mẹo rút ra từ máy và số ván hiện có, không phải nguyên tắc cố định. Khi rèn máy rút ra bài học mới, mẹo sẽ được kiểm lại, cập nhật, và báo anh Hiền.', '');
 const doLon = (ds) => Math.max(...ds.map((x) => Math.max(Math.abs(x.n.chenh), Math.abs(x.it.chenh))));
 const xepHang = Object.values(nhomTheoMa).sort((a, b) => doLon(b) - doLon(a));
 dong.push('## Các mẹo đã kiểm (xếp theo mức ảnh hưởng tới cỏ)', '');
