@@ -8,6 +8,19 @@ node --test "test_kiem_dinh/*.test.js"
 
 ---
 
+## Giai đoạn 5, kiểm lại lần 2 (commit 2f8a190, ngày 09/12/2026)
+
+### Kết luận: **ĐẠT**. Giai đoạn 5 hoàn thành tiêu chí.
+
+| Mục | Trạng thái | Đã kiểm |
+|---|---|---|
+| KĐ6-01 Vân tay thiếu `src/nao.js` | **Đã sửa, đạt** | Danh sách tệp tính vân tay (`FILE_VAN_TAY`) giờ chỉ khai báo một chỗ, trong `src/tri_thuc.js`, và đã có `src/nao.js`. Cả `scripts/phan_tich.js` lẫn `web/phan_tich_nen.js` đều lấy danh sách từ đó. Hai bên băm cùng một chuỗi byte: tên tệp, ký tự `\0`, rồi nội dung tệp đã đổi CRLF thành LF, nối theo đúng thứ tự. Vì vậy vân tay trên máy tính và trên điện thoại giống nhau, tri thức gộp được. Service worker lên v16 và đã tải sẵn `src/nao.js` |
+| Test | Đạt | `npm test` 114/114 (có test mới cho KĐ6-01). Test kiểm định 40/40 |
+
+Các mục KĐ6-02 đến KĐ6-04 là góp ý, vẫn giữ nguyên để làm ở các vòng rèn sau.
+
+---
+
 ## Giai đoạn 5: Máy mạnh nhất vào game (kiểm trên commit 7868e50, ngày 09/12/2026)
 
 ### Kết luận: **CẦN SỬA** (1 việc nhỏ, 1 dòng mã)
