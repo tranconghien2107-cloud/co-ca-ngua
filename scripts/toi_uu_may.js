@@ -44,22 +44,26 @@ const chuan = () => Math.sqrt(-2 * Math.log(deu() + 1e-12)) * Math.cos(2 * Math.
 
 function dotBien(may, vong, j) {
   const w = { ...may.trongSo };
-  const ten = Object.keys(THANG_DO);
+  // Máy ghép (có bộ não): hệ số bộ não cũng được đổi như một trọng số.
+  const ten = Object.keys(THANG_DO).concat(may.nao ? ['heSoNao'] : []);
+  let heSoNao = may.heSoNao;
   const soDoi = 1 + (deu() < 0.4 ? 1 : 0);
   const doi = [];
   for (let k = 0; k < soDoi; k++) {
     const t = uuTien.length && deu() < 0.5 ? uuTien[Math.floor(deu() * uuTien.length)] : ten[Math.floor(deu() * ten.length)];
-    w[t] = +((w[t] || 0) + chuan() * THANG_DO[t] * heSoBuoc).toFixed(4);
+    if (t === 'heSoNao') heSoNao = Math.max(0.5, +(heSoNao + chuan() * 0.8 * heSoBuoc).toFixed(3));
+    else w[t] = +((w[t] || 0) + chuan() * THANG_DO[t] * heSoBuoc).toFixed(4);
     doi.push(t);
   }
   if (!(w.co > 0)) w.co = 0.1; // cỏ thu ngay luôn phải được coi là tốt
-  return { ten: `ung_vien_${vong}_${j}`, trongSo: w, doi };
+  // Giữ nguyên phần mở rộng và bộ não của máy gốc (trước đây bị bỏ mất, nên chỉ dùng được cho máy tuyến tính).
+  return { ...may, ten: `ung_vien_${vong}_${j}`, trongSo: w, ...(may.nao ? { heSoNao } : {}), doi };
 }
 
 const nhom = new NhomLuong();
 const batDau = Date.now();
 const goc = docMay(tuMay);
-let voDich = { ten: goc.ten, trongSo: { ...goc.trongSo } };
+let voDich = { ...goc, trongSo: { ...goc.trongSo } };
 const nhatKy = [];
 let seedDem = seedGoc;
 
@@ -77,19 +81,21 @@ for (let vong = 1; vong <= soVong; vong++) {
     const gop = ketQuaMay(gopGiaiDau(gopGiaiDau(soLieuGiaiDauRong(), kq[tot]), lai), 0);
     dong.dauLai = { chenh: +kqLai.chenh.toFixed(2), saiSo: +kqLai.saiSo.toFixed(2), gop: +gop.chenh.toFixed(2), saiSoGop: +gop.saiSo.toFixed(2) };
     if (kqLai.chenh > 0 && gop.chenh > 2 * gop.saiSo) {
-      voDich = { ten: `vo_dich_vong_${vong}`, trongSo: ungVien[tot].trongSo };
+      const { doi, ...con } = ungVien[tot];
+      voDich = { ...con, ten: `vo_dich_vong_${vong}` };
       dong.chapNhan = true;
       dong.trongSoMoi = voDich.trongSo;
+      if (voDich.nao) dong.heSoNaoMoi = voDich.heSoNao;
     }
   }
   nhatKy.push(dong);
   console.log(`Vòng ${vong}: tốt nhất đổi ${ungVien[tot].doi.join(', ')} chênh ${kqMay[tot].chenh.toFixed(2)} ± ${kqMay[tot].saiSo.toFixed(2)}${dong.dauLai ? `, đấu lại ${dong.dauLai.chenh} ± ${dong.dauLai.saiSo}` : ''}${dong.chapNhan ? ' → VÔ ĐỊCH MỚI' : ''} (${((Date.now() - batDau) / 1000).toFixed(0)} giây)`);
 }
 
-const ketQua = { ngay: new Date().toISOString(), tu: tuMay, soVong, soUngVien, soVan, seed: seedGoc, phienBanLuat: LUAT.phienBan, nhatKy, trongSoCuoi: voDich.trongSo };
+const ketQua = { ngay: new Date().toISOString(), tu: tuMay, soVong, soUngVien, soVan, seed: seedGoc, phienBanLuat: LUAT.phienBan, nhatKy, trongSoCuoi: voDich.trongSo, ...(voDich.nao ? { heSoNaoCuoi: voDich.heSoNao } : {}) };
 if (tenMoi && voDich.ten !== goc.ten) {
   const seedXacNhan = (seedGoc + 777_777_777) >>> 0;
-  const xn = ketQuaMay(await nhom.dau(banThu({ ten: tenMoi, trongSo: voDich.trongSo }, goc), { seed: seedXacNhan, soVan: 100000 }), 0);
+  const xn = ketQuaMay(await nhom.dau(banThu({ ...voDich, ten: tenMoi }, goc), { seed: seedXacNhan, soVan: 100000 }), 0);
   console.log(`Xác nhận ${tenMoi} (1) với ${tuMay} (3): 100000 ván, chênh ${xn.chenh.toFixed(2)} ± ${xn.saiSo.toFixed(2)} cỏ mỗi ván`);
   const may = {
     ten: tenMoi,
@@ -97,6 +103,8 @@ if (tenMoi && voDich.ten !== goc.ten) {
     phienBanLuat: LUAT.phienBan,
     moTa: `Máy tự điều chỉnh từ ${tuMay} (${soVong} vòng tiến hoá, mỗi ứng viên ${soVan} ván).`,
     trongSo: voDich.trongSo,
+    ...(voDich.moRong ? { moRong: voDich.moRong } : {}),
+    ...(voDich.nao ? { heSoNao: voDich.heSoNao, nao: voDich.nao } : {}),
     yeuTo: Object.fromEntries(Object.keys(voDich.trongSo).map((k) => [k, YEU_TO[k] || ''])),
     nguon: { tu: tuMay, script: 'scripts/toi_uu_may.js', seed: seedGoc },
     thanhTich: [{ ngay: new Date().toISOString().slice(0, 10), doiThu: `${tuMay} (3 máy)`, soVan: 100000, seed: seedXacNhan, coTrungBinh: +xn.coTrungBinh.toFixed(3), chenh: +xn.chenh.toFixed(3), saiSo: +xn.saiSo.toFixed(3), tiLeThang: +xn.tiLeThang.toFixed(4) }],
