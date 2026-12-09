@@ -173,3 +173,10 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 - Lần 1 (15.000 thế cờ, học giá trị tuyệt đối): 1 máy mới với 3 v007: −1,22 ± 0,26 cỏ mỗi ván. Bộ não lệch khỏi phần đã học từ tự chơi.
 - Lần 2 (12.000 thế cờ, seed 20261261, học chênh lệch giữa các nước cùng thế cờ): −0,30 ± 0,26. Trên 10% thế cờ giữ lại để kiểm tra, bộ não chọn đúng nước tốt nhất 65–66%, không tiến bộ.
 - Bài học: 200 ván mỗi nước còn quá nhiễu (sai số khoảng 1,6 cỏ mỗi nước, trong khi chênh giữa các nước thường chỉ 1–2 cỏ), và 12.000 thế cờ là quá ít so với khoảng 28.000 trọng số của bộ não. Muốn cách này có tác dụng thì cần vài nghìn ván mỗi nước và hàng trăm nghìn thế cờ, tức nhiều ngày máy chạy. v007 giữ nguyên trong game. Dữ liệu đã phân tích lưu ở `checkpoints/` để dùng lại.
+
+## 09/12/2026: v008, bộ não rèn bằng đích TD(λ) (anh Hiền yêu cầu rèn và nâng cấp máy mạnh)
+
+- Tiến hoá trọng số của v007 (`toi_uu_may.js`, nay giữ bộ não và chỉnh cả hệ số bộ não): 42 vòng × 6 ứng viên × 40.000 ván, không ứng viên nào thắng rõ. Trọng số của v007 coi như đã tối ưu theo cách này. Nhật ký: `tri_thuc/thi_nghiem/toi_uu_v007_42_vong.log`.
+- Rèn bộ não bằng đích TD(λ = 0,7) thay cho cỏ cuối ván (`ren_nao.js --td 0.7`): đích của một thế cờ trộn số cỏ bộ não đoán ở các nước sau của chính đội đó với cỏ cuối ván, nên ít nhiễu hơn nhiều (sai số đoán khoảng 5 cỏ thay vì 23 cỏ). Từ nao_003, 40 vòng × 40.000 ván máy ghép tự chơi, tốc độ học 0,002. Đấu thử mỗi vòng 60.000 ván với 3 v007: tăng dần từ +0,2 lên khoảng +0,7 cỏ mỗi ván.
+- v008 = trọng số v007 + 5 × bộ não nao_007. Xác nhận bằng xúc xắc mới, 100.000 ván mỗi lần: 1 v008 với 3 v007 được +0,44 và +0,66 ± 0,20 cỏ so với 300 (v007 âm); chiều ngược 1 v007 với 3 v008 thì v007 −0,65 ± 0,20. v008 thay v007 làm máy mạnh nhất trong game (anh Hiền yêu cầu nâng cấp, 09/12).
+- Bài học: với trò chơi nhiều may rủi, đích TD hiệu quả hơn hẳn đích cỏ cuối ván và hơn phân tích sâu 200 ván mỗi nước. Kết quả còn đang tăng, nên rèn tiếp từ nao_007.

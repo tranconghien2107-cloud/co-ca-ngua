@@ -1,7 +1,7 @@
 {
   "phienBanLuat": "1.2.0",
   "phienBanEngine": "0.1.0",
-  "mayManhNhat": "v007",
+  "mayManhNhat": "v008",
   "ghiChu": "Máy mạnh nhất (mayManhNhat) là máy đối thủ trong game web. Phân tích, Gợi ý, rủi ro và xem lại sau ván cũng mô phỏng bằng máy mạnh nhất (từ 03/12/2026).",
   "diemLuatChuaXacNhan": [],
   "diemLuatDaXacNhan": [
@@ -36,6 +36,6 @@
       "noiDung": "Gieo đôi mà ngựa vào chuồng được bằng cả đôi thì không được vào bằng một nửa; ở tâm gieo 1-1 chỉ lên nấc 2."
     }
   ],
-  "capNhat": "2026-12-07",
+  "capNhat": "2026-12-09",
   "phienBanPhanTich": "0.1.0"
 }
