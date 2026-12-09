@@ -190,3 +190,24 @@ test('Mục 4.2: tri thức cộng dồn tiếp chỉ số mô phỏng, hai lầ
   assert.equal(kq3.loiThoi, true);
   assert.equal(kq2.soLieu.n, 0);
 });
+
+test('KĐ6-01: vân tay mã dùng một danh sách chung cho máy tính và web, có đủ mọi file mà máy phân tích dùng', async () => {
+  const fs = await import('node:fs');
+  const { FILE_VAN_TAY } = await import('../src/tri_thuc.js');
+  // Hai nơi tính vân tay đều lấy danh sách từ src/tri_thuc.js, không tự khai báo riêng.
+  for (const f of ['scripts/phan_tich.js', 'web/phan_tich_nen.js']) {
+    const chu = fs.readFileSync(f, 'utf8');
+    assert.match(chu, /import \{[^}]*FILE_VAN_TAY[^}]*\} from '\.\.\/src\/tri_thuc\.js'/, f);
+    assert.doesNotMatch(chu, /const FILE_VAN_TAY/, f);
+  }
+  // Mọi file src/ mà phép phân tích (src/phan_tich.js) và máy chơi (src/may_mo_rong.js) nạp, trực tiếp hay gián tiếp.
+  const daThay = new Set();
+  const duyet = (f) => {
+    if (daThay.has(f)) return;
+    daThay.add(f);
+    for (const m of fs.readFileSync(f, 'utf8').matchAll(/from '\.\/([\w.]+\.js)'/g)) duyet('src/' + m[1]);
+  };
+  duyet('src/phan_tich.js');
+  duyet('src/may_mo_rong.js');
+  for (const f of daThay) assert.ok(FILE_VAN_TAY.includes(f), `thiếu ${f} trong FILE_VAN_TAY`);
+});

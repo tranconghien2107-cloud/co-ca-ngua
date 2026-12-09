@@ -31,7 +31,7 @@ const MAY_PT = (() => {
 import { cacLuotRuiRo, ruiRoMotLuot, gopPhanPhoi, ketQuaRuiRo } from '../src/rui_ro.js';
 import { giaiThich, soDep, moTaNuoc } from '../src/giai_thich.js';
 import { maTheCo, docMaTheCo } from '../src/the_co.js';
-import { banGhiMoi, maBanGhi, phanKetQua, congDon } from '../src/tri_thuc.js';
+import { banGhiMoi, maBanGhi, phanKetQua, congDon, FILE_VAN_TAY } from '../src/tri_thuc.js';
 
 const KHOI = 50; // số lần mô phỏng mỗi khối giao cho một luồng
 const GOC = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
@@ -50,7 +50,6 @@ if (!isMainThread) {
 }
 
 /** Vân tay sha256 của mã ảnh hưởng tới kết quả phân tích (KĐ2-03). Bỏ khác biệt xuống dòng CRLF/LF. */
-const FILE_VAN_TAY = ['src/engine.js', 'src/luat.config.js', 'src/may.js', 'src/phan_tich.js', 'src/rng.js', 'src/may_mo_rong.js'];
 function vanTayMa() {
   const h = crypto.createHash('sha256');
   for (const f of FILE_VAN_TAY) {

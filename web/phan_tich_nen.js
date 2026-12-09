@@ -6,7 +6,7 @@ import { nuocHopLe, apDung } from '../src/engine.js';
 import { soLieuRong, gopSoLieu, tongHop, chenhGiua, NGUONG_NGANG } from '../src/phan_tich.js';
 import { cacLuotRuiRo, gopPhanPhoi, ketQuaRuiRo } from '../src/rui_ro.js';
 import { giaiThich } from '../src/giai_thich.js';
-import { banGhiMoi, maBanGhi, phanKetQua, congDon } from '../src/tri_thuc.js';
+import { banGhiMoi, maBanGhi, phanKetQua, congDon, FILE_VAN_TAY } from '../src/tri_thuc.js';
 import { MAY_V001 } from '../src/may.js';
 
 const KHOI = 20; // số lần mô phỏng mỗi việc giao cho một worker
@@ -82,7 +82,6 @@ export class NhomWorker {
 }
 
 /** Vân tay mã giống scripts/phan_tich.js, để bản ghi tri thức của điện thoại và máy tính trộn được với nhau. */
-const FILE_VAN_TAY = ['src/engine.js', 'src/luat.config.js', 'src/may.js', 'src/phan_tich.js', 'src/rng.js', 'src/may_mo_rong.js', 'src/nao.js'];
 let vanTayDaTinh = null;
 export async function vanTayMa() {
   if (vanTayDaTinh) return vanTayDaTinh;

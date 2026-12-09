@@ -34,6 +34,13 @@ export function banGhiMoi(tt, g) {
 const khoaKetQua = (may, L) => `${may}@luat${L.phienBan}`;
 
 /**
+ * Các file mã ảnh hưởng tới kết quả phân tích, dùng để tính vân tay (KĐ2-03). Dùng chung cho script trên máy tính
+ * (scripts/phan_tich.js) và bản web (web/phan_tich_nen.js) để tri thức của hai bên trộn được với nhau (KĐ6-01).
+ * Thêm file mới mà máy phân tích dùng (như src/nao.js của máy ghép) thì phải thêm vào đây.
+ */
+export const FILE_VAN_TAY = ['src/engine.js', 'src/luat.config.js', 'src/may.js', 'src/phan_tich.js', 'src/rng.js', 'src/may_mo_rong.js', 'src/nao.js'];
+
+/**
  * Lấy (hoặc tạo) phần số liệu cộng dồn cho máy, luật và vân tay mã hiện tại.
  * vanTay: dấu vân tay mã ảnh hưởng tới kết quả (engine, luật, máy chơi, cách tính, xúc xắc). Khác luật, khác
  * vân tay, hoặc khác danh sách nước thì kết quả cũ bị đánh dấu lỗi thời và làm lại từ 0, không trộn.
