@@ -8,6 +8,43 @@ node --test "test_kiem_dinh/*.test.js"
 
 ---
 
+## Giai đoạn 5: Máy mạnh nhất vào game (kiểm trên commit 7868e50, ngày 09/12/2026)
+
+### Kết luận: **CẦN SỬA** (1 việc nhỏ, 1 dòng mã)
+
+Tiêu chí giai đoạn 5 đã đạt: máy mới thắng máy cũ có ý nghĩa thống kê. Kiểm định cho đấu lại bằng xúc xắc mới, cả hai chiều, đều cho cùng một kết luận. Máy mạnh trong game, Gợi ý và Phân tích đều dùng v007. Chỉ còn script phân tích trên máy tính tính vân tay mã khác với bản trên web (KĐ6-01).
+
+### Đã chạy
+
+| Hạng mục | Kết quả |
+|---|---|
+| `npm test` | 113/113 đạt. Test kiểm định 40/40 đạt (luật, phân tích, rủi ro không đổi) |
+| v007 hơn v006, xúc xắc mới (seed 961000001, 100.000 ván, 1 v007 với 3 v006) | **+0,88 ± 0,21** cỏ mỗi ván |
+| Chiều ngược (seed 962000001, 100.000 ván, 1 v006 với 3 v007) | **−0,59 ± 0,20**, tức v006 thua khi ngồi với v007 |
+| So với số đã ghi trong `v007.json` | +0,78 (seed 20261231) và +0,71 (seed 941000001). Cả hai lần đấu của kiểm định đều nằm trong sai số và đều trên 4 lần độ lệch chuẩn. Đây là kết luận vững, không phải may mắn |
+| Máy đọc đúng bộ não | `docMay` (`scripts/giai_dau.js`) và `app.js` đều đọc `nao` và `heSoNao`, nên trong giải đấu và trong game, v007 chơi đúng là máy ghép |
+| Gợi ý và Phân tích dùng máy mạnh nhất cho mọi đội | `phien_ban.json` ghi `mayManhNhat: v007`. Trên web, cả Phân tích, Gợi ý và Xem lại sau ván đều truyền `may: mayNen`. `moPhongNuoc` dùng một máy chung cho cả 4 đội. `npm run phan-tich` (thế cờ Thầu, gieo 4-5) in ra "máy v007, luật 1.2.0" |
+| Máy mạnh trong game (Chrome headless, 4 đội Máy mạnh, 90 giây) | Chỉ nghĩ khi có từ 2 nước (`tu_dong.js`: chỉ có một nước thì đi ngay). Đếm ngược 5 › 4 › 3 › 2 › 1 trong chuồng. Mỗi lần nghĩ chơi thử khoảng 3.400 ván bằng v007. Có 5 bài học được lưu với `may: v007`. Không có lỗi JavaScript. Nghĩ lỗi thì đi theo Máy nhanh |
+| Không hiện sai số hay tỉ lệ thắng (KĐ2-08) | Phân tích trên web vẫn lọc qua `bangChoNguoiXem`. Lời giải thích không có sai số hay tỉ lệ thắng |
+| KĐ5-01 Phát lại theo luật lúc chơi | Vẫn đúng (test 113/113 có bài cho trường hợp này) |
+| Sắp thế cờ đánh số ngựa theo độ xa | Đã sửa (commit 2c80fca). Kết quả phân tích cũ đánh số lệch tự bị xếp vào "lỗi thời", vì danh sách nước khác đi |
+
+### Lỗi phải sửa
+
+**KĐ6-01. Vân tay mã của script phân tích trên máy tính thiếu `src/nao.js`.**
+- `web/phan_tich_nen.js:85` có `src/nao.js` trong `FILE_VAN_TAY`, còn `scripts/phan_tich.js:53` thì không. Script lại phân tích bằng v007, tức là có dùng bộ não. Hệ quả:
+  - Kết quả phân tích lưu từ máy tính và từ điện thoại có vân tay khác nhau. Mỗi lần trộn tri thức, kết quả của bên kia sẽ bị coi là lỗi thời, dù ý định là trộn được (chú thích trong `phan_tich_nen.js` ghi rõ điều này).
+  - Nếu sửa `src/nao.js`, script không nhận ra, và số liệu cũ với số liệu mới sẽ bị cộng dồn chung. Lỗi này cùng loại với KĐ2-03.
+- Cách sửa: thêm `'src/nao.js'` vào `FILE_VAN_TAY` của `scripts/phan_tich.js`. Tốt hơn nữa là để hai nơi dùng chung một danh sách. Thêm test so hai danh sách.
+
+### Nên làm (không chặn)
+
+- **KĐ6-02. Lưu ý về độ mạnh của v007.** Nhật ký ghi v007 thắng v006 khi đấu cả ván, nhưng ở đúng các thế cờ anh Hiền gặp thì chọn không tốt hơn v006: anh thiệt 0,26 cỏ mỗi lần chọn, v006 thiệt 0,38, v007 thiệt 0,41. Vậy v007 đạt tiêu chí, nhưng mức hơn (+0,7 đến +0,9 cỏ mỗi ván) còn nhỏ. Nên tiếp tục rèn qua nhiều phiên như YEU_CAU mục 6 (giai đoạn 5: lặp lại vòng rèn luyện).
+- **KĐ6-03. Máy mạnh v007 chơi thử ít hơn v006** (khoảng 3.400 so với 4.800 ván trong 6 giây), vì máy ghép chậm hơn. Trên iPhone, số ván chơi thử sẽ ít hơn nữa. Khi có điều kiện, nên đo trên máy thật (KĐ3-05 vẫn còn mở).
+- **KĐ6-04.** `v007.json` ghi lần xác nhận độc lập dùng seed 941000001. Đây là seed mà kiểm định đã dùng cho v006 với v005, nên không trùng dữ liệu rèn. Lần sau nên dùng seed riêng cho rõ ràng.
+
+---
+
 ## Luật 1.2.0, kiểm lại lần 2 (commit 4161f03, ngày 03/12/2026)
 
 ### Kết luận: **ĐẠT**
