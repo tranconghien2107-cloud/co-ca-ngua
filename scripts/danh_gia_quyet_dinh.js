@@ -111,7 +111,7 @@ if (!isMainThread) {
   for (const [l, o] of Object.entries(tk)) {
     console.log(`${l} (${o.nguoi.n} lần): ` + Object.entries(o).map(([ai, x]) => `${ai} thiệt tb ${(x.tong / x.n).toFixed(2)} cỏ/lần, chọn kém ${(100 * x.sai / x.n).toFixed(0)}%`).join(' | '));
   }
-  const ra = path.join(GOC, 'tri_thuc', 'van_nguoi_choi', 'danh_gia_' + path.basename(file));
+  const ra = arg('ra', null) ?? path.join(GOC, 'tri_thuc', 'van_nguoi_choi', 'danh_gia_' + path.basename(file));
   fs.writeFileSync(ra, JSON.stringify({ ngay: new Date().toISOString(), nen: nen.ten, soVanMoiNuoc: soVan, tongHop: tk, chiTiet }, null, 1) + '\n');
   console.log('Đã lưu', ra);
 }
