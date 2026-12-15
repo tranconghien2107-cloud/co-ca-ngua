@@ -107,9 +107,10 @@ export class VanChoi {
     else if (tt.luot === doi) dong += ' Được gieo tiếp.';
     this.nhatKy.push(dong);
     this.tt = sapXepNgua(tt);
+    const g = this.g;
     this.g = null;
     this.ds = null;
-    return { suKien, dong };
+    return { suKien, dong, g, nuoc, doi };
   }
 
   /** Hoàn tác nước vừa đi (chỉ trong chế độ tập). Trở về lúc vừa gieo xong, chưa đi. */

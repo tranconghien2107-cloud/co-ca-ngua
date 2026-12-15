@@ -6,7 +6,7 @@ import { O_DUONG, oNac, O_GIUA, gocChuong, CO_CHUONG, toaDo, MAU_DOI, MAU_NHAT }
 
 const SVG = 'http://www.w3.org/2000/svg';
 export const MAU_DAM = Object.freeze(['#8f1d1d', '#163f86', '#8a5c00', '#185c2c']);
-const MS_MOI_O = 110; // thời gian ngựa đi qua một ô
+const MS_MOI_O = 165; // thời gian ngựa đi qua một ô (chậm hơn 1,5 lần theo anh Hiền 10/12/2026)
 
 export function tao(ten, thuocTinh = {}, cha = null) {
   const e = document.createElementNS(SVG, ten);
@@ -180,13 +180,14 @@ export function nuocAnCo(tt, g, n) {
 
 const cho = (ms) => new Promise((r) => setTimeout(r, ms));
 
-function diChuyen(el, tu, den, ms) {
+function diChuyen(el, tu, den, ms, moiKhung = null) {
   return new Promise((resolve) => {
     const bd = performance.now();
     const buoc = (t) => {
       const x = Math.min(1, (t - bd) / ms);
       const a = tu[0] + (den[0] - tu[0]) * x, b = tu[1] + (den[1] - tu[1]) * x;
       el.setAttribute('transform', `translate(${b + 0.5} ${a + 0.5})`);
+      if (moiKhung) moiKhung(a, b);
       if (x < 1) requestAnimationFrame(buoc);
       else resolve();
     };
@@ -197,24 +198,39 @@ function diChuyen(el, tu, den, ms) {
 /**
  * Hiệu ứng ngựa đi từng ô cho nước thứ i (gọi trước khi áp dụng nước vào ván). Ngựa bị đá đỏ lên, nhấp nháy rồi bay về chuồng.
  */
-export async function hoatHinhNuoc(svg, tt, nuoc) {
+export async function hoatHinhNuoc(svg, tt, nuoc, moiBuoc = null) {
   const lop = svg.querySelector('.lop-ngua');
   if (!lop) return;
   svg.querySelector('.mui-ten')?.remove();
   const tim = (d, h) => lop.querySelector(`.ngua[data-doi="${d}"][data-ngua="${h}"]`);
   const theCo = { ...tt, ngua: tt.ngua.map((a) => a.slice()) };
-  for (const doan of doanDuong(tt, nuoc)) {
+  const cacDoan = doanDuong(tt, nuoc);
+  // Chỉ giữ mũi tên của nước được chọn. Ngựa chạy tới đâu thì đuôi mũi tên mất tới đó; đầu mũi tên giữ đến khi ngựa tới nơi.
+  const lopMt = tao('g', { class: 'mui-ten mui-ten-di' }, svg);
+  const m = tao('marker', { id: 'dauMuiTenDi', viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 6, markerHeight: 6, orient: 'auto-start-reverse' }, tao('defs', {}, lopMt));
+  tao('path', { d: 'M0,1 L10,5 L0,9 Z', fill: '#111' }, m);
+  const chuoi = (ds) => ds.map(([h, c]) => `${c + 0.5},${h + 0.5}`).join(' ');
+  const duong = cacDoan.map((doan) => {
+    const pts = doan.buoc.map((p) => (p === CHUONG ? oCuaNgua(tt, doan.d, doan.h) : toaDo(doan.d, p)));
+    return pts.length < 2 ? null : { pts, el: tao('polyline', { points: chuoi(pts), fill: 'none', stroke: '#111', 'stroke-width': 0.045, 'stroke-linejoin': 'round', 'marker-end': 'url(#dauMuiTenDi)' }, lopMt) };
+  });
+  for (const [iDoan, doan] of cacDoan.entries()) {
     const el = tim(doan.d, doan.h);
     if (!el) continue;
     lop.append(el); // ngựa đang đi nằm trên cùng
+    svg.append(lopMt); // mũi tên vẫn nằm trên ngựa
+    const mt = duong[iDoan];
     let o = oCuaNgua(theCo, doan.d, doan.h);
-    for (const p of doan.buoc.slice(1)) {
+    for (const [k, p] of doan.buoc.slice(1).entries()) {
       const den = toaDo(doan.d, p);
       const hinh = el.querySelector('.hinh');
       if (hinh) hinh.setAttribute('transform', bienDoiHuong(huongNgua(doan.d, p), 0.86));
-      await diChuyen(el, o, den, MS_MOI_O);
+      if (moiBuoc) try { moiBuoc(); } catch { /* âm thanh không được làm hỏng hiệu ứng */ }
+      const conLai = mt ? mt.pts.slice(k + 1) : [];
+      await diChuyen(el, o, den, MS_MOI_O, mt ? (a, b) => mt.el.setAttribute('points', chuoi([[a, b], ...conLai])) : null);
       o = den;
     }
+    mt?.el.remove();
     theCo.ngua[doan.d][doan.h] = doan.buoc.at(-1);
     if (doan.biDa) {
       const nan = tim(doan.biDa.doi, doan.biDa.ngua);
@@ -229,6 +245,7 @@ export async function hoatHinhNuoc(svg, tt, nuoc) {
       }
     }
   }
+  lopMt.remove();
   await cho(120);
 }
 

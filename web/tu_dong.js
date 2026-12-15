@@ -17,7 +17,9 @@ export class LichTuDong {
    * @param {Function} [o.hen] setTimeout          (thay được bằng đồng hồ giả khi kiểm thử)
    * @param {Function} [o.huy] clearTimeout
    */
-  constructor({ chonMay, chonMayDuPhong = null, caiDat, sauKhiDoi = () => {}, hen = (f, ms) => setTimeout(f, ms), huy = (id) => clearTimeout(id), hoatHinh = null, choSauGieo = null }) {
+  constructor({ chonMay, chonMayDuPhong = null, caiDat, sauKhiDoi = () => {}, hen = (f, ms) => setTimeout(f, ms), huy = (id) => clearTimeout(id), hoatHinh = null, choSauGieo = null, sauKhiDi = null }) {
+    // (van, kq) => Promise|undefined: hiệu ứng cỏ (chữ, pháo hoa) sau mỗi nước; chạy xong mới tới bước tự động kế tiếp.
+    this.sauKhiDi = sauKhiDi;
     this.chonMayDuPhong = chonMayDuPhong; // (tt, g, ds) => i, dùng khi máy mạnh nghĩ bị lỗi
     this.chonMay = chonMay;
     this.hoatHinh = hoatHinh; // (van, i) => Promise: hiệu ứng ngựa đi trước khi áp dụng nước (giao diện)
@@ -86,8 +88,21 @@ export class LichTuDong {
   _apDung(v, i) {
     const kq = v.di(i);
     this.sauKhiDoi({ loai: 'di', ...kq });
-    this.tiep();
-    return kq;
+    let cho = null;
+    try { cho = this.sauKhiDi ? this.sauKhiDi(v, kq) : null; } catch { cho = null; }
+    if (!cho || typeof cho.then !== 'function') {
+      this.tiep();
+      return kq;
+    }
+    // Trong lúc hiện hiệu ứng: không ai gieo hay đi (người cũng chờ), xong mới tiếp.
+    this.dangDi = true;
+    this.dung();
+    const so = this.soLuot;
+    return Promise.resolve(cho).catch(() => {}).then(() => {
+      this.dangDi = false;
+      if (so === this.soLuot && v === this.van) this.tiep();
+      return kq;
+    });
   }
 
   /** Người chơi đi: chỉ khi đang là lượt người. */
@@ -100,7 +115,7 @@ export class LichTuDong {
   /** Người bấm Gieo: chỉ khi đang là lượt người. */
   nguoiGieo() {
     const v = this.van;
-    if (!v || v.laMay()) return null;
+    if (!v || v.laMay() || this.dangDi) return null;
     return this.gieo();
   }
 

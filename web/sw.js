@@ -1,12 +1,12 @@
 // Service worker: cho ứng dụng chạy khi không có mạng. Mạng có thì luôn lấy bản mới (và cập nhật bộ nhớ đệm);
 // mất mạng thì dùng bản đã lưu.
 
-const BO_NHO = 'co-ca-ngua-v17';
+const BO_NHO = 'co-ca-ngua-v18';
 const TEP = [
-  './', './index.html', './app.css', './app.js', './ban_co.js', './dieu_khien.js', './kho.js', './phan_tich_nen.js', './worker.js', './ve.js', './tu_dong.js',
+  './', './index.html', './app.css', './app.js', './ban_co.js', './dieu_khien.js', './kho.js', './phan_tich_nen.js', './worker.js', './ve.js', './tu_dong.js', './am_thanh.js',
   './manifest.webmanifest', './bieu_tuong/bieu_tuong_180.png', './bieu_tuong/bieu_tuong_192.png', './bieu_tuong/bieu_tuong_512.png',
   '../src/engine.js', '../src/luat.config.js', '../src/rng.js', '../src/may.js', '../src/phan_tich.js', '../src/rui_ro.js',
-  '../src/giai_thich.js', '../src/the_co.js', '../src/tri_thuc.js', '../src/may_mo_rong.js', '../src/nao.js', '../tri_thuc/MEO_UU_TIEN.md', '../tri_thuc/phien_ban.json',
+  '../src/giai_thich.js', '../src/the_co.js', '../src/tri_thuc.js', '../src/may_mo_rong.js', '../src/nao.js', '../src/hieu_ung_co.js', '../src/am_thanh_nuoc.js', '../tri_thuc/MEO_UU_TIEN.md', '../tri_thuc/phien_ban.json',
 ];
 
 self.addEventListener('install', (e) => {

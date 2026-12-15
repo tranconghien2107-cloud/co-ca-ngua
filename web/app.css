@@ -48,10 +48,12 @@ textarea { width: 100%; }
 .the-doi .vai { font-size: .62rem; font-weight: 500; color: var(--chu-nhat); }
 .the-doi .co { font-size: 1.3rem; font-weight: 800; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 2px; }
 .the-doi .bui-co { width: 1.05em; height: 1.05em; flex: none; }
-.the-doi .co.nhap-nhay { animation: nhapNhay .45s ease-in-out 3; }
+.the-doi .co.nhap-nhay { animation: nhapNhay .45s ease-in-out var(--so-lan, 3); }
+.the-doi .phu.nhan-thua { color: var(--xau); font-weight: 800; font-size: .74rem; line-height: 1.15; animation: hienNhan .5s ease-out; }
+@keyframes hienNhan { from { transform: scale(1.5); opacity: 0; } }
 .the-doi .phu { font-size: .72rem; color: var(--chu-nhat); min-height: 1em; }
 @keyframes nhapNhay { 50% { opacity: .2; } }
-.so-bay { position: absolute; right: 8px; top: -6px; font-weight: 800; font-size: 1.2rem; pointer-events: none; animation: bayLen 2.4s ease-out forwards; }
+.so-bay { position: absolute; right: 8px; top: -6px; font-weight: 800; font-size: 1.2rem; pointer-events: none; animation: bayLen 2s ease-out forwards; }
 .so-bay.duoc { color: var(--tot); }
 .so-bay.mat { color: var(--xau); }
 @keyframes bayLen { 0% { opacity: 0; transform: translateY(8px); } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; transform: translateY(-22px); } }
@@ -110,3 +112,20 @@ dialog { border: 1px solid var(--vien); border-radius: 12px; max-width: 520px; w
 .phao-hoa { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 #thongKe { margin: 0; }
 .mui-ten { pointer-events: none; }
+
+/* Nút bật/tắt âm thanh: ở thanh trên cùng, thấy được ở mọi màn hình. */
+.nut-am-thanh { margin-left: auto; width: 40px; height: 40px; min-height: 0; padding: 0; border-radius: 50%; font-size: 1.2rem; line-height: 1;
+  background: rgba(255,255,255,.92); border: 1px solid rgba(0,0,0,.15); }
+/* Chữ hiệu ứng cỏ: gần giữa bàn, hơi chếch lên trên (như game 2). */
+#chuHieuUng { position: absolute; left: 50%; top: 36%; transform: translate(-50%, -50%); pointer-events: none; opacity: 0; white-space: nowrap;
+  font-size: clamp(1.4rem, 6.5vw, 2.6rem); font-weight: 900; color: var(--mau, #1f2a37);
+  -webkit-text-stroke: 1.5px #fff; paint-order: stroke fill; text-shadow: 0 3px 10px rgba(0,0,0,.35); z-index: 3; }
+#chuHieuUng.hien { animation: chuHien 2s ease-out forwards; }
+@keyframes chuHien {
+  0% { opacity: 0; transform: translate(-50%, -30%) scale(.6); }
+  12% { opacity: 1; transform: translate(-50%, -50%) scale(1.12); }
+  20% { transform: translate(-50%, -50%) scale(1); }
+  85% { opacity: 1; transform: translate(-50%, -55%) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -65%) scale(.95); }
+}
+.phao-hoa { z-index: 2; }

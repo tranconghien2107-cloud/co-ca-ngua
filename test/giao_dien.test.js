@@ -246,3 +246,33 @@ test('KĐ5-01: xem lại ván luật 1.1.0 dùng đúng luật lúc chơi (ở t
   assert.equal(cacBuoc.length, 1);
   assert.deepEqual(cuoi.ngua, ad(tt, [2, 2], ds11[i], L11).tt.ngua);
 });
+
+test('Hiệu ứng cỏ (15/12/2026): máy chỉ gieo lượt kế tiếp sau khi hiệu ứng của nước trước chạy xong', async () => {
+  const van = new VanChoi({ vaiTro: ['may', 'may', 'may', 'may'], xucXac: new XucXacSeed(7) });
+  const dh = dongHoGia();
+  let mo = null;
+  let soLanHieuUng = 0;
+  const lich = new LichTuDong({
+    chonMay: taoChonNuoc(),
+    caiDat: () => ({ tocDo: 700, tuGieo: false, tuDiMotNuoc: false, dangChoi: true }),
+    hen: dh.hen,
+    huy: dh.huy,
+    sauKhiDi: (v, kq) => {
+      soLanHieuUng++;
+      assert.ok(kq.nuoc && kq.g && kq.doi !== undefined, 'kết quả nước có cú gieo, nước đi và đội');
+      return new Promise((r) => { mo = r; });
+    },
+  });
+  lich.datVan(van);
+  lich.tiep();
+  for (let k = 0; k < 20 && soLanHieuUng === 0; k++) dh.toi(1000);
+  assert.equal(soLanHieuUng, 1);
+  const buoc = van.ghi.buoc.length;
+  dh.toi(60_000);
+  assert.equal(van.ghi.buoc.length, buoc, 'chưa xong hiệu ứng thì không đi tiếp');
+  assert.equal(van.g, null, 'chưa xong hiệu ứng thì không gieo tiếp');
+  mo();
+  await new Promise((r) => setImmediate(r));
+  for (let k = 0; k < 20 && soLanHieuUng === 1; k++) dh.toi(1000);
+  assert.equal(soLanHieuUng, 2, 'xong hiệu ứng thì máy chơi tiếp');
+});
