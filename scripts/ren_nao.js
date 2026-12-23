@@ -102,18 +102,24 @@ if (!isMainThread && workerData?.loai === 'sinh') {
   const bd = Date.now();
   const giay = () => ((Date.now() - bd) / 1000).toFixed(0) + ' giây';
 
-  let nao = tuNao ? Nao.tuJson(docMay(tuNao).nao) : null;
+  // --hoc-tro N: bộ não MỚI có N nơ-ron ẩn (thường lớn hơn) học từ bộ não --tu làm thầy: trong --thay-sau vòng đầu,
+  // thầy (máy ghép với bộ não --tu) tự chơi và tính đích TD; sau đó học trò tự chơi và tự tính đích như thường.
+  const soAnHocTro = arg('hoc-tro', null) === null ? null : +arg('hoc-tro', null);
+  const thaySau = +arg('thay-sau', 0);
+  const naoThay = soAnHocTro !== null && tuNao ? docMay(tuNao).nao : null;
+  let nao = tuNao && soAnHocTro === null ? Nao.tuJson(docMay(tuNao).nao) : null;
   if (!nao) {
     // Khởi tạo có seed để tái lập.
     const r = new XucXacSeed(seed);
-    nao = new Nao(soAn, () => r.u32() / 2 ** 32);
+    nao = new Nao(soAnHocTro ?? soAn, () => r.u32() / 2 ** 32);
   }
   const nhatKy = [];
   let totNhat = -Infinity;
   for (let vong = 1; vong <= soVong; vong++) {
     // 1. Sinh dữ liệu: vòng đầu (khi chưa có bộ não cũ) dùng v006, sau đó dùng bộ não hiện tại.
     const banNao = () => (heSoGhep === null ? { ten: 'nao', nao: nao.sangJson() } : { ...goc, ten: `ghep${heSoGhep}`, nao: nao.sangJson(), heSoNao: heSoGhep });
-    const mayChoi = vong === 1 && !tuNao ? goc : banNao();
+    const mayChoi = naoThay && vong <= thaySau ? { ...goc, ten: 'thay', nao: naoThay, heSoNao: heSoGhep ?? 1 }
+      : vong === 1 && !tuNao ? goc : banNao();
     const phan = Math.ceil(soVan / soLuong);
     const kq = await Promise.all(Array.from({ length: soLuong }, (_, w) => new Promise((resolve, reject) => {
       const wk = new Worker(fileURLToPath(import.meta.url), { workerData: { loai: 'sinh', may: mayChoi, tu: w * phan, den: Math.min(soVan, (w + 1) * phan), seed: seed + vong * 10_000_019, tiLe, td } });

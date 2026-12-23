@@ -180,3 +180,10 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 - Rèn bộ não bằng đích TD(λ = 0,7) thay cho cỏ cuối ván (`ren_nao.js --td 0.7`): đích của một thế cờ trộn số cỏ bộ não đoán ở các nước sau của chính đội đó với cỏ cuối ván, nên ít nhiễu hơn nhiều (sai số đoán khoảng 5 cỏ thay vì 23 cỏ). Từ nao_003, 40 vòng × 40.000 ván máy ghép tự chơi, tốc độ học 0,002. Đấu thử mỗi vòng 60.000 ván với 3 v007: tăng dần từ +0,2 lên khoảng +0,7 cỏ mỗi ván.
 - v008 = trọng số v007 + 5 × bộ não nao_007. Xác nhận bằng xúc xắc mới, 100.000 ván mỗi lần: 1 v008 với 3 v007 được +0,44 và +0,66 ± 0,20 cỏ so với 300 (v007 âm); chiều ngược 1 v007 với 3 v008 thì v007 −0,65 ± 0,20. v008 thay v007 làm máy mạnh nhất trong game (anh Hiền yêu cầu nâng cấp, 09/12).
 - Bài học: với trò chơi nhiều may rủi, đích TD hiệu quả hơn hẳn đích cỏ cuối ván và hơn phân tích sâu 200 ván mỗi nước. Kết quả còn đang tăng, nên rèn tiếp từ nao_007.
+
+## 23/12/2026: v009, bộ não lớn gấp đôi học từ v008 (anh Hiền yêu cầu rèn tiếp cho máy mạnh lên)
+
+- Rèn tiếp bộ não cỡ cũ (96 nơ-ron ẩn) từ nao_007 bằng TD, 40 vòng đấu với v008 (10/12, nao_008): không hơn v008. Bộ não cỡ này coi như đã học hết sức.
+- Thêm `ren_nao.js --hoc-tro N --thay-sau K`: bộ não mới N nơ-ron ẩn; K vòng đầu dữ liệu do thầy (máy ghép với bộ não --tu) tự chơi và tính đích TD, sau đó học trò tự chơi. Rèn nao_009: 192 nơ-ron, thầy nao_007, 15 vòng thầy, 60 vòng × 40.000 ván, tốc độ học 0,004. Đấu thử mỗi vòng 60.000 ván với 3 v008: vòng đầu −0,47, bắt kịp sau khoảng 8 vòng, các vòng cuối trung bình khoảng +0,06.
+- v009 = trọng số v007 + 5 × nao_009_tot (vòng 39). Xác nhận bằng xúc xắc mới, 400.000 ván mỗi lần: 1 v009 với 3 v008 được +0,15 và +0,09 ± 0,10; chiều ngược 1 v008 với 3 v009 thì v008 −0,12 ± 0,10. Bản cuối (vòng 60) chỉ −0,01 ± 0,10 nên không dùng. v009 thay v008 trong game.
+- Bài học: bộ não lớn hơn chỉ thêm khoảng +0,1 cỏ mỗi ván, nhỏ hơn nhiều so với lần chuyển sang đích TD (+0,5). Kết quả giữa các vòng dao động mạnh, nên phải chọn bản tốt nhất rồi xác nhận lại bằng xúc xắc mới và nhiều ván.
