@@ -106,7 +106,9 @@ if (!isMainThread && workerData?.loai === 'sinh') {
   // thầy (máy ghép với bộ não --tu) tự chơi và tính đích TD; sau đó học trò tự chơi và tự tính đích như thường.
   const soAnHocTro = arg('hoc-tro', null) === null ? null : +arg('hoc-tro', null);
   const thaySau = +arg('thay-sau', 0);
-  const naoThay = soAnHocTro !== null && tuNao ? docMay(tuNao).nao : null;
+  // --thay <máy>: thầy riêng, còn bộ não học trò lấy từ --tu (rèn tiếp bắt chước thầy).
+  const tenThay = arg('thay', null);
+  const naoThay = tenThay ? docMay(tenThay).nao : soAnHocTro !== null && tuNao ? docMay(tuNao).nao : null;
   let nao = tuNao && soAnHocTro === null ? Nao.tuJson(docMay(tuNao).nao) : null;
   if (!nao) {
     // Khởi tạo có seed để tái lập.

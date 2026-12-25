@@ -5,7 +5,7 @@
 import { LUAT } from './luat.config.js';
 import { apDung, oTuyetDoi, TAM, CHUONG, laNac } from './engine.js';
 import { diemNuoc, KHA_NANG_DA_MOT_LAN, taoChonNuoc } from './may.js';
-import { Nao, taoChonNuocNao, taoChonNuocGhep } from './nao.js';
+import { Nao, taoChonNuocNao, taoChonNuocGhep, taoChonNuocGhepNhinTruoc } from './nao.js';
 
 export const YEU_TO_MO_RONG = Object.freeze({
   nhichChuong: 'Nhích ngựa trong chuồng đích lên một nấc (thay vì ra quân hay đi con khác)',
@@ -114,6 +114,7 @@ const docNao = (may) => {
  * (moRong), hoặc máy thường.
  */
 export function taoChonNuocMay(may, L = LUAT) {
+  if (may && may.nao && may.trongSo && may.nhinTruoc) return taoChonNuocGhepNhinTruoc(docNao(may), may, may.heSoNao ?? 1, may.nhinTruoc, L);
   if (may && may.nao) return may.trongSo ? taoChonNuocGhep(docNao(may), may, may.heSoNao ?? 1, L) : taoChonNuocNao(docNao(may), L);
   return may && may.moRong ? taoChonNuocMoRong(may, L) : taoChonNuoc(may, L);
 }
