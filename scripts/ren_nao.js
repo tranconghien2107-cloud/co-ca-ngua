@@ -13,7 +13,8 @@ import os from 'node:os';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { nuocHopLe, apDung } from '../src/engine.js';
+import { nuocHopLe, apDung, saoChep } from '../src/engine.js';
+import { choiThuMotLan } from '../src/may_suy_nghi.js';
 import { XucXacSeed } from '../src/rng.js';
 import { Nao, maHoa, SO_DAU_VAO, taoChonNuocNao, taoChonNuocGhep } from '../src/nao.js';
 import { taoChonNuocMay } from '../src/may_mo_rong.js';
@@ -32,8 +33,11 @@ const MAX_KHAC0 = 48; // số đầu vào khác 0 tối đa của một thế c�
 
 // ------------------------------------------------------------------ luồng phụ: sinh dữ liệu
 if (!isMainThread && workerData?.loai === 'sinh') {
-  const { may, tu, den, seed, tiLe, td } = workerData;
+  const { may, tu, den, seed, tiLe, td, choiThu } = workerData;
   const chon = taoChon(may);
+  // --dich-choi-thu K,D: đích của mỗi mẫu là trung bình K lần chơi thử ngắn (D lần gieo rồi bộ não của máy đang chơi
+  // đoán), giống cách Máy mạnh đánh giá (NHAT_KY 29/12/2026). Ít nhiễu hơn cỏ cuối ván, có thêm thông tin nhìn trước.
+  const naoCT = choiThu && may.nao ? Nao.tuJson(may.nao) : null;
   // --td λ: đích là TD(λ), tức trộn số cỏ bộ não hiện tại đoán ở các nước sau của chính đội đó với cỏ cuối ván.
   // Ít nhiễu hơn cỏ cuối ván (cách rèn TD-Gammon). Cần bộ não sẵn có (--tu).
   const naoTD = td !== null && may.nao ? Nao.tuJson(may.nao) : null;
@@ -55,6 +59,11 @@ if (!isMainThread && workerData?.loai === 'sinh') {
       if (lay || naoTD) {
         maHoa(tt, doi, LUAT, x);
         const m = { doi, v: naoTD && tt.thang === null ? naoTD.doan(x) : null };
+        if (lay && naoCT) {
+          let tong = 0;
+          for (let j = 0; j < choiThu.K; j++) tong += choiThuMotLan(saoChep(tt), doi, new XucXacSeed((seed * 31 + k * 7919 + buoc * 104729 + j * 15485863) >>> 0), chon, naoCT, choiThu.D);
+          m.dichCT = (tong / choiThu.K - 300) / 40;
+        }
         if (lay) {
           const a = [], b = [];
           for (let t = 0; t < SO_DAU_VAO; t++) if (x[t] !== 0) { a.push(t); b.push(x[t]); }
@@ -76,7 +85,7 @@ if (!isMainThread && workerData?.loai === 'sinh') {
       if (!m.a) continue;
       dem.push(m.a.length);
       for (let t = 0; t < MAX_KHAC0; t++) { idx.push(t < m.a.length ? m.a[t] : 0); val.push(t < m.b.length ? m.b[t] : 0); }
-      dich.push(naoTD ? m.dich : (tt.co[m.doi] - 300) / 40);
+      dich.push(m.dichCT !== undefined ? m.dichCT : naoTD ? m.dich : (tt.co[m.doi] - 300) / 40);
     }
   }
   parentPort.postMessage({ idx: Int16Array.from(idx), val: Float32Array.from(val), dich: Float32Array.from(dich), dem: Uint8Array.from(dem) }, []);
@@ -106,6 +115,7 @@ if (!isMainThread && workerData?.loai === 'sinh') {
   // thầy (máy ghép với bộ não --tu) tự chơi và tính đích TD; sau đó học trò tự chơi và tự tính đích như thường.
   const soAnHocTro = arg('hoc-tro', null) === null ? null : +arg('hoc-tro', null);
   const thaySau = +arg('thay-sau', 0);
+  const choiThu = arg('dich-choi-thu', null) === null ? null : (([K, D]) => ({ K: +K, D: +D }))(arg('dich-choi-thu', null).split(','));
   // --thay <máy>: thầy riêng, còn bộ não học trò lấy từ --tu (rèn tiếp bắt chước thầy).
   const tenThay = arg('thay', null);
   const naoThay = tenThay ? docMay(tenThay).nao : soAnHocTro !== null && tuNao ? docMay(tuNao).nao : null;
@@ -124,7 +134,7 @@ if (!isMainThread && workerData?.loai === 'sinh') {
       : vong === 1 && !tuNao ? goc : banNao();
     const phan = Math.ceil(soVan / soLuong);
     const kq = await Promise.all(Array.from({ length: soLuong }, (_, w) => new Promise((resolve, reject) => {
-      const wk = new Worker(fileURLToPath(import.meta.url), { workerData: { loai: 'sinh', may: mayChoi, tu: w * phan, den: Math.min(soVan, (w + 1) * phan), seed: seed + vong * 10_000_019, tiLe, td } });
+      const wk = new Worker(fileURLToPath(import.meta.url), { workerData: { loai: 'sinh', may: mayChoi, tu: w * phan, den: Math.min(soVan, (w + 1) * phan), seed: seed + vong * 10_000_019, tiLe, td, choiThu } });
       wk.once('message', resolve);
       wk.once('error', reject);
     })));
