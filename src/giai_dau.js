@@ -34,7 +34,7 @@ export function gopGiaiDau(a, b) {
  */
 export function dauBan(ban, { seed, tu, den, L = LUAT }) {
   // Máy có suyNghi: { K, catBot } thì chơi thử từng nước trước khi chọn (chậm hơn nhiều).
-  const chon = ban.map((m, i) => (m.suyNghi ? taoChonNuocSuyNghi(m, m.suyNghi.K, (seed ^ 0x9e3779b9) + i * 101 + tu * 7, m.suyNghi.catBot ?? Infinity, L) : m.nao && m.trongSo ? taoChonNuocGhep(Nao.tuJson(m.nao), m, m.heSoNao ?? 1, L) : m.nao ? taoChonNuocNao(Nao.tuJson(m.nao), L) : m.moRong ? taoChonNuocMoRong(m, L) : taoChonNuoc(m, L)));
+  const chon = ban.map((m, i) => (m.suyNghi ? taoChonNuocSuyNghi(m, m.suyNghi.K, (seed ^ 0x9e3779b9) + i * 101 + tu * 7, m.suyNghi.catBot ?? Infinity, L, m.suyNghi.doSau ?? Infinity) : m.nao && m.trongSo ? taoChonNuocGhep(Nao.tuJson(m.nao), m, m.heSoNao ?? 1, L) : m.nao ? taoChonNuocNao(Nao.tuJson(m.nao), L) : m.moRong ? taoChonNuocMoRong(m, L) : taoChonNuoc(m, L)));
   const sl = soLieuGiaiDauRong(4);
   for (let k = tu; k < den; k++) {
     const r = k % 4;

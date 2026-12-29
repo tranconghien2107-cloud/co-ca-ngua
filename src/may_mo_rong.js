@@ -103,7 +103,8 @@ export function taoChonNuocMoRong(may, L = LUAT) {
 }
 
 const naoDaDoc = new WeakMap();
-const docNao = (may) => {
+/** Bộ não của máy (đọc một lần, dùng lại theo đối tượng máy). */
+export const docNao = (may) => {
   let n = naoDaDoc.get(may);
   if (!n) naoDaDoc.set(may, (n = Nao.tuJson(may.nao)));
   return n;

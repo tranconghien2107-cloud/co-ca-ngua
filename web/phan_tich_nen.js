@@ -216,12 +216,14 @@ let demSuyNghi = 0;
  * Máy mạnh suy nghĩ trong thời gian cho phép (mặc định 6 giây, anh Hiền chốt 03/12/2026). Chơi thử từng đợt 10 ván cho
  * mọi nước (cùng dãy xúc xắc), giao tiếp cho tới khi hết giờ. Trả về { i, coKyVong, soVan } để vừa đi vừa lưu bài học.
  */
-export async function suyNghiNuoc(nhom, tt, g, ds, mayNen, { thoiGianMs = 6000, toiDa = 40000 } = {}) {
+export async function suyNghiNuoc(nhom, tt, g, ds, mayNen, { thoiGianMs = 6000, toiDa = 40000, doSau = null } = {}) {
   const seed = (Date.now() ^ (++demSuyNghi * 2654435761)) >>> 0;
-  const DOT = 10;
+  // Chơi thử ngắn (doSau lần gieo rồi bộ não đoán) nhanh hơn nhiều nên mỗi đợt chơi nhiều lần hơn.
+  const ngan = doSau && mayNen && mayNen.nao;
+  const DOT = ngan ? 50 : 10;
   const het = Date.now() + thoiGianMs - 250; // chừa chút thời gian cho các việc đang chạy dở
   const viec = [];
-  for (let tu = 0; tu < toiDa; tu += DOT) ds.forEach((nuoc, i) => viec.push({ loai: 'suyNghi', i, tt, g, nuoc, may: mayNen, seed, tu, den: tu + DOT }));
+  for (let tu = 0; tu < toiDa; tu += DOT) ds.forEach((nuoc, i) => viec.push({ loai: 'suyNghi', i, tt, g, nuoc, may: mayNen, seed, tu, den: tu + DOT, ...(ngan ? { doSau } : {}) }));
   // Lưu kết quả theo từng đợt (tu) để chỉ so trên các đợt mà mọi nước đều đã chơi xong: cùng dãy xúc xắc (KĐ5-04).
   const theoDot = ds.map(() => new Map());
   await nhom.chay(viec, (v, r) => { theoDot[v.i].set(v.tu, r.tong); }, () => Date.now() >= het);

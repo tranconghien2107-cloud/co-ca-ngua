@@ -198,3 +198,14 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 - Tăng tốc bộ não lúc chơi (src/nao.js): bộ não nạp từ file giữ thêm bản trọng số chuyển vị và dùng tanh xấp xỉ Padé (sai lệch dưới 0,0001); lúc học vẫn như cũ. Một lần đoán: v009 5,3 → 4,0 µs, bộ ghép 4: 20 → 14,7 µs. Mô phỏng 20.000 ván 4 máy: v009 16 → 15 giây, bộ ghép 4: 37 → 23 giây.
 - v010 = bộ ghép 4 bộ não. Lần xác nhận thứ ba (đã dùng cách tính nhanh), 400.000 ván với 3 v009: +0,16 ± 0,10. Tổng cộng +0,10, +0,18, +0,16; chiều ngược v009 −0,07. v010 thay v009 trong game (anh Hiền cho phép tự thay và đẩy GitHub khi kết quả đạt). Đổi lại, v010 chậm hơn v009 khoảng 1,5 lần, nên máy mạnh (nghĩ 6 giây) thử được ít ván hơn một chút.
 - Bài học: ghép nhiều bộ não rèn riêng (lấy trung bình) cho thêm khoảng +0,15 cỏ, trong khi rèn tiếp một bộ não hay làm bộ não to hơn đều không thêm được gì. Mỗi đợt rèn mới, kể cả đợt không thắng, vẫn có thể góp một bộ não vào bộ ghép.
+
+## 28–29/12/2026: Máy mạnh chơi thử ngắn rồi để bộ não đoán (anh Hiền yêu cầu rèn tiếp liên tục)
+
+- Rèn nao_016 (192 nơ-ron, thầy nao_009_tot, 10 vòng thầy, đấu thử với v009): bị ngắt ở vòng 25 khi máy tạm dừng; bản tốt nhất vòng 21. Ghép thành bộ 5 bộ não với 3 v010: +0,03 ± 0,10. Thêm nao_015 thành bộ 6: +0,00 ± 0,10. Bộ ghép đã bão hoà.
+- Rèn nao_017: nao_009_tot học tiếp từ ván và đích TD của chính v010 (`--thay v010 --thay-sau 30`), ngắt ở vòng 24. Đấu riêng với 3 v010: −0,46; ghép vào bộ v010: −0,04 (± 0,10). Không dùng.
+- Tiến hoá trọng số tay và hệ số bộ não của v010 (10 vòng × 4 ứng viên × 40.000 ván, bước 0,5): không ứng viên nào qua được đấu lại.
+- Máy suy nghĩ chơi thử từng nước (`scripts/dau_suy_nghi.js`, 1 máy suy nghĩ với 3 v010, máy nền v010):
+  - Chơi thử tới hết ván, 100 lần mỗi nước (giống Máy mạnh trong game từ trước tới nay): −3,47 ± 1,40, tức KÉM Máy nhanh. Một ván chơi thử tới cuối có sai số khoảng 30 cỏ, 100–400 lần vẫn quá nhiễu so với chênh giữa các nước (thường 1–2 cỏ).
+  - Chơi thử ngắn (`doSau`): chỉ đi tiếp vài lần gieo rồi lấy số cỏ cuối ván mà bộ não v010 đoán. Nhanh hơn khoảng 10–18 lần và ít nhiễu hơn nhiều. Kết quả: 10 lần thử × 4 / 8 / 16 lần gieo: −0,21 / −0,53 / −2,35 (quá ít lần thử); 100 × 2: +0,65 ± 0,46; 100 × 4: +1,32 ± 0,46; 300 × 4: +1,42 ± 0,65; 300 × 8: +1,86 ± 0,65; 1000 × 8: +1,38 ± 1,04; 500 × 16: +2,00 ± 1,05.
+- Máy mạnh trong game đổi sang chơi thử 16 lần gieo (`DO_SAU_CHOI_THU` trong web/app.js, `choiThuMotLan` trong src/may_suy_nghi.js), vẫn nghĩ 6 giây. Trên máy tính 12 nhân, trình duyệt chơi thử được 40.000 lần (mức trần) cho một nước trong khoảng 1 giây. Bộ nhớ đệm v21, thêm src/may_suy_nghi.js vào danh sách chạy không cần mạng.
+- Bài học: với trò chơi nhiều may rủi, chơi thử tới hết ván gần như vô dụng; chơi thử ngắn rồi để bộ não đoán thì Máy mạnh hơn Máy nhanh khoảng 1,5–2 cỏ mỗi ván, gấp hơn 10 lần mức các lần nâng cấp bộ não gần đây. Hướng tiếp: thử độ sâu lớn hơn với nhiều lần thử, và dùng cách này cho bảng phân tích.

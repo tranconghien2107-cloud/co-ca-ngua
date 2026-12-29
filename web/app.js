@@ -37,6 +37,9 @@ function chonMay(tt, g, ds, vaiTro) {
 
 // Máy mạnh suy nghĩ tối đa 6 giây (anh Hiền chốt 03/12/2026): chờ 1 giây, rồi đếm 5 › 4 › 3 › 2 › 1 trong chuồng, rồi đi.
 const THOI_GIAN_SUY_NGHI = 6000;
+// Mỗi lần chơi thử chỉ đi DO_SAU_CHOI_THU lần gieo rồi để bộ não đoán phần còn lại (NHAT_KY 29/12/2026): chơi tới hết
+// ván thì quá nhiễu, Máy mạnh còn kém Máy nhanh.
+const DO_SAU_CHOI_THU = 16;
 async function mayManhSuyNghi(tt, g, ds) {
   const doi = tt.luot;
   const bd = Date.now();
@@ -46,7 +49,7 @@ async function mayManhSuyNghi(tt, g, ds) {
   }, 200);
   try {
     // Nghĩ lỗi (worker hỏng) hoặc chưa chơi thử xong đợt nào thì đi theo Máy nhanh, không đứng yên (KĐ5-04).
-    const kq = await suyNghiNuoc(ung.nhomMay, tt, g, ds, mayNen, { thoiGianMs: THOI_GIAN_SUY_NGHI - 400 }).catch(() => null);
+    const kq = await suyNghiNuoc(ung.nhomMay, tt, g, ds, mayNen, { thoiGianMs: THOI_GIAN_SUY_NGHI - 400, doSau: DO_SAU_CHOI_THU }).catch(() => null);
     // Chờ cho đủ 6 giây để số đếm chạy hết rồi mới đi.
     const conCho = THOI_GIAN_SUY_NGHI - (Date.now() - bd);
     if (conCho > 0) await new Promise((r) => setTimeout(r, conCho));

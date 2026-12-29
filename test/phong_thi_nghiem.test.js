@@ -104,3 +104,19 @@ test('Báo cáo Mẹo ưu tiên có kết luận bằng số cỏ, giả thuyế
     assert.ok(bc.may && bc.phienBanLuat, g.ma);
   }
 });
+
+test('Máy mạnh chơi thử ngắn: không giới hạn độ sâu thì đúng như chơi tới hết ván; độ sâu 0 thì đúng số cỏ bộ não đoán', async () => {
+  const { choiThuMotLan } = await import('../src/may_suy_nghi.js');
+  const { taoChonNuocMay, docNao } = await import('../src/may_mo_rong.js');
+  const { choiTiep } = await import('../src/phan_tich.js');
+  const { giaTri } = await import('../src/nao.js');
+  const may = docMayFile('v009');
+  const nhanh = taoChonNuocMay(may);
+  const nao = docNao(may);
+  const tt = the({ ngua: { [DO]: [0, 20, -1, -1], [XANH]: [dich(XANH, 15), dich(XANH, 40)] } });
+  const het = choiThuMotLan(saoChep(tt), DO, new XucXacSeed(7), nhanh, nao, Infinity);
+  assert.equal(het, choiTiep(saoChep(tt), DO, new XucXacSeed(7), nhanh).tt.co[DO]);
+  assert.equal(choiThuMotLan(saoChep(tt), DO, new XucXacSeed(7), nhanh, nao, 0), giaTri(nao, tt, DO) + 300);
+  const ngan = choiThuMotLan(saoChep(tt), DO, new XucXacSeed(7), nhanh, nao, 8);
+  assert.ok(Number.isFinite(ngan) && ngan > 0 && ngan < 1200);
+});

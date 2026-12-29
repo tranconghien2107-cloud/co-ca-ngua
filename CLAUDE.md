@@ -41,6 +41,7 @@ node scripts/giai_dau.js --may v003,v002,v002,v002 --van 40000
 node scripts/toi_uu_may.js --tu v003 --vong 12 --ten v004
 node scripts/kiem_gia_thuyet.js --may v003 --van 30000 --seed <seed mới>   # cộng dồn, mỗi lần một seed khác
 node scripts/may_nguoi.js
+node scripts/dau_suy_nghi.js --nen v010 --k 500 --do-sau 16 --van 4000 --seed <seed>   # máy suy nghĩ (chơi thử ngắn) với 3 máy nền
 ```
 
 Script mô phỏng chỉ dùng checkpoint để chạy tiếp một đợt bị ngắt giữa chừng. Đợt đã chạy xong, hoặc mã trong `src/` hay script đã đổi (so bằng vân tay sha256), thì luôn chạy lại từ đầu. Thêm `--chay-lai` để luôn bỏ checkpoint.
