@@ -213,3 +213,4 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 - Thêm `ren_nao.js --dich-choi-thu K,D`: đích của mỗi mẫu là trung bình K lần chơi thử ngắn (D lần gieo) của máy đang chơi, thay cho đích TD. Sai số đích chỉ khoảng 2 cỏ. Rèn nao_018 từ nao_009_tot bằng ván và đích chơi thử của v010 (32 × 16).
 - nao_018 rèn xong 20 vòng (đấu thử với 3 v010 dao động từ −0,66 tới +0,23). Ghép vào bộ v010 thành 5 bộ não: bản cuối −0,04, bản tốt nhất (vòng 10) −0,09 (± 0,10, 400.000 ván). Đích chơi thử ngắn cũng không giúp bộ não vượt v010.
 - Bài học: phần bộ não (Máy nhanh) đã chạm trần với kiểu mạng và đầu vào hiện tại; cải thiện lớn nay nằm ở cách Máy mạnh suy nghĩ.
+- Xác nhận lại Máy mạnh mới (500 × 16) trên seed mới 1004000001, 8.000 ván với 3 v010: +2,41 ± 0,74 cỏ mỗi ván. Máy mạnh mới chắc chắn hơn Máy nhanh khoảng 2,4 cỏ mỗi ván.
