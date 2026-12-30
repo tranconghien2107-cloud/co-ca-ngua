@@ -6,6 +6,7 @@
 //   2. Học: bộ não đoán cỏ cuối ván từ thế cờ, sửa dần cho đoán đúng (nhiều lượt trên dữ liệu).
 //   3. Đấu thử: 1 máy bộ não với 3 máy v006, chênh cỏ mỗi ván.
 //
+//   --them: bộ não mới có đầu vào thêm (bộ não --tu thì theo bộ não đó).
 //   node scripts/ren_nao.js --vong 3 --van 20000 [--tu nao_001] [--an 64] [--seed 20261205] [--ten nao_002] [--ti-le 0.3] [--luot 3] [--toc-do 0.01] [--ghep 4]
 
 import { Worker, isMainThread, parentPort, workerData } from 'node:worker_threads';
@@ -16,7 +17,7 @@ import { fileURLToPath } from 'node:url';
 import { nuocHopLe, apDung, saoChep } from '../src/engine.js';
 import { choiThuMotLan } from '../src/may_suy_nghi.js';
 import { XucXacSeed } from '../src/rng.js';
-import { Nao, maHoa, SO_DAU_VAO, taoChonNuocNao, taoChonNuocGhep } from '../src/nao.js';
+import { Nao, maHoa, dacTrungThem, SO_DAU_VAO, SO_DAU_VAO_THEM, taoChonNuocNao, taoChonNuocGhep } from '../src/nao.js';
 import { taoChonNuocMay } from '../src/may_mo_rong.js';
 import { NhomLuong } from './nhom_luong.js';
 import { ketQuaMay, banThu } from '../src/giai_dau.js';
@@ -29,7 +30,7 @@ const docMay = (t) => {
   return { ten: j.ten, trongSo: j.trongSo, ...(j.moRong ? { moRong: j.moRong } : {}), ...(j.nao ? { nao: j.nao, heSoNao: j.heSoNao } : {}) };
 };
 const taoChon = (m) => (m.nao && m.trongSo ? taoChonNuocGhep(Nao.tuJson(m.nao), m, m.heSoNao) : m.nao ? taoChonNuocNao(Nao.tuJson(m.nao)) : taoChonNuocMay(m));
-const MAX_KHAC0 = 48; // số đầu vào khác 0 tối đa của một thế cờ
+const MAX_KHAC0 = 80; // số đầu vào khác 0 tối đa của một thế cờ (48 cũ + 28 đầu vào thêm)
 
 // ------------------------------------------------------------------ luồng phụ: sinh dữ liệu
 if (!isMainThread && workerData?.loai === 'sinh') {
@@ -41,7 +42,9 @@ if (!isMainThread && workerData?.loai === 'sinh') {
   // --td λ: đích là TD(λ), tức trộn số cỏ bộ não hiện tại đoán ở các nước sau của chính đội đó với cỏ cuối ván.
   // Ít nhiễu hơn cỏ cuối ván (cách rèn TD-Gammon). Cần bộ não sẵn có (--tu).
   const naoTD = td !== null && may.nao ? Nao.tuJson(may.nao) : null;
-  const x = new Float32Array(SO_DAU_VAO);
+  // Bộ não có đầu vào thêm (src/nao.js SO_THEM) thì mã hoá cả phần thêm.
+  const Dv = workerData.Dv ?? SO_DAU_VAO;
+  const x = new Float32Array(SO_DAU_VAO_THEM);
   const idx = [], val = [], dich = [], dem = [];
   const ngauNhien = new XucXacSeed((seed ^ 0x2545f491) + tu);
   for (let k = tu; k < den; k++) {
@@ -58,6 +61,7 @@ if (!isMainThread && workerData?.loai === 'sinh') {
       const lay = ngauNhien.u32() / 2 ** 32 < tiLe;
       if (lay || naoTD) {
         maHoa(tt, doi, LUAT, x);
+        if (Dv > SO_DAU_VAO) dacTrungThem(tt, doi, x, SO_DAU_VAO);
         const m = { doi, v: naoTD && tt.thang === null ? naoTD.doan(x) : null };
         if (lay && naoCT) {
           let tong = 0;
@@ -66,7 +70,7 @@ if (!isMainThread && workerData?.loai === 'sinh') {
         }
         if (lay) {
           const a = [], b = [];
-          for (let t = 0; t < SO_DAU_VAO; t++) if (x[t] !== 0) { a.push(t); b.push(x[t]); }
+          for (let t = 0; t < Dv; t++) if (x[t] !== 0) { a.push(t); b.push(x[t]); }
           m.a = a; m.b = b;
         }
         mau.push(m);
@@ -123,7 +127,7 @@ if (!isMainThread && workerData?.loai === 'sinh') {
   if (!nao) {
     // Khởi tạo có seed để tái lập.
     const r = new XucXacSeed(seed);
-    nao = new Nao(soAnHocTro ?? soAn, () => r.u32() / 2 ** 32);
+    nao = new Nao(soAnHocTro ?? soAn, () => r.u32() / 2 ** 32, process.argv.includes('--them') ? SO_DAU_VAO_THEM : SO_DAU_VAO);
   }
   const nhatKy = [];
   let totNhat = -Infinity;
@@ -134,7 +138,7 @@ if (!isMainThread && workerData?.loai === 'sinh') {
       : vong === 1 && !tuNao ? goc : banNao();
     const phan = Math.ceil(soVan / soLuong);
     const kq = await Promise.all(Array.from({ length: soLuong }, (_, w) => new Promise((resolve, reject) => {
-      const wk = new Worker(fileURLToPath(import.meta.url), { workerData: { loai: 'sinh', may: mayChoi, tu: w * phan, den: Math.min(soVan, (w + 1) * phan), seed: seed + vong * 10_000_019, tiLe, td, choiThu } });
+      const wk = new Worker(fileURLToPath(import.meta.url), { workerData: { loai: 'sinh', may: mayChoi, tu: w * phan, den: Math.min(soVan, (w + 1) * phan), seed: seed + vong * 10_000_019, tiLe, td, choiThu, Dv: nao.D } });
       wk.once('message', resolve);
       wk.once('error', reject);
     })));
