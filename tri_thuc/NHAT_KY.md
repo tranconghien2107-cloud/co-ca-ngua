@@ -214,3 +214,11 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 - nao_018 rèn xong 20 vòng (đấu thử với 3 v010 dao động từ −0,66 tới +0,23). Ghép vào bộ v010 thành 5 bộ não: bản cuối −0,04, bản tốt nhất (vòng 10) −0,09 (± 0,10, 400.000 ván). Đích chơi thử ngắn cũng không giúp bộ não vượt v010.
 - Bài học: phần bộ não (Máy nhanh) đã chạm trần với kiểu mạng và đầu vào hiện tại; cải thiện lớn nay nằm ở cách Máy mạnh suy nghĩ.
 - Xác nhận lại Máy mạnh mới (500 × 16) trên seed mới 1004000001, 8.000 ván với 3 v010: +2,41 ± 0,74 cỏ mỗi ván. Máy mạnh mới chắc chắn hơn Máy nhanh khoảng 2,4 cỏ mỗi ván.
+
+## 30–31/12/2026: thử thêm cách suy nghĩ và đầu vào mới
+
+- Chia vòng (`--chia-doi`: cùng tổng lần thử, mỗi vòng bỏ nửa nước kém): 100 × 16 trên seed 1005000001, 8.000 ván: thường +1,29, chia vòng +1,19 (± 0,72). Không hơn.
+- Cặp xúc xắc đối xứng (`--doi-xung`: lần thử lẻ dùng mặt 7 − x của lần chẵn): +1,04 cùng seed. Không hơn.
+- Đầu vào thêm cho bộ não (`SO_THEM` trong src/nao.js): 12 cặp (đội đá, đội bị đá) gồm số ngựa bị đe doạ và tổng khả năng bị đá ước lượng, cộng tiến độ mỗi đội. Bộ não cũ vẫn dùng được (soDauVao cũ); `ghep_nao.js` tự thêm cột 0 khi ghép. Thử rèn hai bộ não 128 nơ-ron trên 600.000 thế cờ: sai số đoán (so với trung bình 32 lần chơi thử) 2,39 cỏ không có, 2,26 cỏ có đầu vào thêm.
+- `scripts/chung_cat_nao.js`: chưng cất bộ não từ cách đánh giá của Máy mạnh (đích là trung bình 32 lần chơi thử 16 lần gieo). nao_019 = v010 thêm đầu vào mới, học 2 triệu thế cờ: sai số đoán giảm từ 2,16 xuống 1,78 cỏ, nhưng làm Máy nhanh chỉ −0,04 ± 0,10 so với v010 (400.000 ván). Làm bộ não của Máy mạnh (100 × 16): +1,54 so với +1,29 của v010 cùng seed, chưa chắc (± 0,73), chậm hơn khoảng 40%.
+- Bài học: đoán cỏ chuẩn hơn không tự thành chọn nước tốt hơn; chênh lệch giữa các nước thường chỉ dưới 1 cỏ, nhỏ hơn sai số còn lại của bộ não.

@@ -16,8 +16,11 @@ import { choiTiep } from './phan_tich.js';
  * @param {number} seed     seed gốc (mỗi lần suy nghĩ dùng seed khác nhau theo bộ đếm)
  * @param {number} catBot   chỉ suy nghĩ kỹ các nước có điểm nhanh không kém nước tốt nhất quá mức này (bỏ nước quá kém)
  * @param {number} doSau    chơi thử chỉ doSau lần gieo rồi lấy số cỏ bộ não của máy nền đoán (cần mayNen.nao); Infinity: tới hết ván
+ * @param {object} tuyChon  { chiaDoi, doiXung }. doiXung: lần thử lẻ dùng lại xúc xắc của lần chẵn trước nó nhưng mỗi mặt
+ *                          đổi thành 7 − mặt (giảm nhiễu bằng cặp đối xứng). chiaDoi: cùng tổng số lần chơi thử (K × số nước) nhưng chia vòng: mỗi vòng bỏ nửa nước kém hơn,
+ *                          dồn lần thử cho các nước còn lại (giữ số ngẫu nhiên chung giữa các nước)
  */
-export function taoChonNuocSuyNghi(mayNen, K = 100, seed = 1, catBot = Infinity, L = LUAT, doSau = Infinity) {
+export function taoChonNuocSuyNghi(mayNen, K = 100, seed = 1, catBot = Infinity, L = LUAT, doSau = Infinity, { chiaDoi = false, doiXung = false } = {}) {
   const nhanh = taoChonNuocMay(mayNen, L); // có yếu tố mở rộng (moRong) thì dùng luôn (KĐ5-05)
   const nao = Number.isFinite(doSau) ? docNao(mayNen) : null;
   const choiThu = (tt, doi, xx) => choiThuMotLan(tt, doi, xx, nhanh, nao, doSau, L);
@@ -34,12 +37,30 @@ export function taoChonNuocSuyNghi(mayNen, K = 100, seed = 1, catBot = Infinity,
       if (ung.length === 1) return ung[0];
     }
     const lan = dem++;
+    const xxLan = (j) => {
+      if (!doiXung) return new XucXacSeed((seed + lan * 1_000_003 + j * 7919) >>> 0);
+      const xx = new XucXacSeed((seed + lan * 1_000_003 + (j >> 1) * 7919) >>> 0);
+      return j & 1 ? { gieo: () => xx.gieo().map((m) => 7 - m) } : xx;
+    };
+    if (chiaDoi && ung.length > 2) {
+      const tong = new Map(ung.map((i) => [i, 0]));
+      const soVong = Math.ceil(Math.log2(ung.length));
+      const nganSach = K * ung.length;
+      let conLai = ung.slice(), daThu = 0;
+      for (let v = 0; v < soVong && conLai.length > 1; v++) {
+        const moi = Math.max(1, Math.floor(nganSach / soVong / conLai.length));
+        for (const i of conLai) for (let j = daThu; j < daThu + moi; j++) tong.set(i, tong.get(i) + choiThu(saoChep(sau[i]), doi, xxLan(j)));
+        daThu += moi;
+        conLai.sort((a, b) => tong.get(b) - tong.get(a));
+        conLai = conLai.slice(0, Math.ceil(conLai.length / 2));
+      }
+      return conLai[0];
+    }
     let tot = ung[0], totNhat = -Infinity;
     for (const i of ung) {
       let tong = 0;
       for (let j = 0; j < K; j++) {
-        const xx = new XucXacSeed((seed + lan * 1_000_003 + j * 7919) >>> 0);
-        tong += choiThu(saoChep(sau[i]), doi, xx);
+        tong += choiThu(saoChep(sau[i]), doi, xxLan(j));
       }
       if (tong > totNhat) { totNhat = tong; tot = i; }
     }

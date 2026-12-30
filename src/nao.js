@@ -14,6 +14,47 @@ const N = 56;
 // Đầu vào: 4 đội × 56 ô (ô có ngựa của đội đó) + 4 đội × 6 nấc + 4 × số ngựa trong chuồng (one-hot 0..4)
 // + 4 × số mốc đã chốt (0..3) + Thầu (đội nào, 4 + chưa có) + lượt kế là ai (4) + chênh cỏ 4 đội so với 300.
 export const SO_DAU_VAO = 4 * N + 4 * 6 + 4 * 5 + 4 * 4 + 5 + 4 + 4;
+// Đầu vào thêm (bộ não có soDauVao = SO_DAU_VAO_THEM, NHAT_KY 30/12/2026): với mỗi cặp (đội đá, đội bị đá) khác nhau
+// (12 cặp): số ngựa bị đe doạ / 4 và tổng khả năng bị đá ước lượng ở một lần gieo; cộng tiến độ mỗi đội (tổng bước / 224).
+export const SO_THEM = 12 * 2 + 4;
+export const SO_DAU_VAO_THEM = SO_DAU_VAO + SO_THEM;
+// Khả năng một lần gieo (hai xúc xắc) có một mặt bằng k hoặc tổng bằng k.
+const P_TAM = new Float32Array(13);
+for (let a = 1; a <= 6; a++) for (let b = 1; b <= 6; b++) for (let k = 1; k <= 12; k++) if (a === k || b === k || a + b === k) P_TAM[k] += 1 / 36;
+
+/** Ghi đầu vào thêm (nhìn từ đội minh) vào ra[tu .. tu + SO_THEM). Không xét ngựa chắn đường: chỉ là ước lượng. */
+export function dacTrungThem(tt, minh, ra, tu = 0) {
+  for (let i = 0; i < SO_THEM; i++) ra[tu + i] = 0;
+  const xoay = (d) => (d - minh + 4) % 4;
+  const oCua = (d, p) => (d * 14 + p) % N;
+  for (let a = 0; a < 4; a++) {
+    for (let t = 0; t < 4; t++) {
+      if (a === t) continue;
+      let dem = 0, kn = 0;
+      for (const q of tt.ngua[t]) {
+        if (q < 0 || q >= TAM) continue; // chỉ ngựa trên đường vòng, không tính tâm và chuồng
+        const oT = oCua(t, q);
+        let pMax = 0;
+        for (const p of tt.ngua[a]) {
+          if (p > TAM || p === TAM) continue;
+          const k = (oT - oCua(a, p < 0 ? 0 : p) + N) % N; // ngựa ở chuồng: tính từ ô ra quân
+          if (k >= 1 && k <= 12 && P_TAM[k] > pMax) pMax = P_TAM[k];
+          if (p < 0 && k === 0 && pMax < 1 / 6) pMax = 1 / 6; // ra quân đá
+        }
+        if (pMax > 0) { dem++; kn += pMax; }
+      }
+      const c = xoay(a) * 3 + ((xoay(t) - xoay(a) + 4) % 4) - 1;
+      ra[tu + c * 2] = dem / 4;
+      ra[tu + c * 2 + 1] = kn;
+    }
+  }
+  for (let d = 0; d < 4; d++) {
+    let s = 0;
+    for (const p of tt.ngua[d]) if (p > 0) s += p;
+    ra[tu + 24 + xoay(d)] = s / 224;
+  }
+  return ra;
+}
 
 /** Mã hoá thế cờ nhìn từ đội `minh`. */
 export function maHoa(tt, minh, L = LUAT, ra = new Float32Array(SO_DAU_VAO)) {
@@ -65,9 +106,10 @@ function tanhNhanh(x) {
 }
 
 export class Nao {
-  constructor(soAn = 64, ngauNhien = Math.random) {
+  constructor(soAn = 64, ngauNhien = Math.random, D = SO_DAU_VAO) {
     this.soAn = soAn;
-    this.W1 = new Float32Array(soAn * SO_DAU_VAO);
+    this.D = D; // SO_DAU_VAO, hoặc SO_DAU_VAO_THEM nếu có đầu vào thêm
+    this.W1 = new Float32Array(soAn * D);
     this.b1 = new Float32Array(soAn);
     this.W2 = new Float32Array(soAn);
     this.b2 = 0;
@@ -79,7 +121,7 @@ export class Nao {
 
   /** Đoán (cỏ − 300) / 40. Chỉ đọc các đầu vào khác 0 cho nhanh. */
   doan(x) {
-    const H = this.soAn, D = SO_DAU_VAO, an = this._an;
+    const H = this.soAn, D = this.D, an = this._an;
     for (let j = 0; j < H; j++) an[j] = this.b1[j];
     const WT = this._WT;
     if (WT) {
@@ -115,7 +157,7 @@ export class Nao {
     this._WT = null; // đang học thì W1 đổi, bỏ bản chuyển vị
     const y = this.doan(x);
     const e = y - dich;
-    const H = this.soAn, D = SO_DAU_VAO, an = this._an;
+    const H = this.soAn, D = this.D, an = this._an;
     this.b2 -= tocDo * e;
     for (let j = 0; j < H; j++) {
       const g = e * this.W2[j] * (1 - an[j] * an[j]);
@@ -132,7 +174,7 @@ export class Nao {
 
   /** Bản thưa (chỉ các đầu vào khác 0: chỉ số idx, giá trị val) để học nhanh trên dữ liệu lớn. */
   doanThua(idx, val, n) {
-    const H = this.soAn, D = SO_DAU_VAO, an = this._an;
+    const H = this.soAn, D = this.D, an = this._an;
     for (let j = 0; j < H; j++) an[j] = this.b1[j];
     for (let t = 0; t < n; t++) {
       const i = idx[t], v = val[t];
@@ -147,7 +189,7 @@ export class Nao {
     this._WT = null;
     const y = this.doanThua(idx, val, n);
     const e = y - dich;
-    const H = this.soAn, D = SO_DAU_VAO, an = this._an;
+    const H = this.soAn, D = this.D, an = this._an;
     this.b2 -= tocDo * e;
     for (let j = 0; j < H; j++) {
       const g = e * this.W2[j] * (1 - an[j] * an[j]);
@@ -159,14 +201,14 @@ export class Nao {
   }
 
   sangJson() {
-    return { soAn: this.soAn, soDauVao: SO_DAU_VAO, W1: Array.from(this.W1, (v) => +v.toFixed(5)), b1: Array.from(this.b1, (v) => +v.toFixed(5)), W2: Array.from(this.W2, (v) => +v.toFixed(5)), b2: +this.b2.toFixed(5) };
+    return { soAn: this.soAn, soDauVao: this.D, W1: Array.from(this.W1, (v) => +v.toFixed(5)), b1: Array.from(this.b1, (v) => +v.toFixed(5)), W2: Array.from(this.W2, (v) => +v.toFixed(5)), b2: +this.b2.toFixed(5) };
   }
 
   static tuJson(j) {
-    if (j.soDauVao !== SO_DAU_VAO) throw new Error('Bộ não khác cách mã hoá');
-    const n = new Nao(j.soAn, () => 0.5);
+    if (j.soDauVao !== SO_DAU_VAO && j.soDauVao !== SO_DAU_VAO_THEM) throw new Error('Bộ não khác cách mã hoá');
+    const n = new Nao(j.soAn, () => 0.5, j.soDauVao);
     n.W1.set(j.W1); n.b1.set(j.b1); n.W2.set(j.W2); n.b2 = j.b2;
-    const H = n.soAn, D = SO_DAU_VAO, WT = new Float32Array(H * D);
+    const H = n.soAn, D = n.D, WT = new Float32Array(H * D);
     for (let jj = 0; jj < H; jj++) for (let i = 0; i < D; i++) WT[i * H + jj] = n.W1[jj * D + i];
     n._WT = WT;
     return n;
@@ -176,12 +218,14 @@ export class Nao {
 /** Giá trị (cỏ đoán được) của thế cờ với đội `minh`. Ván đã xong thì lấy đúng số cỏ. */
 export function giaTri(nao, tt, minh, L = LUAT, dem) {
   if (tt.thang !== null) return tt.co[minh] - L.coBanDau;
-  return nao.doan(maHoa(tt, minh, L, dem)) * 40;
+  const x = maHoa(tt, minh, L, dem && dem.length >= nao.D ? dem : new Float32Array(nao.D));
+  if (nao.D > SO_DAU_VAO) dacTrungThem(tt, minh, x, SO_DAU_VAO);
+  return nao.doan(x) * 40;
 }
 
 /** Hàm chọn nước bằng bộ não: thử từng nước, chọn nước có giá trị cao nhất cho đội đang đi. */
 export function taoChonNuocNao(nao, L = LUAT) {
-  const dem = new Float32Array(SO_DAU_VAO);
+  const dem = new Float32Array(SO_DAU_VAO_THEM);
   return (tt, g, ds) => {
     if (ds.length === 1) return 0;
     const minh = tt.luot;
@@ -199,7 +243,7 @@ export function taoChonNuocNao(nao, L = LUAT) {
  * nên ghép lại có thể bù cho nhau.
  */
 export function taoChonNuocGhep(nao, may, heSo = 1, L = LUAT) {
-  const dem = new Float32Array(SO_DAU_VAO);
+  const dem = new Float32Array(SO_DAU_VAO_THEM);
   return (tt, g, ds) => {
     if (ds.length === 1) return 0;
     const minh = tt.luot;
@@ -223,7 +267,7 @@ for (let a = 1; a <= 6; a++) for (let b = a; b <= 6; b++) CU_GIEO.push([[a, b], 
  * được gieo tiếp). Ở mỗi cú gieo, đội tới lượt chọn nước theo cách chấm thường của máy ghép.
  */
 export function taoChonNuocGhepNhinTruoc(nao, may, heSo = 1, k = 3, L = LUAT) {
-  const dem = new Float32Array(SO_DAU_VAO);
+  const dem = new Float32Array(SO_DAU_VAO_THEM);
   const chamThuong = (tt, sau, doi) => diemNuocMay(tt, sau, doi, may, L) + heSo * giaTri(nao, sau, doi, L, dem);
   const kyVong = (sau, minh) => {
     if (sau.thang !== null) return giaTri(nao, sau, minh, L, dem);

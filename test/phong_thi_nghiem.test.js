@@ -120,3 +120,20 @@ test('Máy mạnh chơi thử ngắn: không giới hạn độ sâu thì đúng
   const ngan = choiThuMotLan(saoChep(tt), DO, new XucXacSeed(7), nhanh, nao, 8);
   assert.ok(Number.isFinite(ngan) && ngan > 0 && ngan < 1200);
 });
+
+test('Bộ não có đầu vào thêm: thêm cột trọng số 0 thì đoán y hệt bộ não gốc; đọc/ghi JSON giữ nguyên', async () => {
+  const { Nao, giaTri, SO_DAU_VAO, SO_DAU_VAO_THEM, dacTrungThem, SO_THEM } = await import('../src/nao.js');
+  const { taoVanMoi } = await import('../src/engine.js');
+  const goc = new Nao(8, (() => { const r = new XucXacSeed(3); return () => r.u32() / 4294967296; })());
+  const moi = new Nao(8, () => 0.5, SO_DAU_VAO_THEM);
+  for (let h = 0; h < 8; h++) for (let i = 0; i < SO_DAU_VAO; i++) moi.W1[h * SO_DAU_VAO_THEM + i] = goc.W1[h * SO_DAU_VAO + i];
+  moi.b1.set(goc.b1); moi.W2.set(goc.W2); moi.b2 = goc.b2;
+  const tt = taoVanMoi(0);
+  tt.ngua[0] = [5, -1, -1, -1]; tt.ngua[1] = [50, 3, -1, -1];
+  assert.ok(Math.abs(giaTri(goc, tt, 0) - giaTri(moi, tt, 0)) < 1e-4);
+  const doc = Nao.tuJson(moi.sangJson());
+  assert.equal(doc.D, SO_DAU_VAO_THEM);
+  assert.ok(Math.abs(giaTri(doc, tt, 2) - giaTri(moi, tt, 2)) < 1e-3);
+  const x = dacTrungThem(tt, 0, new Float32Array(SO_THEM));
+  assert.ok(x.some((v) => v > 0) && x.every(Number.isFinite));
+});
