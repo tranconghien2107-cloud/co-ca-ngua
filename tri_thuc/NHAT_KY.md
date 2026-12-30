@@ -211,3 +211,5 @@ Mỗi phiên ghi: đã chạy gì, bao nhiêu ván, kết luận mới, kết lu
 - Bài học: với trò chơi nhiều may rủi, chơi thử tới hết ván gần như vô dụng; chơi thử ngắn rồi để bộ não đoán thì Máy mạnh hơn Máy nhanh khoảng 1,5–2 cỏ mỗi ván, gấp hơn 10 lần mức các lần nâng cấp bộ não gần đây. Hướng tiếp: thử độ sâu lớn hơn với nhiều lần thử, và dùng cách này cho bảng phân tích.
 - Qua đêm 29–30/12, cùng seed mới, 4.000 ván mỗi mức: 500 × 32 lần gieo +2,42; 500 × 16 +2,78; 2000 × 16 +2,39 (± 1,04). Sâu hơn hay nhiều lần thử hơn không thêm được gì rõ; giữ 16 lần gieo.
 - Thêm `ren_nao.js --dich-choi-thu K,D`: đích của mỗi mẫu là trung bình K lần chơi thử ngắn (D lần gieo) của máy đang chơi, thay cho đích TD. Sai số đích chỉ khoảng 2 cỏ. Rèn nao_018 từ nao_009_tot bằng ván và đích chơi thử của v010 (32 × 16).
+- nao_018 rèn xong 20 vòng (đấu thử với 3 v010 dao động từ −0,66 tới +0,23). Ghép vào bộ v010 thành 5 bộ não: bản cuối −0,04, bản tốt nhất (vòng 10) −0,09 (± 0,10, 400.000 ván). Đích chơi thử ngắn cũng không giúp bộ não vượt v010.
+- Bài học: phần bộ não (Máy nhanh) đã chạm trần với kiểu mạng và đầu vào hiện tại; cải thiện lớn nay nằm ở cách Máy mạnh suy nghĩ.
